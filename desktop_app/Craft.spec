@@ -6,7 +6,7 @@ from PyInstaller.utils.hooks import collect_all
 root=Path(SPECPATH)
 public_assets=os.environ.get('ATELIER_PUBLIC_ASSETS')
 assets=Path(public_assets) if public_assets else root
-datas=[(str(root/name),'.') for name in ['background.js','card_hover.js','home_background.js','server_profiles.js','field.js','voice.js','foil.js','candidate.bin']]
+datas=[(str(root/name),'.') for name in ['background.js','card_hover.js','home_background.js','leader.js','leader_pick.js','server_profiles.js','field.js','voice.js','foil.js','candidate.bin']]
 datas += [(str(assets/name),'.') for name in ['index.html','icon.ico']]
 datas.append((str(root/'home_entry.webp'),'.'))
 datas += [(str(root/'hero1223'/name),'hero1223') for name in ['spine-player.min.js','spine-player.min.css','LICENSE']]

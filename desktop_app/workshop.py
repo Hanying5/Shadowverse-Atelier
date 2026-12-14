@@ -29,16 +29,20 @@ from functools import lru_cache
 import copy
 import local_art
 import game_data
+import leader_assets
+import leader_copy
+import leader_parts
 import foil
 
 def configure_game(value, loaded=None):
- global P,OUT,cards,assets,deps,stages,game_resources,game_cards,style_faces,MASTER_RECOVERY
+ global P,OUT,cards,assets,deps,stages,game_resources,game_cards,style_faces,MASTER_RECOVERY,LEADER_INDEX_STAMP
  if value.strip():
   state=loaded if loaded is not None else game_data.connect(value,DATA/'cache',KEY)
   P,assets,deps,cards,OUT,game_resources,game_cards=state
  else:
   P=None;assets={};deps={};cards=[];OUT=DATA/'cache'/'empty'
   game_resources={};game_cards={}
+ LEADER_INDEX_STAMP=leader_copy.index_stamp(P) if P is not None else None
  style_faces={}
  if P is not None:
   master=assets[MASTER][0].read_bytes()
@@ -596,6 +600,28 @@ class Handler(BaseHTTPRequestHandler):
    if op=='home-list':
     import home_background as h
     return self.send(json.dumps(h.entries(sys.modules[__name__]),ensure_ascii=False).encode(),'application/json;charset=utf-8')
+   if op in ('leader.js','leader_pick.js'):return self.send((ROOT/op).read_bytes(),'text/javascript;charset=utf-8')
+   if op=='leader-list':
+    return self.send(json.dumps(leader_assets.catalog(assets),ensure_ascii=False).encode(),'application/json;charset=utf-8')
+   if op=='leader-open':
+    identifier,scene=int(q['id'][0]),q['scene'][0]
+    source=leader_game().original_assets(scene) if P is not None and identifier==1223 and scene in leader_assets.SCENES else assets
+    info=leader_assets.open_scene(source,KEY,OUT,identifier,scene)
+    return self.send(json.dumps(info,ensure_ascii=False).encode(),'application/json;charset=utf-8')
+   if op=='leader-file':
+    return self.send(*leader_assets.preview_file(OUT,q['revision'][0],q['name'][0]))
+   if op=='leader-draft':
+    name=q['name'][0]
+    return self.send(leader_parts.draft_file(OUT,q['revision'][0],q['draft'][0],name),
+                     leader_assets.MIME[name.rsplit('.',1)[1]])
+   if op=='leader-png':
+    folder,info=leader_parts.part_manifest(OUT,q['scene'][0],q['revision'][0])
+    name=q['name'][0]
+    if not any(part['file']==name for part in info['parts']):raise ValueError('部件不存在')
+    return self.send((folder/'parts'/name).read_bytes(),'image/png')
+   if op=='leader-export':
+    revisions={scene:q[scene][0] for scene in leader_assets.SCENES if scene in q}
+    return self.send(leader_parts.export_zip(OUT,revisions,q.get('name',[None])[0]),'application/zip')
    if op in ('home-cover','home-preview','home-file'):
     import home_background as h
     w=sys.modules[__name__];identifier=int(q['id'][0])
@@ -734,12 +760,32 @@ class Handler(BaseHTTPRequestHandler):
    from error_report import OPERATION
    requested=self.headers.get('X-Craft-Operation','')
    if len(requested)<=64 and requested.replace('-','').isalnum():OPERATION.set(requested)
-   if op not in ('apply','header','settings','master-replay','server-switch','cross-import','stage-apply','stage-restore','audio-convert','audio-preview','foil-native','card-rename','home-apply','home-restore'):raise ValueError('当前后台不支持此操作，请从桌面重新打开影之工坊')
+   leader_copy_ops=('leader-copy-status','leader-copy-check','leader-copy-apply','leader-copy-restore')
+   if op not in ('apply','header','settings','master-replay','server-switch','cross-import','stage-apply','stage-restore','audio-convert','audio-preview','foil-native','card-rename','home-apply','home-restore','leader-geometry','leader-import',*leader_copy_ops):raise ValueError('当前后台不支持此操作，请从桌面重新打开影之工坊')
    if self.headers.get('Origin')!='http://127.0.0.1:'+str(self.server.server_port):raise ValueError('请求来源错误')
    if self.headers.get('X-Craft-Server',SERVER)!=SERVER:raise ValueError('服务器模式已切换，请刷新界面后重试')
    length=int(self.headers['Content-Length'])
    if length>100_000_000:raise ValueError('单批文件过大')
    req=json.loads(self.rfile.read(length))
+   if op in leader_copy_ops:
+    with lock:
+     if P is None:raise ValueError('请先设置客户端目录')
+     destination=req.get('destination','copy')
+     if destination not in ('copy','game'):raise ValueError('请选择副本或游戏目录')
+     copy_session=leader_game() if destination=='game' else leader_copy.LeaderCopy(DATA,P,SERVER,OUT,assets,KEY)
+     if op=='leader-copy-check':result=copy_session.prepare(req['drafts'])
+     elif op=='leader-copy-apply':result=copy_session.apply(req['token'])
+     elif op=='leader-copy-restore':result=copy_session.restore(req['scenes'])
+     else:result=copy_session.status()
+    return self.send(json.dumps(result,ensure_ascii=False).encode(),'application/json;charset=utf-8')
+   if op in ('leader-geometry','leader-import'):
+    if op=='leader-geometry':
+     result=leader_parts.prepare(OUT,req['scene'],req['revision'],req['geometry'],SERVER)
+    else:
+     result=leader_parts.stage(OUT,req['revisions'],req['files'],req.get('manifest'),
+                               req.get('previous'),req.get('resolutions'),req.get('remove',()),
+                               remove_black=req.get('removeBlack') is True, scale_to_fit=req.get('scaleToFit') is True)
+    return self.send(json.dumps(result,ensure_ascii=False).encode(),'application/json;charset=utf-8')
    from error_report import record
    context={k:req[k] for k in ('i','id','kind','server','stage','index','restore','path','gamePath','target','donor') if k in req}
    context['server_mode']=SERVER
@@ -904,6 +950,9 @@ class Handler(BaseHTTPRequestHandler):
    reference=record(DATA,str(ex),'ERROR','http.post','E_WRITE' if isinstance(ex,PermissionError) else 'E_OPERATION',dict(endpoint=locals().get('op')),ex)
    self.send_response(400);self.send_header('Content-Type','text/plain; charset=utf-8');self.end_headers()
    self.wfile.write(((str(ex) or ('操作失败（'+type(ex).__name__+'）'))+'（错误编号 '+reference+'）').encode('utf8'))
+def leader_game():
+ return leader_copy.LeaderGame(DATA,P,SERVER,OUT,assets,KEY,LEADER_INDEX_STAMP)
+
 STARTUP_ERROR=''
 try:
  configure_game(settings().get('gamePath',''))
@@ -912,6 +961,11 @@ except Exception as error:
  from error_report import record
  record(DATA,str(error),'ERROR','startup','E_GAME_LOAD',error=error)
  STARTUP_ERROR=str(error)
+if P is not None:
+ try:leader_game().recover()
+ except (OSError,ValueError) as error:
+  from error_report import record
+  record(DATA,str(error),'WARN','leader-game','E_LEADER_RECOVERY',error=error)
 
 # Keep client selection and resource reads/writes in the same session.
 def synchronized(method):

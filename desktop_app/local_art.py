@@ -1,5 +1,6 @@
 """Local game artwork, cached by the manifest's content hash."""
 from pathlib import Path
+import hashlib
 import threading
 import uuid
 
@@ -14,6 +15,10 @@ HERO = "Prefabs/LeaderSkin/class_1223"
 def image_file(cache, assets, key, filename, bundle):
     path, seed = assets[bundle]
     folder = cache / ("covers-v3" if filename in ("tile0.webp", "tile1.webp") else "art-v1") / path.name
+    if bundle == HERO:
+        version = path.stat()
+        stamp = f'{version.st_size}:{version.st_mtime_ns}:{version.st_ino}'
+        folder /= hashlib.sha256(stamp.encode()).hexdigest()[:20]
     result = folder / filename
     with _lock:
         if result.is_file():
