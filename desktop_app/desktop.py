@@ -22,7 +22,7 @@ def instance_guard():
         kernel.CloseHandle.argtypes=[ctypes.c_void_p];kernel.CloseHandle(handle)
         user=ctypes.windll.user32
         user.FindWindowW.argtypes=[ctypes.c_wchar_p,ctypes.c_wchar_p];user.FindWindowW.restype=ctypes.c_void_p
-        window=user.FindWindowW(None,'影之工坊 v1.1')
+        window=user.FindWindowW(None,'影之工坊 v1.1.1')
         if window:
             user.ShowWindow.argtypes=[ctypes.c_void_p,ctypes.c_int];user.ShowWindow(window,9)
             user.SetForegroundWindow.argtypes=[ctypes.c_void_p];user.SetForegroundWindow(window)
@@ -174,7 +174,7 @@ def main():
             window.native.Invoke(Action(reveal))
             window.show()
     startup=Startup()
-    window=webview.create_window('影之工坊 v1.1',f'http://127.0.0.1:{server.server_port}/{workshop.TOKEN}/',
+    window=webview.create_window('影之工坊 v1.1.1',f'http://127.0.0.1:{server.server_port}/{workshop.TOKEN}/',
         width=1440,height=960,min_size=(1000,700),background_color='#FFFFFF',hidden=False,js_api=startup)
     def prepare_window():
         # Keep WebView2 rendering during startup while the window is visually hidden.

@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="hero/spine-player.min.css"><script src="hero/spine-player.min.js"></script>
+<link rel="stylesheet" href="mobile.css"><body class="home">
+<main><header><span class="brand">影之工坊</span><button class="settings" onclick="location.href='https://atelier.invalid/settings'">设置</button></header>
+<section><div class="wordmark"><small>SHADOWVERSE<br>ATELIER</small><h1>影之<br>工坊</h1></div><div class="hero" id="leader"></div></section>
+<nav class="entries">
+<button class="entry cards" onclick="location.href='https://atelier.invalid/cards'"><span>卡牌藏馆<small>卡图 · 异画 · 语音</small></span></button>
+<button class="entry stages" onclick="location.href='https://atelier.invalid/background'"><span>战斗背景<small>场地与取景</small></span></button>
+<button class="entry homes" onclick="location.href='https://atelier.invalid/homes'"><span>主界面<small>画面与台词</small></span></button></nav></main>
+<script>
+const hero=document.getElementById('leader');
+let player;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+function syncMotion(){
+ if(!player||!hero.classList.contains('ready'))return;
+ if(motion.matches||document.hidden)player.pause();else player.play();
+}
+document.addEventListener('visibilitychange',syncMotion);
+motion.addListener(syncMotion);
+try{player=new spine.SpinePlayer('leader',{success:()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{hero.classList.add('ready');syncMotion()})),error:()=>hero.classList.add('failed'),skelUrl:'hero/class_1223.skel',atlasUrl:'hero/hero.atlas',animation:'00_idle',skin:'JP',alpha:true,backgroundColor:'#00000000',showControls:false,premultipliedAlpha:true,viewport:{x:-305,y:-42,width:620,height:415,padLeft:0,padRight:0,padTop:0,padBottom:0}})}catch(_){hero.classList.add('failed')}
+</script></html>

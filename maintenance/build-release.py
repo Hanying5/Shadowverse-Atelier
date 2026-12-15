@@ -15,7 +15,7 @@ if not args.package_only:
 if not staged.is_file():raise SystemExit('No staged EXE; run without --package-only first.')
 temp=release/'影之工坊.exe.update';shutil.copyfile(staged,temp);os.replace(temp,release/'影之工坊.exe')
 shutil.copyfile(root/'影之工坊v1.1更新日志.md',release/'更新日志.md')
-name='Shadowverse-Atelier-v1.1-Windows.zip';temp=release/(name+'.update')
+name='Shadowverse-Atelier-v1.1.1-Windows.zip';temp=release/(name+'.update')
 files=[release/n for n in ['影之工坊.exe','使用说明.md','更新日志.md','issue核查与修复说明.md']]
 files+=sorted((release/'编码器许可证').rglob('*'))
 with zipfile.ZipFile(temp,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as package:

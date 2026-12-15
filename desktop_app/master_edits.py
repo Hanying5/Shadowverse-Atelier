@@ -59,7 +59,7 @@ def value(w, raw, entry):
     raise ValueError('未知主数据编辑类型')
 
 
-def apply(w, raw, entry, after):
+def apply(w, raw, entry, after, *, guard=False):
     kind=entry['kind']
     if kind=='home-text':
         from home_text import apply as patch
@@ -69,6 +69,7 @@ def apply(w, raw, entry, after):
     if kind=='summon-name':return w.game_data.rename_summon(raw,after)
     if kind=='field':
         edit=dict(before=w.card_fields(raw,card,group),after=after)
+        if guard and not group:edit["compatible"]=(entry["before"],entry["after"])
         return w.patch_card_fields(raw,card,{'variants':{str(group):edit}} if group else {'base':edit})
     raise ValueError('未知主数据编辑类型')
 
@@ -170,7 +171,7 @@ def synchronize(w, force=False, migrate=False):
             legacy=any(folder.is_dir() and (folder.name.isdigit() or folder.name.startswith('主界面-'))
                        for root in w.backup_roots() for folder in Path(root).glob('*'))
         return dict(restored=recovered,pending=[],tracked=0,legacyAvailable=legacy)
-    if state.get('master')==path.name and state.get('applied_sha')==digest(raw) and not force:
+    if state.get('master')==path.name and state.get('applied_sha')==digest(raw) and not force and (state.get('sharedFields') or not any(e['kind']=='field' and not e.get('group') for e in entries.values())):
         return dict(restored=recovered,pending=state.get('pending',[]),tracked=len(entries))
     patched=raw;official=raw;pending=[];restored=0
     updated=copy.deepcopy(entries)
@@ -178,17 +179,21 @@ def synchronize(w, force=False, migrate=False):
         try:
             actual=value(w,patched,entry)
             if actual==entry['after']:
+                if entry['kind']=='field' and not entry.get('group'):
+                    # Upgrade old journals where the primary already matches but siblings do not.
+                    repaired=apply(w,patched,entry,entry['after'],guard=not force)
+                    if repaired!=patched:patched=repaired;restored+=1
                 # Exclude our already-present overlays from the new baseline.
                 official=apply(w,official,entry,entry['before'])
                 continue
             if actual!=entry['before'] and not force:
                 raise ValueError('官方值或其他工具的修改与旧基线不同，需确认后恢复')
             updated[key]['before']=actual
-            patched=apply(w,patched,entry,entry['after']);restored+=1
+            patched=apply(w,patched,entry,entry['after'],guard=not force);restored+=1
         except (ValueError,KeyError,StopIteration) as error:
             pending.append(dict(owner=entry['owner'],kind=entry['kind'],reason=str(error)))
     name=path.name+'-'+digest(official)[:20]+'.bytes'
-    state.update(entries=updated,master=path.name,applied_sha=digest(patched),baseline=name,pending=pending,server=w.SERVER)
+    state.update(sharedFields=True,entries=updated,master=path.name,applied_sha=digest(patched),baseline=name,pending=pending,server=w.SERVER)
     with tempfile.TemporaryDirectory(dir=w.DATA) as temporary:
         tx=Transaction(Path(temporary));tx.track_master=False
         original_file=directory(w)/'versions'/name

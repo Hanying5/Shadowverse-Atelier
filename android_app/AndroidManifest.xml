@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.atelier.android" android:versionCode="12" android:versionName="1.1.1">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+ <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
+ <queries><package android:name="moe.shizuku.privileged.api"/><package android:name="bin.mt.plus"/><package android:name="bin.mt.plus.canary"/></queries>
+ <application android:theme="@style/AtelierTheme" android:label="影之工坊" android:icon="@drawable/atelier" android:allowBackup="false" android:extractNativeLibs="true">
+  <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="com.atelier.android.shizuku" android:exported="true" android:multiprocess="false" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+  <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true"/>
+  <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+ </application>
+</manifest>

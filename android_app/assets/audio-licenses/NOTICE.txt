@@ -1,0 +1,13 @@
+Android audio conversion components
+
+aoTuV: AO-Yumi/vorbis_aotuv, commit ef858ad4635cea99aad47918e31e9c10550c25bf (BSD)
+libogg: xiph/ogg v1.3.5, commit e1774cd77f471443541596e09078e78fdc342e4f (BSD)
+WEM packer: pas2k/wav2wem, source from the PC distribution's wav2wem-source.zip (GPL-2.0-or-later).
+Android modifications remove embedded Windows executables and the Windows conversion frontend, add an independent command-line Ogg-to-WEM entry point, and retain the upstream codebook data. It runs as a separate process.
+
+Corresponding source for these packaged audio tools and native build adapter is included in audio-tools-source.zip in this APK. Extract APK assets/audio-licenses to access it.
+Build tools: Go 1.23.3, Android NDK 26.3.11579264, build-audio.ps1. Set its -Go argument to your go.exe path if not using the workspace toolchain path. Build all four Android ABIs using that script.
+
+See individual license files. The Windows oggenc2.exe and libFLAC.dll are not included or used by this Android implementation.
+
+ww2ogg Android decoder modification: recognize optional RIFF word-alignment padding and validate chunk bounds; source and original COPYING included in the source archive.

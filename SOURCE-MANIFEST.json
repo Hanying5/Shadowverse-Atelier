@@ -1,19 +1,3480 @@
 {
   "schema": 1,
   "project": "Shadowverse-Atelier",
-  "version": "v1.1",
-  "scope": "PC + installer; Android excluded",
-  "release_exe_sha256": "8ff7a0c0e8ce3987d05e9c0a42de9b3f25dcf4b5afcae8bcd2d26b891c3fb8c2",
+  "version": "v1.1.1",
+  "scope": "PC + installer + Android",
+  "release_exe_sha256": "456a3f7985f457bda140bce9bff95e625e276b796e01f88cd31fd16bc9b1071f",
+  "release_apk_sha256": "b2418d6871550ec17678ca96cffa374394f1290668b695189ec17a31b7114bd8",
   "files": [
     {
       "path": ".gitattributes",
-      "size": 214,
-      "sha256": "fef48b632452db0eab0a3d115f924d03643a9223f9c2be819b62c53a7fbf4872"
+      "size": 284,
+      "sha256": "fb795203467dba9fe88530e267c9ff57cfeb16ffabe03abcc5682b75d9cadc24"
     },
     {
       "path": ".gitignore",
-      "size": 595,
-      "sha256": "544511069e4f5f32bab15168a949a8720f7a977a93304d44f22efe784f909e58"
+      "size": 560,
+      "sha256": "08dcc6fa3fdf4228ad4f982f4ac1f1ee6f3a3d364efe5f5ef2167d1b75145095"
+    },
+    {
+      "path": "README.md",
+      "size": 3807,
+      "sha256": "60223954e33d98cff0299b9cfbee50d97bd047efefd218b59998d2a84d67a6e6"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size": 1173,
+      "sha256": "66380a966126867a4991d1ad309b64d46d55c60f1057a2a0bccf12a34d9b8076"
+    },
+    {
+      "path": "android_app/AndroidManifest.xml",
+      "size": 1276,
+      "sha256": "15423af3573696ac0ea7dc7ea4d0dc4c5d6a739ab6fe9e3e83f7445d87a5e432"
+    },
+    {
+      "path": "android_app/assets/audio-licenses/NOTICE.txt",
+      "size": 1209,
+      "sha256": "a8186760b6efe3676b208ce1ec257938634f3be915a54299537f05158fd0b654"
+    },
+    {
+      "path": "android_app/assets/audio-licenses/aotuv-BSD.txt",
+      "size": 1538,
+      "sha256": "cd02b11ae407c9d6016682f39e14b5c4feb937d57ed182b409b3ccc092530448"
+    },
+    {
+      "path": "android_app/assets/audio-licenses/audio-tools-source.zip",
+      "size": 2400815,
+      "sha256": "d81b2074dd86c59110b11d49b4fba4e864449f8bebb17e8f362dd07baf9388e5"
+    },
+    {
+      "path": "android_app/assets/audio-licenses/libogg-BSD.txt",
+      "size": 1494,
+      "sha256": "29460b3b44148114c28cc2480737368428747e68374d16cb8d910949ded03d19"
+    },
+    {
+      "path": "android_app/assets/audio-licenses/wav2wem-GPL-2.0.txt",
+      "size": 18322,
+      "sha256": "498d32907f132c2cd7d3ae269f304aed87156293f63e724b83d9f62ed787d55a"
+    },
+    {
+      "path": "android_app/assets/background.html",
+      "size": 11561,
+      "sha256": "66ce2e06f21a4116b451a9bc55679533bb8f96cb66176e46fb812c45652c9a5b"
+    },
+    {
+      "path": "android_app/assets/detail.html",
+      "size": 18351,
+      "sha256": "74e278118991b757968a1d9512b82ed2efd923ee7a382f4aca5a31d59cd3730c"
+    },
+    {
+      "path": "android_app/assets/foil-native.js",
+      "size": 4766,
+      "sha256": "5b1fe66ecdd4a9b2cde1cdda74aa918dd06569fccc44def88ca51c0582aa7090"
+    },
+    {
+      "path": "android_app/assets/foil-webgl.js",
+      "size": 5444,
+      "sha256": "5f64522596de623369511c5965f80828a5de48e51e1490e01073f6dfcab5f516"
+    },
+    {
+      "path": "android_app/assets/guide.html",
+      "size": 6493,
+      "sha256": "74cf2bcc8ebe147610a1e60f13622c76fcd3b2fa874cb176498475292dbebacd"
+    },
+    {
+      "path": "android_app/assets/home.html",
+      "size": 1991,
+      "sha256": "927e5951abe52148f4dc2f923c0d1d6d66f852f9ebcf7d2a654d196eeb4139a8"
+    },
+    {
+      "path": "android_app/assets/homes.html",
+      "size": 7545,
+      "sha256": "9499ffc1aae517c3b3eb42969b148fcb6c968716617d78b4ae4c000d70a46607"
+    },
+    {
+      "path": "android_app/assets/library.html",
+      "size": 13334,
+      "sha256": "6c398b3b8782390d1fa63783cba38a29e639d67d5c60bcf6701c483f03cdb991"
+    },
+    {
+      "path": "android_app/assets/mobile.css",
+      "size": 14797,
+      "sha256": "483ee0e3c0fc283a797f65dac1272a7a90fcda39bf2db5e41c6fe0990025523a"
+    },
+    {
+      "path": "android_app/assets/settings.html",
+      "size": 6976,
+      "sha256": "7d34626654701be50a3990d9effca8cd11d8f36647fdc4f7c467ecabc57361e8"
+    },
+    {
+      "path": "android_app/assets/stages.json",
+      "size": 164953,
+      "sha256": "a8609e67edb5b6f4fbe5d799fc26c5ee349bdfaf89e1ed96f41894611c8a8b79"
+    },
+    {
+      "path": "android_app/assets/voice.js",
+      "size": 5266,
+      "sha256": "04e3ddb3162b0796b78d62dd6b5bc763226737af01cf5957ff73ecedea3d0d9c"
+    },
+    {
+      "path": "android_app/build.ps1",
+      "size": 8285,
+      "sha256": "92050384bc1d2c12fd82704873e9a048cb91195a1c672fb92742418411cfa785"
+    },
+    {
+      "path": "android_app/native/backdrop.h",
+      "size": 2758,
+      "sha256": "a36f68e197ca026826f509947bcbbd658171a8c65ff322b14fc8fcb2a74c0b95"
+    },
+    {
+      "path": "android_app/native/encode_audio.c",
+      "size": 3481,
+      "sha256": "97a4afe3a8ae6d08bd19de202f5afdf557d4dbbca58c9f5559e29ad1617ba0b1"
+    },
+    {
+      "path": "android_app/native/texture.cpp",
+      "size": 3355,
+      "sha256": "4b345eba4c143602ec245da1bb6ec5c33dd6e0363a234ec134b014566e944324"
+    },
+    {
+      "path": "android_app/native/voice.cpp",
+      "size": 1189,
+      "sha256": "74da581b2f662e1317c2484911791070638ed294943a7dd7faa13aff566d4e00"
+    },
+    {
+      "path": "android_app/res/drawable/atelier.png",
+      "size": 129531,
+      "sha256": "fafb39273dccbefe9261a245ee186410b0db48b787e4b3b921199a1169d9fc64"
+    },
+    {
+      "path": "android_app/res/values/styles.xml",
+      "size": 438,
+      "sha256": "f4d1d70a889afbfdeacd833d22516f47ac0d0d0fef2abb13cc965bec2f33ff10"
+    },
+    {
+      "path": "android_app/src/AppliedResources.java",
+      "size": 2836,
+      "sha256": "5e34241d9b068d6837e9a92a539b45368b40e4289333c6c170e76c21b6c92215"
+    },
+    {
+      "path": "android_app/src/ArtCropView.java",
+      "size": 4772,
+      "sha256": "c4bf88dbc5e38bc5810d9f9cf57788ccf0964c4cf14ba05d546c239bf38e07b8"
+    },
+    {
+      "path": "android_app/src/AudioEncoder.java",
+      "size": 9507,
+      "sha256": "4f6d4a130f1ae53a143e8e2616dfecbaefcf49f999cb9612243fdf1b6db5cd5a"
+    },
+    {
+      "path": "android_app/src/BackgroundImage.java",
+      "size": 733,
+      "sha256": "1e5eab5f4a0a8f935855e7044086b600cc7deda00a363287e63e9ac165424574"
+    },
+    {
+      "path": "android_app/src/BlockColors.java",
+      "size": 2168,
+      "sha256": "8bf0b5748ead6c55c800c130a2bfa09ba4c78186225983b383b0d42219a49a73"
+    },
+    {
+      "path": "android_app/src/BundleArchive.java",
+      "size": 6834,
+      "sha256": "f06c07ef34fe59517d5eb88856f3de0184ee82a20e5855623fe6e18401978408"
+    },
+    {
+      "path": "android_app/src/CardBackups.java",
+      "size": 4011,
+      "sha256": "003715a91d366c700f1a776531f98132cd3f25c9174b7f7267fbc06ad351745e"
+    },
+    {
+      "path": "android_app/src/Diagnostics.java",
+      "size": 8486,
+      "sha256": "9f12a8a4fbdc7abb50119f8aeefbf2584408812beda801f2c3990433d8fb6201"
+    },
+    {
+      "path": "android_app/src/DiskBundle.java",
+      "size": 4748,
+      "sha256": "e11e627de5eeea130b37405da8e4a7d1a5ef67ca70f0425386db46bd00e243dd"
+    },
+    {
+      "path": "android_app/src/EditJournal.java",
+      "size": 5836,
+      "sha256": "559b2a2b11c48972aaa4b1a53b272a907a9448b3ec78652d0a0004767dbee1c4"
+    },
+    {
+      "path": "android_app/src/FoilPreview.java",
+      "size": 12647,
+      "sha256": "65c49544971d535bcf85df1c54a861d30c37bcd6e30cb407272f7646d9fbea37"
+    },
+    {
+      "path": "android_app/src/GameDirectories.java",
+      "size": 1630,
+      "sha256": "bbdd6150c0a98f25718e36ea4e067ec2b5981ff8bd26bfd8ca9391bcc1f48829"
+    },
+    {
+      "path": "android_app/src/GameReadService.java",
+      "size": 8237,
+      "sha256": "a7845c7bc36733158f0b31a198542e3ae703c0fa0c4899ba7086785d56b657d6"
+    },
+    {
+      "path": "android_app/src/HomeBundleFlattener.java",
+      "size": 7937,
+      "sha256": "1de88a5b1dcde4e4ba5682129aa649817c0a63573ae282d4c7190ac688d68d9d"
+    },
+    {
+      "path": "android_app/src/HomeResources.java",
+      "size": 7955,
+      "sha256": "7b6b6545cd881e9bc83090b93c2f7c40a7bd675bee8730044f147824bd75dda8"
+    },
+    {
+      "path": "android_app/src/LayerTextures.java",
+      "size": 2120,
+      "sha256": "a596f9ace938303c4baa0166c2cc01de0fcdb1ffa4da2bed0b48755614193984"
+    },
+    {
+      "path": "android_app/src/MainActivity.java",
+      "size": 178897,
+      "sha256": "042c4e4e7d9978b2610c5445d71451e9042bd8ab7359a2b50744e544664a7183"
+    },
+    {
+      "path": "android_app/src/MasterTable.java",
+      "size": 28645,
+      "sha256": "9a2686b34c371a6cb1e425ec63555bcb4cab335975d86cec8f6c18da9da76a5e"
+    },
+    {
+      "path": "android_app/src/MaterialResources.java",
+      "size": 14860,
+      "sha256": "3dee6f3899c6872fa036fab31061ac25a502571fa889470bca36e7b00d96015b"
+    },
+    {
+      "path": "android_app/src/NativeFoil.java",
+      "size": 7047,
+      "sha256": "c4cdd3aa6eef26762656136113d5c60846199d07e06586201455de9bd91b079e"
+    },
+    {
+      "path": "android_app/src/SerializedAssets.java",
+      "size": 10669,
+      "sha256": "162d0468f36ede732acca154e88a0d1707fc59d6a36609fb3d9d481735443894"
+    },
+    {
+      "path": "android_app/src/StageResources.java",
+      "size": 11624,
+      "sha256": "7392a3bf6eaa2b793b066c5bed65762e07501ee76a0f7ac23ec2cf4f3d62d0ac"
+    },
+    {
+      "path": "android_app/src/TextureBundle.java",
+      "size": 9152,
+      "sha256": "77be583818ad62cdb20542466bbf8dd84166c413d39875a7005b34be03ce51e4"
+    },
+    {
+      "path": "android_app/src/TextureView.java",
+      "size": 4717,
+      "sha256": "24e0c0d8768e291b0dfa2fba8037f23344285995de3b608d5646a9a05eb9f343"
+    },
+    {
+      "path": "android_app/src/UnityStrings.java",
+      "size": 3994,
+      "sha256": "f3e3c760a5adce95c9adcaed51bff3cb088e27fc78bd58bcfd9dff7d1a0e5b76"
+    },
+    {
+      "path": "android_app/src/UnityTree.java",
+      "size": 7928,
+      "sha256": "52dc43dfa9bcc6c5cb6ba9ed45b891d21bacbdff584cfca5c4781156c8086628"
+    },
+    {
+      "path": "android_app/src/VoiceBank.java",
+      "size": 8966,
+      "sha256": "05f97bca8ae59ad4a73ab629a07571aad7123024c5cd094445989cb4d97156b5"
+    },
+    {
+      "path": "android_app/src/VoiceTitles.java",
+      "size": 3056,
+      "sha256": "47ea15ecc7973e1d5a2cec69e36905cbeb695d6daccb397a34b0603070c09397"
+    },
+    {
+      "path": "android_app/tests/GameDirectoriesTest.java",
+      "size": 1713,
+      "sha256": "23ad3c82edfde802e7f6b41be083fb6c89fc2d6071bed45ad9a78aa8f9456c2a"
+    },
+    {
+      "path": "android_app/tests/HomeRegression.java",
+      "size": 2679,
+      "sha256": "fa372f4a18ed275123e63d36a85fb259d09d39926bb1147553572107687bdf55"
+    },
+    {
+      "path": "android_app/tests/MaterialRuntimeProbe.java",
+      "size": 1610,
+      "sha256": "ef65f0f668c59ec8bbd601e383018ac3cf6122486a270f9af7e84f9c3c0aa503"
+    },
+    {
+      "path": "android_app/tests/MobileCompatibilityTest.java",
+      "size": 2248,
+      "sha256": "bb2e7153a1d2fbf6d978cb72028bec8f1db131733a060ec990654ea0dc0e5e67"
+    },
+    {
+      "path": "android_app/tests/PremiumMappings.java",
+      "size": 805,
+      "sha256": "a96098f7876e7b4e535c4a0ed71e0fe10585914d9fc05e651449e2f152001f42"
+    },
+    {
+      "path": "android_app/tests/README.md",
+      "size": 1564,
+      "sha256": "310359d5a8d24789ee22abe2dae19b4b71d66361aa566b994001c675bac73700"
+    },
+    {
+      "path": "android_app/tests/VoiceTitlesTest.java",
+      "size": 1537,
+      "sha256": "90528a15b02c86016891ad61e6f2a5b39ae3ea59b05fc7bc12372fc1a7033fca"
+    },
+    {
+      "path": "android_app/tests/astc-guard.cpp",
+      "size": 1308,
+      "sha256": "c15f1f0899b3f0a68badd1efd68fcd804e3dcbe1de673a804120bfbcc1749759"
+    },
+    {
+      "path": "android_app/tools/build-audio.ps1",
+      "size": 1774,
+      "sha256": "f04dea6cf1075b776724c5c908d295e7fc19d6570d721bd80d74163344277346"
+    },
+    {
+      "path": "android_app/tools/stage_profiles.py",
+      "size": 5358,
+      "sha256": "2c2ab53ad629a10cf08c1d94df55d2ba765f612dc812b9912170a9dc321003a0"
+    },
+    {
+      "path": "android_app/tools/update-audio-sources.py",
+      "size": 953,
+      "sha256": "0a8398008e4793f10ed5ead1a47c85fa239fa549b4dd9fd47d946df6fe9ac358"
+    },
+    {
+      "path": "android_app/tools/verify-release.py",
+      "size": 4704,
+      "sha256": "029f4b3201197c587fbc062ec77aea294b6caf08419558dadb94b24c58814707"
+    },
+    {
+      "path": "android_app/tools/verify-source.ps1",
+      "size": 936,
+      "sha256": "056e106d78abe866acb8b191e9bf56a2b4b2719b510e99ec0abd6d185eface73"
+    },
+    {
+      "path": "android_app/vendor/aotuv/AUTHORS",
+      "size": 27,
+      "sha256": "3d79438814b96cd93d923c44bc0be4f2853b794a0cf6b63016d22f738b2c7293"
+    },
+    {
+      "path": "android_app/vendor/aotuv/AUTHORS-libvorbis",
+      "size": 68,
+      "sha256": "dc0027d1b3ca4875d4fbe238d5e8bdec00b6053486495fc88ef97ec79b2fd2f6"
+    },
+    {
+      "path": "android_app/vendor/aotuv/Brewfile",
+      "size": 42,
+      "sha256": "c646f6344b4b56def93e25c90efaef4813fd29b4a7903c500f4aa5484d837982"
+    },
+    {
+      "path": "android_app/vendor/aotuv/CHANGES",
+      "size": 7563,
+      "sha256": "0e646eb1d5bcee4790981dc618d5116e30926e5f1cedf3eabab667d5fed5d9ef"
+    },
+    {
+      "path": "android_app/vendor/aotuv/CMakeLists.txt",
+      "size": 2949,
+      "sha256": "2360f5931f1bc5738215ae66939f54ca70d74823dd52d8b640245b6db7d8603f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/COPYING",
+      "size": 1538,
+      "sha256": "cd02b11ae407c9d6016682f39e14b5c4feb937d57ed182b409b3ccc092530448"
+    },
+    {
+      "path": "android_app/vendor/aotuv/LICENCE",
+      "size": 1538,
+      "sha256": "cd02b11ae407c9d6016682f39e14b5c4feb937d57ed182b409b3ccc092530448"
+    },
+    {
+      "path": "android_app/vendor/aotuv/Makefile.am",
+      "size": 1076,
+      "sha256": "f42b8b14e95cb36591c51e8a3b7c631eb848a2c2971ed25e2c8d81fb77a3a355"
+    },
+    {
+      "path": "android_app/vendor/aotuv/Makefile.in",
+      "size": 32953,
+      "sha256": "c072a1d5970b153b97b2e7ef9ec6a48e20d25af119a80eaa2ebde56fb47db53d"
+    },
+    {
+      "path": "android_app/vendor/aotuv/README-libvorbis.md",
+      "size": 4933,
+      "sha256": "d2d01f04c97f3f884a298b79d3f0bf84bf35b157ae18fea813cb5ce9bfc0ccd4"
+    },
+    {
+      "path": "android_app/vendor/aotuv/README.md",
+      "size": 226,
+      "sha256": "8758444905374d2933f7f0ecaccb5575a57d79641fa6cbf3352a995a41e46ba3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/aclocal.m4",
+      "size": 45088,
+      "sha256": "ba586cf1652aa436dd36a8a26bcec52e774256e38418a3b27aa3c45027f18738"
+    },
+    {
+      "path": "android_app/vendor/aotuv/aoTuV_technical.txt",
+      "size": 10245,
+      "sha256": "4e25b0c118f5c89570f4bc5b181ac7c750b2cb01cc8a803a2b6700e3a159b623"
+    },
+    {
+      "path": "android_app/vendor/aotuv/appveyor.yml",
+      "size": 1874,
+      "sha256": "e2bdee07f460a5a4ff19281bc292d96f0f23dfbadea2e1379d91dc90ea447c9a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/autogen.sh",
+      "size": 257,
+      "sha256": "71eee788c44ddfee31d36eb5086781e15f16b2d2b4eb6a646cb809398d62c105"
+    },
+    {
+      "path": "android_app/vendor/aotuv/cmake/FindOgg.cmake",
+      "size": 2226,
+      "sha256": "969f15d59566f8646bb21842a87a86ad04c538d558598c4831e4869ec08b02f0"
+    },
+    {
+      "path": "android_app/vendor/aotuv/cmake/VorbisConfig.cmake.in",
+      "size": 453,
+      "sha256": "3b444fb51b86bdd611bdc1c84c906fe112fdca8a04a3efc9d18699da0e14d7a6"
+    },
+    {
+      "path": "android_app/vendor/aotuv/compile",
+      "size": 7748,
+      "sha256": "9bf458be39d07c9a403bde5cbd3b6e860e2c37c03dcc18af3604faf20ce5ff28"
+    },
+    {
+      "path": "android_app/vendor/aotuv/config.guess",
+      "size": 45763,
+      "sha256": "b779c045df641605564a252c6c3dee35c86a76a4b399e7020aa1841abf729e0d"
+    },
+    {
+      "path": "android_app/vendor/aotuv/config.h.in",
+      "size": 2759,
+      "sha256": "cb6c7b9024fcd2daa1b2f9298ac04c3e722aef36f77c82a21b1332b93c0f66ec"
+    },
+    {
+      "path": "android_app/vendor/aotuv/config.sub",
+      "size": 37937,
+      "sha256": "f1bf9afba7b2fdd05a384ef7a7888f44fa3d94d3b533fdf67d87c01313775d09"
+    },
+    {
+      "path": "android_app/vendor/aotuv/configure",
+      "size": 494396,
+      "sha256": "57683b03bc4532aeea148c4fb9339c3779001720a451ba9815890ff44f4d511a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/configure.ac",
+      "size": 9922,
+      "sha256": "12bbdafe120ad3d520dc448ad0192d1cdae11b8c077d347cdcf495c815b30708"
+    },
+    {
+      "path": "android_app/vendor/aotuv/contrib/oss-fuzz/build.sh",
+      "size": 586,
+      "sha256": "9fc2d311a56427cc647596cbe1da84d848f6287b5d3be379a213f560f8b99ea4"
+    },
+    {
+      "path": "android_app/vendor/aotuv/contrib/oss-fuzz/decode_fuzzer.cc",
+      "size": 1223,
+      "sha256": "0b6c2017633c2810694c6cbc5608ff351624eb43d46e8c351783f73aa1e03db7"
+    },
+    {
+      "path": "android_app/vendor/aotuv/debian/changelog",
+      "size": 6968,
+      "sha256": "fa9829650a16bff44cd208e4d6b6755a85eee4a7c95980b4d074b6dc0bb89777"
+    },
+    {
+      "path": "android_app/vendor/aotuv/debian/control",
+      "size": 2318,
+      "sha256": "cfbca5835d1d49a84ee51047be9fa58677b27eff6d2a8276b6b5176285deb4f1"
+    },
+    {
+      "path": "android_app/vendor/aotuv/debian/copyright",
+      "size": 1733,
+      "sha256": "4f9e6059633a4155f6275b0c19dacc753318f90e9c10ab0e1972debcd82f92a4"
+    },
+    {
+      "path": "android_app/vendor/aotuv/debian/libvorbis-dev.docs",
+      "size": 40,
+      "sha256": "545a6aa0c78b6fc01b05d8af1e9f3c3d794b05189f30100892df9ca8a1d9c5cf"
+    },
+    {
+      "path": "android_app/vendor/aotuv/debian/libvorbis-dev.examples",
+      "size": 29,
+      "sha256": "12f666b1ca8212f27bb3610af43fe32bfb90e0d08266be66fb56927681d1769e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/debian/libvorbis-dev.install",
+      "size": 608,
+      "sha256": "f7f6c82736a0b1e7c4743e69b5af42f5de592947488aa7091eafb316219bafd6"
+    },
+    {
+      "path": "android_app/vendor/aotuv/debian/libvorbis0a.install",
+      "size": 35,
+      "sha256": "fc6061fd66070c4411f89b1a96b6eb30f3d0ade6bea9a63af3bdc7a75452495f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/debian/libvorbisenc2.install",
+      "size": 38,
+      "sha256": "0b904642de3c63ae536cafd7a4a18116b3feba8b06092e64464eb667d78e86d8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/debian/libvorbisfile3.install",
+      "size": 39,
+      "sha256": "40e2f195740d609a3e9358628570231e805b1a897e9438b0d0dafa404fc3c97f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/debian/rules",
+      "size": 3487,
+      "sha256": "649792a1d23a697a7276c640e4e4dfae2dd45088913c0a23d9e3f7671ae58c31"
+    },
+    {
+      "path": "android_app/vendor/aotuv/debian/watch",
+      "size": 96,
+      "sha256": "d5da08ed558f1364ba2abc73beb9d8a8f0ef18b55caa8750d04e35ea99136163"
+    },
+    {
+      "path": "android_app/vendor/aotuv/depcomp",
+      "size": 24359,
+      "sha256": "f46c8b1261bf85dc2ffcd006544306d00440c9fa725c4a6dfc342b837d25c8e6"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/01-introduction.tex",
+      "size": 23889,
+      "sha256": "6ff09927fb9a27d67a7019bdaa419f6c2e73d056d810569cc4250fe1c7abf78e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/02-bitpacking.tex",
+      "size": 8778,
+      "sha256": "4c040a5f05454567bf6df8184b8ced530e94e8d4212264583446ca2b84f5b4dd"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/03-codebook.tex",
+      "size": 17872,
+      "sha256": "9ce1c0f181204310022444e7394ba67830b0850c74c5791ac69ccb258ceae7e3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/04-codec.tex",
+      "size": 29099,
+      "sha256": "36aae70f5bd97bce68b57568517b8defdcfc32de62ec1774e48e556f7084c3b4"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/05-comment.tex",
+      "size": 8338,
+      "sha256": "5ae3b72623781a0f002a5dcdfd72ac4912625a50fe80522dc5627039a0d7eec9"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/06-floor0.tex",
+      "size": 9350,
+      "sha256": "97b43f927f527dd7b40c1b318c7430e5811b9db052405e0af558eef05f3f9e6c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/07-floor1.tex",
+      "size": 16183,
+      "sha256": "fc5fa7a4796874de7fc7d6b652515e3a85b66453aa4ee6967340fc1672dfd84e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/08-residue.tex",
+      "size": 17682,
+      "sha256": "04b0834a315b12b9328d583e10f14bc786ca76512044b2718a65d1374ae27c72"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/09-helper.tex",
+      "size": 5074,
+      "sha256": "9ea26923e256db110f90385c99e872d5eb9eeee9aaa6128d4f33a880d1c3e46d"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/10-tables.tex",
+      "size": 4387,
+      "sha256": "4bca5cb2b06c94dc1ab8f97f6376f20b6b58f328a9fdde10cdb744e9c6b0027f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Doxyfile.in",
+      "size": 48160,
+      "sha256": "9d3d6642dede7c496c02856582b7db4fa897d507a721fff85b95a7c48f545622"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Makefile.am",
+      "size": 3656,
+      "sha256": "bb7a39dd0af47d14fea9d7195eeb5271bf2be80fabdb83b178b6d0dffcabc791"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Makefile.in",
+      "size": 26268,
+      "sha256": "494c98d1dcee8de325dbc676c73cd856825093ddd3467d747aae1ceb4bc88997"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec.cfg",
+      "size": 86,
+      "sha256": "84597fb81af3180940db787fe7e5081a0b3b93792bdcd5b14ca327a5f94ec3ae"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec.css",
+      "size": 7224,
+      "sha256": "ec3c74100f4df1f92aa6e0675af68a7806789f796310b419cd0769017e3f05ab"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec.html",
+      "size": 560520,
+      "sha256": "44d40d985ade38b553df68f8b550a020b2969d4bd9f796c114af7fe329d385b7"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec.pdf",
+      "size": 417200,
+      "sha256": "fa28683850e5da9aadd2d4c2f7c746e3eb115387ca1e1c7cbffd7ea429367d7c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec.tex",
+      "size": 4280,
+      "sha256": "3036d947d6c553033e8820451b3fde9255e02e2a2f2559ee51d76e98f1eeed5e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec0x.png",
+      "size": 3639,
+      "sha256": "5f0388845201a66afa0942874411ce5131496c74c14a4d96906f34b18b24ec55"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec10x.png",
+      "size": 6909,
+      "sha256": "750a21e132907216645ff298e5097dcbede9d40227fdd378429a60e880d29a19"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec11x.png",
+      "size": 7365,
+      "sha256": "84b1a8f8d7811affd34e75bb9b6a9cfaaf86c22942b56b8d50508f7dfd921d32"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec12x.png",
+      "size": 6550,
+      "sha256": "5e2454534ad5b66804b6d188d44c41c8ca4bc33adee0f87169c42a15c63e08b5"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec13x.png",
+      "size": 4135,
+      "sha256": "2fe3d00069aee601d7ab6d2ceab1341a9174b7b40a076b994fd09317ce371f91"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec14x.png",
+      "size": 4176,
+      "sha256": "6022407818b9d4307590ef12114350e598fe06b6cff50df29c46b799c187f058"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec1x.png",
+      "size": 2643,
+      "sha256": "5dfec76cfad651d5103d0b84a06bf65bd5edbe9d40f512099b0c2b9fb753a47d"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec2x.png",
+      "size": 2639,
+      "sha256": "8027d80db8b93980dc5a3fcf6e779bf0af83efaa16b3ce4b694b0a09a902da30"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec3x.png",
+      "size": 2643,
+      "sha256": "6e51f28a6d2ca404609e99d87514ae586950a73cb3e79ced926dcea458dd87b0"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec4x.png",
+      "size": 2643,
+      "sha256": "39726dd2c0286a638483383a27d2ef0d78f5bc762c41ec8c9cef91770d579440"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec5x.png",
+      "size": 2647,
+      "sha256": "24526947c9dc3e2ac509ae656eaa8161e211479fe860e8c102ddb00a558f2436"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec6x.png",
+      "size": 2645,
+      "sha256": "b23f10b83d7673ac380e07736b474ecbff18185f1bf443010a4a65b3586c34e8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec7x.png",
+      "size": 4993,
+      "sha256": "683e62c39ad3cf89b2f42d0b93add4f9deb86956d6229e25abf6b90188f44727"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec8x.png",
+      "size": 5403,
+      "sha256": "aa3ba7ac7b3df8f8ffb94d9a07b4a126254d282055078b0bc29bc405dd6c19e2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/Vorbis_I_spec9x.png",
+      "size": 4176,
+      "sha256": "6022407818b9d4307590ef12114350e598fe06b6cff50df29c46b799c187f058"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/a1-encapsulation-ogg.tex",
+      "size": 6636,
+      "sha256": "7317257e3d6a36a55834a0695a52524516f155fb1ce7e6471c06d5d704d15b67"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/a2-encapsulation-rtp.tex",
+      "size": 342,
+      "sha256": "dd1b8981f71c49c099b69bb5136cdfb141bf89409200309230eb0be9f78cfa19"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/components.png",
+      "size": 9741,
+      "sha256": "5dd45267530036d463a60ccf8d5e21f099e18507545a15880dfd4ae242f3d82a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/eightphase.png",
+      "size": 11130,
+      "sha256": "d928eafbe5f5500e16dc4d9a9b6743844332d5ad7496e1cd1ac3b8ee29667c93"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/fish_xiph_org.png",
+      "size": 2503,
+      "sha256": "5ad6acc08e81978952f0817231f9166983fec952540eab966cba493ff73e7ac8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/floor1-1.png",
+      "size": 3420,
+      "sha256": "0f6ca87a6deb2e8239e0a1741ecaccec00afa6f469fa12d8d917456bad2431a0"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/floor1-2.png",
+      "size": 3752,
+      "sha256": "2aa4dda164aa7f44152419f0503f04ac0cbd40f26fd0a17598ae00d24aed81d9"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/floor1-3.png",
+      "size": 4627,
+      "sha256": "46a57dc5ee8f98dbf279258acc0968d869d204f6ecc3dc6c0fdc11cb4b359133"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/floor1-4.png",
+      "size": 4163,
+      "sha256": "db32ff30331d45f884b8729ab476c28336d1d5ca29214e511491090495e26730"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/floor1_inverse_dB_table.html",
+      "size": 5572,
+      "sha256": "d8a61d8542788e70fb8fe91b681575cb23f685e06a51faed6ddc7c52fe038ea8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/floorval.png",
+      "size": 2545,
+      "sha256": "4d61c1e956f0acfc909189e101117dc8781c92721172b5f1bdff5a433d981f04"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/footer.tex",
+      "size": 1264,
+      "sha256": "df69ada4477b0a2ae7cbfcc6abf14439d176d4d0f548e20fc0bb06a623a8b09f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/fourphase.png",
+      "size": 9992,
+      "sha256": "1cac06a3999801ac928ccc6d612167dc99b70b5468fae2bfffc8a93593d810de"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/framing.html",
+      "size": 15053,
+      "sha256": "9afedc8eee3940096278a2e86f49d58991ea749377671f0717c9767c4a912fa5"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/helper.html",
+      "size": 5969,
+      "sha256": "313cb01951a48cee9e082f6eae5ce29dc2053c198596782cf708839f5c49ec34"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/hufftree-under.png",
+      "size": 1206,
+      "sha256": "ea46391f6399a80a4cca82a73475aa83c0c89ff4e663d8d60df480736fa85aab"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/hufftree.png",
+      "size": 1228,
+      "sha256": "56ca1c2b07c549fa819615863ff084b829f113cb2ddf4419abc6660a5ce9e232"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/index.html",
+      "size": 2363,
+      "sha256": "95e71a6fd0f1a5b8771a97f8fa829ae28ca10e9677bc4fe7e79518c4a3ea64e1"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/Makefile.am",
+      "size": 1366,
+      "sha256": "90ac83f6d8a42f03bdac7f52d7c3f96b7f73987eea857f8d55d027de4d5a5114"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/Makefile.in",
+      "size": 16760,
+      "sha256": "3323db7c0de4d8800d4d6b8579af5b627861e9e3dea4b1a21bde99cea44e25ae"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/index.html",
+      "size": 1303,
+      "sha256": "7196df0526dc54542c19a98389e06d639d1515e8d7975136858dd2d69587e131"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/overview.html",
+      "size": 6090,
+      "sha256": "276582f5adebeeeaf4c131a5c915c569daa6aa416a864a50dff8bdf903dfae14"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/reference.html",
+      "size": 3816,
+      "sha256": "f0b7854c16a1d50cc104ee9c2300c6a7cfa64f80eb58ac247fdc867c55a41253"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/return.html",
+      "size": 2341,
+      "sha256": "39ab94a023cf26854a7934db4c860e71e54f788a6b069e383ecc8ea9b3291b7a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/style.css",
+      "size": 286,
+      "sha256": "efa1e863680893847f20e183cef263608414530ea3e358cc76d8d6188d385855"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_analysis.html",
+      "size": 2715,
+      "sha256": "865b0ee7b5c99db253ed440d10dc9f844e809389881a90341bb09069594a6466"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_analysis_blockout.html",
+      "size": 2175,
+      "sha256": "5b170c08c9a258b66a3997c116a3406a2e44ad79d4e03d758b85c4dae5b28159"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_analysis_buffer.html",
+      "size": 2189,
+      "sha256": "f4fc06d3687012c7dabe377e66fbe09d21f1f5df708d15d2463ba570b5294637"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_analysis_headerout.html",
+      "size": 2679,
+      "sha256": "ed669bb1bf1efc0923373bf0d209d8b3c0f58be0a6fb9c925d61f9612365d8f7"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_analysis_init.html",
+      "size": 1631,
+      "sha256": "395ad5a94bba5454abf1f72949572a14c0e5dcb117fd9dc997a73373b62f13aa"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_analysis_wrote.html",
+      "size": 2115,
+      "sha256": "98081fa027ef9243e7dfcd28cb7971ac0febed9c07ead798f8bbd18e6a44e718"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_bitrate_addblock.html",
+      "size": 1950,
+      "sha256": "785d0ddb6678f5650934ad3f278f0d3ffdca390e9ba9075129143cd1d009e897"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_bitrate_flushpacket.html",
+      "size": 2189,
+      "sha256": "5bfe9e92e1d02ca9fbe9005adc385861dd3cd982d871cfb8ee800374d0d33d5c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_block.html",
+      "size": 1631,
+      "sha256": "9ab3ec041aca7e103ea6701c3f2efcf751747ca9f9420f9c9030227248171bab"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_block_clear.html",
+      "size": 1354,
+      "sha256": "b54951779c24bde88787543b0e024e7e5bda9638db23101300700a4a953c9e28"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_block_init.html",
+      "size": 1619,
+      "sha256": "7b6911d0b3538bb0a55e0dde05b01b13e4488a509e648b2f8d4d8227fd31e959"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_comment.html",
+      "size": 3032,
+      "sha256": "9be1b31d6fd7453f95f698baafbe28308f9c4f9249879f82406d3a6adfa5d2cb"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_comment_add.html",
+      "size": 1856,
+      "sha256": "558ecc974aac0c5aa92009d9273cfa3602ac1c31eaa4516ce0076bbc1506c3f9"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_comment_add_tag.html",
+      "size": 2110,
+      "sha256": "f2a87a372e3083bd16b7d96f404ff4033ccf20f0b3dfcec7c7e3b2273ed99166"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_comment_clear.html",
+      "size": 1902,
+      "sha256": "9da33e5b3d8ee06161b59c23dddfbb4508062d0685eba05a26c08c99827ae4d6"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_comment_init.html",
+      "size": 2026,
+      "sha256": "41db6d237f96fb5fb4251d3f22034955c18569e34c5fc892bc09be69d6b93ac7"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_comment_query.html",
+      "size": 2047,
+      "sha256": "11bd6a8244dc3be4795205f2b0f7be250ea30ecfaf7f59afe07c978b52dcaee1"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_comment_query_count.html",
+      "size": 1686,
+      "sha256": "61beb9ed3de0e8d7d52bf2b8624942b00c7c4a0bfa203a08c7dbdfb9920a8ac9"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_commentheader_out.html",
+      "size": 1546,
+      "sha256": "18fd01f8744a3c931a5cc010047adf92dfab86c0a4abba994119a0ae8643ea87"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_dsp_clear.html",
+      "size": 1466,
+      "sha256": "390bf78ddd3af953c3cd4a0acd390d717a4c8b79ea20f6cd778b12beef2d5560"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_dsp_state.html",
+      "size": 1418,
+      "sha256": "c835ef2d77f8487dd7642cd17786c079671b451a505408925cbbceb11eab8594"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_granule_time.html",
+      "size": 1578,
+      "sha256": "86aea1aa659fde303ccd69d0f55b6c069200aa06648c1741cb871760cf928d4e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_info.html",
+      "size": 2473,
+      "sha256": "2da8f56561d70183722810a00bb938a26a5ab84fec9153a6a7b8ae57752d9ed3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_info_blocksize.html",
+      "size": 1641,
+      "sha256": "80d43939c72ff8ac78f0cd308e73b35a735ea63cd1c759440918ade50e0d06d4"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_info_clear.html",
+      "size": 1340,
+      "sha256": "6d4dd48e35eb5ccc4dbb37e47d9ace1a803ef86d5188da678491fdcff946c79e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_info_init.html",
+      "size": 1389,
+      "sha256": "64fc1485e22ed046aaf92235e44eb40428b4b1447f43d2686f12d13e874dcc30"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_packet_blocksize.html",
+      "size": 1688,
+      "sha256": "bb46652f5311d4a8ee9cf9e748251e151674f6df85ff756d64c922040fdb7f33"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_synthesis.html",
+      "size": 1842,
+      "sha256": "cbf9d6c4e482393db5c2dcfd3be5fb86fba50f1ace8f7c299ab9a03d0bf6bfcd"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_synthesis_blockin.html",
+      "size": 1888,
+      "sha256": "4a12132d237c7970d72ea575734569fab8de67948191d14e7a88832064543579"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_synthesis_halfrate.html",
+      "size": 1744,
+      "sha256": "fff3aba14774a7d67ca19b7cb985957b8145fa376484ae16b2e4f5ab9669aeb8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_synthesis_halfrate_p.html",
+      "size": 1568,
+      "sha256": "4228539c3766f742edb3a7e31f1e1c6ace66670eaa03368a7ea556705a5f5c55"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_synthesis_headerin.html",
+      "size": 2391,
+      "sha256": "9d5a96fd5b0f4f849e63fd0f028c4f968f150746b953ccb087b6b9ac6985928c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_synthesis_idheader.html",
+      "size": 1566,
+      "sha256": "1e9dc490c4312e7c8d6fa95904804d19e2ea00f863ebf9140d7bc3c2599b197a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_synthesis_init.html",
+      "size": 1781,
+      "sha256": "144521254f75cc7f0205072c23e2cefa421eb1715ec283cfe8003143473ad83d"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_synthesis_lapout.html",
+      "size": 2309,
+      "sha256": "9d933b344922f066b348099dfd8df3095d17b3d2cd0a30b14d0de87083688073"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_synthesis_pcmout.html",
+      "size": 2338,
+      "sha256": "520fd46ca3137e4652e0214cb3a1f0f1845622cbcba63dbb7b267f3be9fb0714"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_synthesis_read.html",
+      "size": 1708,
+      "sha256": "bef4962ee2578bc7942d410a8cfd520c4527857d30b3b26da2e1525008da5069"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_synthesis_restart.html",
+      "size": 1565,
+      "sha256": "2a4f27a7383586b384549ac520739af0be1678c06fb661d9670ddf23c3a85b8d"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_synthesis_trackonly.html",
+      "size": 1916,
+      "sha256": "c541ff819d3f0870ca69f85cea4cdc41e0c95f7990a895d5b961504b114a6e6e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/libvorbis/vorbis_version_string.html",
+      "size": 1419,
+      "sha256": "e116f732fde34be80fddc76465dd056cadcf8c056cbe6e94563a27ee834c39a8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/oggstream.html",
+      "size": 8857,
+      "sha256": "1de923b92d13d3543d7e29ece4bcdf5800c23c5fa6d6e184939d8183c2c12f16"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/programming.html",
+      "size": 19393,
+      "sha256": "5b2d092277c101857d8a044c121a7c2e1d0ab964050a81474aafb579dc2e453a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/release.txt",
+      "size": 920,
+      "sha256": "bf5e5421c6c77b0238074a3dc3b137837460d593a7cabeeb2f0c56b90f042760"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/residue-pack.png",
+      "size": 32318,
+      "sha256": "e672aa80eff320a0dccd89b97515cc30e7d4a14b0b4e592f16fbf8b4acdc556f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/residue2.png",
+      "size": 20427,
+      "sha256": "322d491fddcc35c6199d6ce45e989af384e59aa9fa5fc9b94a6626bdaa94b58b"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/rfc5215.txt",
+      "size": 55786,
+      "sha256": "30a01b4e87f3f615b7ae2b5a1c6b0e1d71650514b58278529f95f2a3f18cdb24"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/rfc5215.xml",
+      "size": 49186,
+      "sha256": "d984be8a2a6446ed562c43a7ca064ee6ac75b8636d355fe887e089df1f5c5264"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/squarepolar.png",
+      "size": 8406,
+      "sha256": "419c59a5ad7bbc9bf1196ef26d2f3f861d054e2aeb57b7162ba0ae123ad46f44"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/stereo.html",
+      "size": 16993,
+      "sha256": "63264910816ce46deaebd4c4d6400b9e2cd35752690a05cb9d2c63b80c8d3b60"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/stream.png",
+      "size": 2171,
+      "sha256": "f9a97cafda7a5fcbd50b565632766ed665f3d67f2f84708652579f2018b6051c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/v-comment.html",
+      "size": 9330,
+      "sha256": "d54a0e8f8fc37df00660eb4c947fb46712e9755dd67212c397e88a1151f6f4aa"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbis-clip.txt",
+      "size": 7160,
+      "sha256": "0438dc77666bbde815e39a44abb1e752f52bf0ec217b9847397f78d241039db2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbis-errors.txt",
+      "size": 2833,
+      "sha256": "20473efa3e12f11b2cf94548e15c01980185e5ffe2cc17c6d05e819d6ad32cf1"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbis-fidelity.html",
+      "size": 6843,
+      "sha256": "296c4d92a3b70511a6a26639aa9469b2e9a429736e1d9343d20d44fe1bd24274"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/Makefile.am",
+      "size": 474,
+      "sha256": "c0bc8d6e785217936a318d66b0749a07f59ed8f8f04722548e6c8f294c5c2aec"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/Makefile.in",
+      "size": 15868,
+      "sha256": "517f287c546db1f30ca2360f73f8c5f85bedf4bdaa173a82d5ceb8a698894718"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/changes.html",
+      "size": 3752,
+      "sha256": "39c42c6136fdb954d11857da57bb242c20f367b01a54c519b214eda5d3a3bdac"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/examples.html",
+      "size": 5114,
+      "sha256": "508b9b2fa8146485c6940867855ea84009979b1f5c0c9d95788a81667df10df5"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/index.html",
+      "size": 1287,
+      "sha256": "5ed3334ee1e68754a2afbbcc049c1565e408f415987d27b5ad0b5dad95e83ebc"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/ovectl_ratemanage2_arg.html",
+      "size": 2689,
+      "sha256": "10e36645f8a0f3a23feea6a0e01527a09a8b25be202839f0ea0116f920e0ebce"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/ovectl_ratemanage_arg.html",
+      "size": 3372,
+      "sha256": "a64983fc84eea50814232170d6fdd898e23f7c2ff455da28ead0a8e9587bdd98"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/overview.html",
+      "size": 16166,
+      "sha256": "9aa1a7ea1bb229aafe64a411a445549892aade85cf91f7747f3c38e57cc55158"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/reference.html",
+      "size": 1700,
+      "sha256": "707eee70d48dc74d12e2ff0612d981cc49b01961f00db75faaa22d5bd507d687"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/style.css",
+      "size": 286,
+      "sha256": "efa1e863680893847f20e183cef263608414530ea3e358cc76d8d6188d385855"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/vorbis_encode_ctl.html",
+      "size": 6328,
+      "sha256": "6910d1d5853f9049212d79176b89fcaacbbbfacd439590f0cff5e5080f91f7f7"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/vorbis_encode_init.html",
+      "size": 2778,
+      "sha256": "e809e5ebfacc6934fa350f03914c0ef5118ed408dd9cc2541d8687e9714839ea"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/vorbis_encode_init_vbr.html",
+      "size": 2379,
+      "sha256": "0877b3239cad510c22ff42e1c2c17c661f344fb18fcd761834ec587fea83e9c4"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/vorbis_encode_setup_init.html",
+      "size": 2742,
+      "sha256": "23dd66c4ad0a8aeff2d0ee76efe79bcd00c75184ed4c6dd07dd4a9c0782bad8b"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/vorbis_encode_setup_managed.html",
+      "size": 3171,
+      "sha256": "698d919df5158a73a215efdbb14cd334a2387ef9f7927e2e3bdfc99c392c5d6f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisenc/vorbis_encode_setup_vbr.html",
+      "size": 2756,
+      "sha256": "c34a076a98243546fd69d5302992d9f834ce57f61a693e3ed10b1baced77b3a3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/Makefile.am",
+      "size": 1242,
+      "sha256": "9c7f0abe1e89c99399ae2fd85f37d14774db7701579ca5be7ccab9cfe6e0feaa"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/Makefile.in",
+      "size": 16639,
+      "sha256": "679cd55473ac377806c87aaed0ecb5988106663f5b0866e2891f99c7d8a6a370"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/OggVorbis_File.html",
+      "size": 4960,
+      "sha256": "64c6e9c22f7a52ff19d39d17a57726a9cc3c6491cee8aa4304127a4101f74a8e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/callbacks.html",
+      "size": 4960,
+      "sha256": "a6156cea4f1274d004903111751ecffd93b5106666aaa271a2688ee45e565ad4"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/chaining_example_c.html",
+      "size": 3116,
+      "sha256": "579399029fa5fe40285780bddbecbd4c23a1c5151e900ae856ec76ce6cb83419"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/chainingexample.html",
+      "size": 5710,
+      "sha256": "65cc2058ebdbd1eb31f9d299fefa8df2198c90d03b5c4ed95e35a7a0bb30a2bd"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/crosslap.html",
+      "size": 5482,
+      "sha256": "edbafe4e01ec3c969d7688d135e21183f2eb076c45b69f464a4472e7d14e0786"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/datastructures.html",
+      "size": 2496,
+      "sha256": "edeab52e7b5949b2e8323a4634675127d50a87daa287676068500312acdd9355"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/decoding.html",
+      "size": 3452,
+      "sha256": "c2aba6d03805c07ca1bd859ce5a6172844f49211cb663f0b5b68b5375f61c99a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/example.html",
+      "size": 5690,
+      "sha256": "a95b8220cb264a3c1d77d7cd95fb67d895cec6c68443e5381bafab26416792e9"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/exampleindex.html",
+      "size": 1089,
+      "sha256": "cb23495eb07697455cf61e78f60c1a5a1626edec45711bba91c62340083c1f50"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/fileinfo.html",
+      "size": 3644,
+      "sha256": "50f6aa89371b3b01fb24ec6a906869415bcf38138d004f5e8e5b2efa4545876f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/index.html",
+      "size": 1463,
+      "sha256": "4f8203d3c348297bf26e37e3b09afd53e72ab91bcff67bc8d80a490f8e30b266"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/initialization.html",
+      "size": 5236,
+      "sha256": "c69622d8f7c853e25b54b6f61ae890f0eeacf95734888343b620f558637f9a30"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_bitrate.html",
+      "size": 2584,
+      "sha256": "f79a1a02a1a0796a9203b0f14e475052aa8f2c85d581a7fb1b067a437582205a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_bitrate_instant.html",
+      "size": 1828,
+      "sha256": "8abf45d57927719b189e7cf8ba1898fc6033a17c94c4c9efcbfa769596e8820a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_callbacks.html",
+      "size": 4518,
+      "sha256": "fbf215f819939abf13b84708244bd199ecc30648e97c0fbdd0744c533dea3ed8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_clear.html",
+      "size": 2254,
+      "sha256": "be270d60834cbdb7adbdcd4a5c4f681bebb32f82bae03cc13494e40ccc7965e0"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_comment.html",
+      "size": 1972,
+      "sha256": "aa1a7c0d9e2ea536dc94e35d6e073f4d4dff7c31dc045c4b910e85b85583d572"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_crosslap.html",
+      "size": 3497,
+      "sha256": "203f28eaef3ce8350664ae7fbfba160244be88c89072f9aea76b0b0e09029ed5"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_fopen.html",
+      "size": 4504,
+      "sha256": "f2450b84d925c2417c63ff0ec0f0d92e0f59ec0ef2948a6728f133534082a6db"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_info.html",
+      "size": 2038,
+      "sha256": "d3db84e5e70dfa268d9a57068ab28c30d81961be49b1745a835ff95fae1810d2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_open.html",
+      "size": 7684,
+      "sha256": "eef9cfe4b0ab24e0fc40a6d8ef8901371146d9b4d8abd6680b16fd06861feff2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_open_callbacks.html",
+      "size": 6257,
+      "sha256": "62ead5fd1b24599fd48199a674cf034e239fdfc66a5926d53723bd670b477521"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_pcm_seek.html",
+      "size": 2287,
+      "sha256": "c7ffcefd971151b1ea43184cd7b6f3ed5ce960158dc3869bb5b619d141bd8c52"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_pcm_seek_lap.html",
+      "size": 3414,
+      "sha256": "5e3b2dbbc28a94ab867ae563e0749b530c7850d5a3b6e5e99bcb906321b87e3a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_pcm_seek_page.html",
+      "size": 2578,
+      "sha256": "3122ccb6670c6befb2dec73ada8d5c8dd09f36757e67a9afb21773087082be18"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_pcm_seek_page_lap.html",
+      "size": 3756,
+      "sha256": "3dc5c004991d819ecc578a47a352078576548dfe3e3eba215377aceddfbc7a43"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_pcm_tell.html",
+      "size": 1530,
+      "sha256": "c010b08b77a0bd104010b1614e128781fb313e6cbbf55cf6b6b64240e95d28ef"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_pcm_total.html",
+      "size": 1861,
+      "sha256": "1b4552546a1d8a157c9652667e29f66a6d81327ebb61d2fc7fba6707e4de3ded"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_raw_seek.html",
+      "size": 2365,
+      "sha256": "ce7fb0b32db3a3386df291992e330881d3d00ebfaccd163ac531e118cdcb0c5f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_raw_seek_lap.html",
+      "size": 3542,
+      "sha256": "403e7d788944d1914c4bc4a2c2cf75c18554543f65be5f4f0c41d6e2ad079c1d"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_raw_tell.html",
+      "size": 1877,
+      "sha256": "aa3d0b7acf90cb6e7cf5aea5819fe18a5db1c8349f4271e9aafaedeb09eaa5ba"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_raw_total.html",
+      "size": 1895,
+      "sha256": "28d7a78a7327ff86d8d1c529d8133e31787d570299382cb122e6f91689fe5890"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_read.html",
+      "size": 5559,
+      "sha256": "02ef2ba716130e29258c0b04708842273cf765ec47fe575b21d2e310057e2fc3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_read_filter.html",
+      "size": 3917,
+      "sha256": "ffa783f732da43ca588f6af8123254af662f1a9a5f1d8b39098a9bb9eee4b920"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_read_float.html",
+      "size": 3057,
+      "sha256": "335517b2e32de748c3269a447ea5e6af98895254e7470dbc3d9c56b233dab870"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_seekable.html",
+      "size": 1478,
+      "sha256": "d389e9865391d9d447af9c3f87c5bfc5dd6255dbde4436b8c0ad116cc0e9b136"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_serialnumber.html",
+      "size": 1874,
+      "sha256": "eb632b0e5d04871eca849087a06584e39b9a363e5abff6505ef29b137e6d092a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_streams.html",
+      "size": 1520,
+      "sha256": "4d15608206ae2074072dfdb6798417be795b89915b13cd6c4c4b37e62c6bf546"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_test.html",
+      "size": 3703,
+      "sha256": "ea3ac24bc5b3722659084dda9507054186a89570a21388a4cbe819f7262ed1ed"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_test_callbacks.html",
+      "size": 4211,
+      "sha256": "604a9cb1d4c832f2639ce3cabe3b1bcf0ab8b32e9d372f92c7cb281cd56d4055"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_test_open.html",
+      "size": 2011,
+      "sha256": "4e851465a97bbe27da531f490790d7a4843d08fa19880f1ee70ba25de3c78833"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_time_seek.html",
+      "size": 2337,
+      "sha256": "012eee1ba8702f4eb075570176779491a425b1bf4e72c2033e0f9dc5b0a57a16"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_time_seek_lap.html",
+      "size": 3413,
+      "sha256": "0a3e9a127b50ced0746cc9ecc7bbfe729acf0f1a571584c05a4c5024ef61f01e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_time_seek_page.html",
+      "size": 2543,
+      "sha256": "48f2383e730a5b938f14b067fd7193841e54e07233d258344a46754bb74bca7d"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_time_seek_page_lap.html",
+      "size": 3788,
+      "sha256": "62d15d74abf7a9d91f2d9e015f5cb381b39e4ac7cc012b434fca748b8dbd955e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_time_tell.html",
+      "size": 1551,
+      "sha256": "d0dec5c1a8c3e993893a7b1692f0dc29abe09a3f209625c58d34ad5fd12c0ec4"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/ov_time_total.html",
+      "size": 1875,
+      "sha256": "ad2f6dd0834330c07a8ad13fbc230b0581cb4dd4c9f334048043e40b411ed155"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/overview.html",
+      "size": 1818,
+      "sha256": "68b57f4f64bc0711d4d72650bc4da843a45104806c773cf70b9f3bd8022f3e06"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/reference.html",
+      "size": 3236,
+      "sha256": "f0baf2f1e3b759b229b9cbaa2bb276eddea7390af1591c4ca27e612ec91a6dd2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/seekexample.html",
+      "size": 4360,
+      "sha256": "203aa5fd672e8b59906533f7a1834801bc5f9dd540cb6fa0fbc30a978577dcd3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/seeking.html",
+      "size": 4743,
+      "sha256": "107db8620a16f37eaf94bd0750f3b462e5cd9877f37decba24545710beb74e42"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/seeking_example_c.html",
+      "size": 2082,
+      "sha256": "28e22776f74ed43447cd7840c8f3d60bfe7b3f9020dad3250efb8a1348145f4a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/seeking_test_c.html",
+      "size": 2082,
+      "sha256": "28e22776f74ed43447cd7840c8f3d60bfe7b3f9020dad3250efb8a1348145f4a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/seekingexample.html",
+      "size": 5407,
+      "sha256": "7d818ea32eddfbb4003de4690c15ff4f784632488490ae7d97201fbb0c736e71"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/style.css",
+      "size": 286,
+      "sha256": "efa1e863680893847f20e183cef263608414530ea3e358cc76d8d6188d385855"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/threads.html",
+      "size": 1602,
+      "sha256": "119902312bc2713119b2aadef4f881aac19d7436442d4621d3da59f6325dace8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/vorbisfile/vorbisfile_example_c.html",
+      "size": 2539,
+      "sha256": "d785ca29e05d2ed6b197eae78a104e8a78088a95ebe2c7ece2267730c97fa8f1"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/window1.png",
+      "size": 1703,
+      "sha256": "0744df634559a918fa9d490bad745b397ebf3a5b893acb869c5526c2f0dca592"
+    },
+    {
+      "path": "android_app/vendor/aotuv/doc/window2.png",
+      "size": 1601,
+      "sha256": "cb2d6a19a7ba06b558f11fdc4164eb582672cc4a68b421712f563085587559a5"
+    },
+    {
+      "path": "android_app/vendor/aotuv/examples/Makefile.am",
+      "size": 1266,
+      "sha256": "4c7541075b645d49ec7b3d8bf19d1705cb219d66d77f59cdb77f7f5530aa8f91"
+    },
+    {
+      "path": "android_app/vendor/aotuv/examples/Makefile.in",
+      "size": 23415,
+      "sha256": "099a04339f983e865a7b12a879907714d705c77d3179520c6da2f394734005b3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/examples/chaining_example.c",
+      "size": 2755,
+      "sha256": "b65ecfc5ace23f44ad07d447d29505697170205ed7161cfd56557a233421b551"
+    },
+    {
+      "path": "android_app/vendor/aotuv/examples/decoder_example.c",
+      "size": 11909,
+      "sha256": "2b518241004d5463d712923b0241fd3321d5144c0429407fdd1b19636ac31c8e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/examples/encoder_example.c",
+      "size": 9044,
+      "sha256": "2c2740d96be6521a04f8f7171bf6d96c6953634c911003ba3bf500a51567b861"
+    },
+    {
+      "path": "android_app/vendor/aotuv/examples/frameview.pl",
+      "size": 21248,
+      "sha256": "6225cb6a668f299d662e828243b367cbe87d56599e9036e24734db4cae1ea64c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/examples/seeking_example.c",
+      "size": 8332,
+      "sha256": "79c5fa7577bbd6a15c05e5b45d8314bd3c9c55490ac06e29e8b980b4a14b3a2e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/examples/vorbisfile_example.c",
+      "size": 3161,
+      "sha256": "32d773162dc8b69258fb0afeb2d1ed50ececd7b6fd66bbc5441e2ae0ad4e9c62"
+    },
+    {
+      "path": "android_app/vendor/aotuv/include/Makefile.am",
+      "size": 79,
+      "sha256": "8edbbfefd0fbbe94426ff138dac5ab554e4c0f02371ce2e4d731255259ae23d8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/include/Makefile.in",
+      "size": 19827,
+      "sha256": "64d117363c1428705d7f8899b1f7737925fdd1bb81bdc77111aa1513fad696da"
+    },
+    {
+      "path": "android_app/vendor/aotuv/include/vorbis/Makefile.am",
+      "size": 166,
+      "sha256": "7240be0ce532e450c67998e6b62218ed0fed2f1262408e0c311d18313d854687"
+    },
+    {
+      "path": "android_app/vendor/aotuv/include/vorbis/Makefile.in",
+      "size": 17955,
+      "sha256": "2d3b7c610b79d683249d19b8f1117f84cf8d3d0aa069133a9ed4e730cde5c268"
+    },
+    {
+      "path": "android_app/vendor/aotuv/include/vorbis/codec.h",
+      "size": 8629,
+      "sha256": "8acf5f2b6434cd249c15253b2285181c057f2e9b8ddc749e5104f8af6d49085f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/include/vorbis/vorbisenc.h",
+      "size": 17425,
+      "sha256": "9b2ca300d2a562d5c07df61071f4129cca7f2c59f565bdb5b41bb46528bfaca2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/include/vorbis/vorbisfile.h",
+      "size": 8195,
+      "sha256": "0bb085928afad6223c9b933f471676b983e6ae0ebd824db2c4b6f508cf8e9a0c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/install-sh",
+      "size": 16174,
+      "sha256": "10264fd1e92e1694ef13c13eebadbba32aafa397c8869e60fd587f18bb43d293"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/CMakeLists.txt",
+      "size": 4999,
+      "sha256": "c44fad96be4d4f252e0229a3f7af4a1fa3df491a57140822c41d57f476225eaa"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/Makefile.am",
+      "size": 1989,
+      "sha256": "2660b314b43ee1ea422b26a9d853d3fa4297964e7fabfacdd5ddf0176549dd25"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/Makefile.in",
+      "size": 38547,
+      "sha256": "a1ceb642d4ed691284bbd4c5c8bb21cc8b12759a4f356052351094d025dd2a71"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/analysis.c",
+      "size": 3185,
+      "sha256": "e166821425519b765a52f873a83f0a0fa4a27a894b05cfa381c31b8b95a9774c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/backends.h",
+      "size": 5294,
+      "sha256": "9a96b5825db7cd7eae8f98784ff38a3fc0ffa21c8c71d48ea41b3fd154bd611f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/barkmel.c",
+      "size": 2454,
+      "sha256": "ef88133b68a0f34937b71e9da200ea455ada4435f60c29942fa0b2b3c4c3f032"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/bitrate.c",
+      "size": 8730,
+      "sha256": "dee8cf6ba17bfc6853ed833097b761f1dcce4a0a452e154a2ad26fdc58f08eda"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/bitrate.h",
+      "size": 2021,
+      "sha256": "0ce4eb6aff007a7dc723e3d5a82a8ecae2c1e78661ae78516ea831cdc41e67d8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/block.c",
+      "size": 32330,
+      "sha256": "390707d5e8cb3377aafedf2bd53e729de439fedabef3da778dd254c1201e37a2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/books/Makefile.am",
+      "size": 96,
+      "sha256": "7dbe9eade42e5d5c715b5b6e260b5f9feb3247792a0e1be563b65317340c658b"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/books/Makefile.in",
+      "size": 19850,
+      "sha256": "867a4b4677893a8be00f4c0c362d7ad4b1c88a7a6ea3e12d8b19e701e4efb851"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/books/coupled/Makefile.am",
+      "size": 109,
+      "sha256": "9526cf45d1c6e28eeee39915b6d503033cb51ab15f1d2e229ca200eb7acc80cb"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/books/coupled/Makefile.in",
+      "size": 13315,
+      "sha256": "9da5aefa85f897a78ff5211832f70bb7f249164a9ce43a5eea6bed915aa93597"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/books/coupled/res_books_51.h",
+      "size": 471865,
+      "sha256": "57dd568fe528542f67fc5da8f38ca3a1e6c8b4335a61c478fdf48301b5e476e6"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/books/coupled/res_books_stereo.h",
+      "size": 645317,
+      "sha256": "57c22bad8775c606358c78388351dd6f3f8febe43bc0c995cd19aa2fc7ce99a7"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/books/floor/Makefile.am",
+      "size": 89,
+      "sha256": "c8d508826f644d9ce6f288a1035307199fa006ef7c1fae70d319941a1b59ea1b"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/books/floor/Makefile.in",
+      "size": 13289,
+      "sha256": "1bd7afe301d93ce3d5520d42a9e75591018b8963b1fcba9cb443a51dd0e234c8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/books/floor/floor_books.h",
+      "size": 51098,
+      "sha256": "8a3edb483830f6335d9fd28393f59ef6bd9ed0de0ac36385358df153d9580005"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/books/uncoupled/Makefile.am",
+      "size": 97,
+      "sha256": "b93ba5b1b4357399e2ff65f08fac8e2acf4f42486a15e48965991883f1364e09"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/books/uncoupled/Makefile.in",
+      "size": 13309,
+      "sha256": "827fbc5a567d3b1cb351bc545bb0d7bca1470e6e7a30621ba6f7e329a0352d95"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/books/uncoupled/res_books_uncoupled.h",
+      "size": 248985,
+      "sha256": "58d3fbda45b6e0fdfb6f6ea896649706f4eb661f89990d7f92fa0cf992932311"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/codebook.c",
+      "size": 13869,
+      "sha256": "a51abc947cd0c895f5a8bf0d1729590a2577efd98b888f3cabb125152f2296df"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/codebook.h",
+      "size": 5075,
+      "sha256": "ddb088f2517a92951a220c3c348f03a25b558b8671e1f1b4601d90f8562aeef9"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/codec_internal.h",
+      "size": 6000,
+      "sha256": "e438c8baf377bdbe2c6fe728d58b1ab809d4d4c31a8b2113623c0bcd33bdca63"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/envelope.c",
+      "size": 11124,
+      "sha256": "7e377bc9d10918b7f0aff9ee5c9298a32e683da63cfce429073cbd799fc8c9ee"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/envelope.h",
+      "size": 2196,
+      "sha256": "2fe3fd743bc89fbb759b43f9e4b8996a5d37e9879a535e0f6d2a0cbdc93427e5"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/floor0.c",
+      "size": 7112,
+      "sha256": "783faa0787f3ef59d463eec7a2af90d7dbea93c98c9d051e8d8b27580fdb72f5"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/floor1.c",
+      "size": 32008,
+      "sha256": "dc7805d56daf397b5b9ce8312b7a124b0e585908c5d30398c460bb5b1be8dfdd"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/highlevel.h",
+      "size": 1925,
+      "sha256": "4f3f68f547ffd7a1814795a5f8ba13a54e06f0789e62588b72d96a1b9e74c2da"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/info.c",
+      "size": 20546,
+      "sha256": "c4f730abc695f2fd1198f8246f4ca91a5928362590a6c431d018b09c077f486f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/lookup.c",
+      "size": 3339,
+      "sha256": "b7223cda4a8914b8f83eae0b35f19d37b28ee57036e566f473f87bf51f1a8bc1"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/lookup.h",
+      "size": 1280,
+      "sha256": "1c9a163300c9ee92275011c68f0ed0173e848ef2bcbb90154d0d6c66a804a877"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/lookup_data.h",
+      "size": 10227,
+      "sha256": "10e8be7bd76ce0c3b3e66d6f51bee6159cb1435ca0e43d87772cae660a1b3b7c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/lookups.pl",
+      "size": 4057,
+      "sha256": "b73f5ccff52338984fc582b1eab7186621ba33e511e839205ac4072a150d62e0"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/lpc.c",
+      "size": 4645,
+      "sha256": "56c68d0374e01e9c2b847cb8123548ad56cb37a5901963b26a3088102e74f2af"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/lpc.h",
+      "size": 1202,
+      "sha256": "0b7976bb80d2249288ed3828caf37a9a9df4070f7ca3455f53bedadff25666ea"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/lsp.c",
+      "size": 13039,
+      "sha256": "2e301718db7253d1315b2f061253bf7af8cfaff937d32c3f471ad0e1dcedfd47"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/lsp.h",
+      "size": 1209,
+      "sha256": "a552a8072d754d0fcb1ab7bb05471ad7270a5f374a49c24f7eb63828a4533c93"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/mapping0.c",
+      "size": 33742,
+      "sha256": "c5a7ce30a57b31a85851f53f25008f2c968ed4dfe5e5998833e9dea042ae7ed8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/masking.h",
+      "size": 40867,
+      "sha256": "1708ac2cd2d6d4d807c9af4860868d0f0622f3c3f48fad2cf062fc55a8145dc2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/mdct.c",
+      "size": 16055,
+      "sha256": "3cedefe21dd3be65214d7e2680c6508986f81336397dcdf0bfc9017019971a85"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/mdct.h",
+      "size": 2025,
+      "sha256": "72b6a68498b26158440a05f570e598cbaad2765094188449d75ebd05dd283a89"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/misc.h",
+      "size": 2065,
+      "sha256": "01c434341a375b79361356a6a319bddf272d80618c37999c158378bf3cafe8d8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/Makefile.am",
+      "size": 326,
+      "sha256": "4e59981a6d725514f75fdc43e20aa984b35ef1946481759794076e5300db4bc2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/Makefile.in",
+      "size": 13510,
+      "sha256": "c901227249cab26088e08b81f040f293d0a49d348e3b7035a36a459e4ea65bbd"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/floor_all.h",
+      "size": 8561,
+      "sha256": "2dbaa1d1b7e9688790960d8409fad6ae878a73a5d1007c0026ddef50efebd659"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/psych_11.h",
+      "size": 2955,
+      "sha256": "ab0e010db56812eac37592892947e869769a1934ea8198b5b723dd251529fc15"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/psych_16.h",
+      "size": 7821,
+      "sha256": "928fd98ac293f1086f2c1606d3414a26d560823cdd25a73c0f6619330db3b4c3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/psych_44.h",
+      "size": 40779,
+      "sha256": "cab8108a0506989ff0092f59abb2159a4364364e13dc618bd3c6f277a3ec2a67"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/psych_8.h",
+      "size": 5331,
+      "sha256": "e94e282fe2eea666d3fa9539e5541856a90ff8da2000957a8db92bb876e40a16"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/residue_16.h",
+      "size": 5080,
+      "sha256": "002e853e68c2d76141daff5da9049ea5def7874230b8b830463ab8d24505e232"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/residue_44.h",
+      "size": 10247,
+      "sha256": "d04b08b320f96048a8b32d420d49b5cf07d49bfb90a49b16dd39f42b9611ed62"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/residue_44p51.h",
+      "size": 12577,
+      "sha256": "1455355ec635e301eef45368800a0f4681b3dccfe74d6a081b40d6233a175dc8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/residue_44u.h",
+      "size": 9450,
+      "sha256": "c4710f2909c829b0ce5d052f03eccd6e3b832f48e8e8cf174aa6732039facede"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/residue_8.h",
+      "size": 3391,
+      "sha256": "d1aace2724d100572429e592a7455eeb2449c77f5352903a0e108c2622dc9052"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/setup_11.h",
+      "size": 3082,
+      "sha256": "7479c834155aee85cb4bc680403f14113541800f54936e4b9d11b16819bdc9c5"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/setup_16.h",
+      "size": 3730,
+      "sha256": "a7197b6c5a5c95c39986c94290ba2f44f1be051a371736184375ce8e6b8488fa"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/setup_22.h",
+      "size": 3117,
+      "sha256": "789de6fca873a50f75105f7d2d3d191024ddb30506bda22e6487d75ac36603a5"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/setup_32.h",
+      "size": 3856,
+      "sha256": "8721457170c001ed6b44b998bc02fa3d1119b5ad4ed0380ea470b7a3ac427974"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/setup_44.h",
+      "size": 4583,
+      "sha256": "2aace88484ee879931dfd059b6cc41ae61b0d9f3a4072e1d4a1dd2f9fc1ab308"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/setup_44p51.h",
+      "size": 2050,
+      "sha256": "c0e74f182f7425663ebfc75711196875bcd3e31f18a59803965211a47b197495"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/setup_44u.h",
+      "size": 3081,
+      "sha256": "8067e76d3145105c179d5cb69f90520c33ea9eb2c9d59d65f2d23169bb5809f3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/setup_8.h",
+      "size": 3325,
+      "sha256": "33afc67724b28f75ff06ca451d88aab770a2148f344eb6325e356e1c46173b3e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/modes/setup_X.h",
+      "size": 4514,
+      "sha256": "4e18f2744eeb1da8eaccb58bc0d148d8479b0c1f7c9a37ce43cc56bae44254cb"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/os.h",
+      "size": 5365,
+      "sha256": "d6d1b2b6c02bfa1b6c4b6caf9773b953d77555fdf63d4c4f4c349122a1fecc2f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/psy.c",
+      "size": 66796,
+      "sha256": "ae2afa9305c7c2e68388aaa094e7d468ae2b804bbd87c290fabfa4a0335af9d3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/psy.h",
+      "size": 7424,
+      "sha256": "7bf1d5a893cc6dd6e03b90b6ca4844353da0bad5ab6ea525e6dd9f9938d1c6bc"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/psytune.c",
+      "size": 16787,
+      "sha256": "d1e0e03f52cf24ff427716ce39746ea94902a67977fa83e66347c9b475e3160e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/registry.c",
+      "size": 1816,
+      "sha256": "af257dd57029622c836b01081b13d034823d62aee9c633c20432c938d508f61c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/registry.h",
+      "size": 1278,
+      "sha256": "9b2b7af1c41cc3a1d2a0b8270c203acf8ebdc5c08c8694a9637443d30fd90b40"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/res0.c",
+      "size": 25801,
+      "sha256": "57977d4bae316e7eb0595ab65d593f72ef7566650a59020d6b7c6d7e55223fd5"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/scales.h",
+      "size": 2850,
+      "sha256": "1b28a0cc6a488e645f47213f678a8c154edc247763ebcf59c8c86295148806b5"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/sharedbook.c",
+      "size": 18410,
+      "sha256": "7d4941563f05f9302f4978d5442bba1f512c003f8b014aad76392267db97dbe8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/smallft.c",
+      "size": 23439,
+      "sha256": "de29b633d30740e93337efa2566c9599e12d75fbeca98b6def446a5495c90605"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/smallft.h",
+      "size": 1251,
+      "sha256": "43709dd0f1e6d03238d2af7a2cd53398f70447f385eec3dd27c219b09167fc63"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/synthesis.c",
+      "size": 5359,
+      "sha256": "227012387f0c0e24ad4e6a98c7fc4c102bfe51d73d0a788f00c5d5072b32c110"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/tone.c",
+      "size": 1061,
+      "sha256": "fbeded317f5397a00d57dde9eef09cf52abc691c399f27500f52a5dc2a0c5b1f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/vorbisenc.c",
+      "size": 42036,
+      "sha256": "42b5107156bb63b5d585631eb94e25df96cd174cf0b1d440892d536de9b38e83"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/vorbisfile.c",
+      "size": 78722,
+      "sha256": "cbb0f6b604846b31847a9c0c438b617dd7ec85dbf1a22bb1d4327f8792ff1f5d"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/window.c",
+      "size": 130781,
+      "sha256": "7bdb99e07476a5db492f2062b99bf7045a805a07bf31d5e0f781233a7f8b76d0"
+    },
+    {
+      "path": "android_app/vendor/aotuv/lib/window.h",
+      "size": 1111,
+      "sha256": "c0e09b2e21cf77e240f0864a27cdf96e1f6a65ae9ecf71df56317f2de775f0f5"
+    },
+    {
+      "path": "android_app/vendor/aotuv/libvorbis.spec",
+      "size": 3428,
+      "sha256": "118a21dd88068e943eb9e7597b2395a3868a7863b52bacbbc1bdeef1d469a87b"
+    },
+    {
+      "path": "android_app/vendor/aotuv/libvorbis.spec.in",
+      "size": 3432,
+      "sha256": "c0e0a7eae30583372eaf3a14b53753648ced77dff7907f604d9c22300b8c9c67"
+    },
+    {
+      "path": "android_app/vendor/aotuv/ltmain.sh",
+      "size": 338538,
+      "sha256": "07d69b0f5289718e17f9c3955db1db4e8c48119a689bc9eedf6f77ae7c5602c6"
+    },
+    {
+      "path": "android_app/vendor/aotuv/m4/Makefile.am",
+      "size": 105,
+      "sha256": "19ca8f30c1cdf74d2eaec148bb7da53a8a123d6cc24bc23269fb98ed766b2262"
+    },
+    {
+      "path": "android_app/vendor/aotuv/m4/Makefile.in",
+      "size": 13264,
+      "sha256": "9b28b6da7991580754440857d2b8c861f6f31be22765315d147ebd437aeb5ec2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/m4/add_cflags.m4",
+      "size": 420,
+      "sha256": "fae5a87c97fe7bec1dbad9ee358d54bc9ef9ac8b817172b3e2831ba31f4888e2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/m4/libtool.m4",
+      "size": 315069,
+      "sha256": "12285a4cb2cfd243dc5f987491398f4d98a29adfba1cc4b9f9b4031448a58e4d"
+    },
+    {
+      "path": "android_app/vendor/aotuv/m4/ltoptions.m4",
+      "size": 14951,
+      "sha256": "4a1e8e9fb95181ac7d424c5e5da54b2b7e824aeece82f6bb0305e13f110dfda3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/m4/ltsugar.m4",
+      "size": 4508,
+      "sha256": "aacf34995d693ee40f9829c8354055ab32a16947afcb4095d0073a7b4d40a315"
+    },
+    {
+      "path": "android_app/vendor/aotuv/m4/ltversion.m4",
+      "size": 722,
+      "sha256": "df445e7990c8dd7767a6859aa0264923d50a57b55b3080f6033469e11d4fa1a3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/m4/lt~obsolete.m4",
+      "size": 6239,
+      "sha256": "aeffdbfcc2c8b13574a0115fe9a82128fad7d1e08338da9a4030526ca06122e4"
+    },
+    {
+      "path": "android_app/vendor/aotuv/m4/ogg.m4",
+      "size": 4074,
+      "sha256": "46268c9906aaa504ddb6d6be5c039b172d045843d1612dc872f645ad3bcd45d3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/m4/pkg.m4",
+      "size": 5374,
+      "sha256": "170244f287838beb5e4f40eeb764a2ab44c194a4f427668a0f9503655ff3329e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/macosx/English.lproj/InfoPlist.strings",
+      "size": 142,
+      "sha256": "cd2a1689466d976fee888abab2c97da7e9876ab1a2233072862d6707621b958d"
+    },
+    {
+      "path": "android_app/vendor/aotuv/macosx/Info.plist",
+      "size": 1031,
+      "sha256": "982a22e1c513a4b03bf465fd1d0a7308c99c4b2e9304fb8fd2dba00802196cbf"
+    },
+    {
+      "path": "android_app/vendor/aotuv/macosx/Vorbis.xcodeproj/project.pbxproj",
+      "size": 48417,
+      "sha256": "b43330475ab80b556efbeaabb1924db44f85a292413ba5bac51cf37ee91ef680"
+    },
+    {
+      "path": "android_app/vendor/aotuv/missing",
+      "size": 7093,
+      "sha256": "fcfe609a5d7d892d3dee1e990309e9ab8898897762fe8e6138285670517a4038"
+    },
+    {
+      "path": "android_app/vendor/aotuv/releases.sha2",
+      "size": 3474,
+      "sha256": "5f3e0d06b7fd0b7687053f8cc3ce82a52a58ec01376f0fe150570955845cd62e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/symbian/bld.inf",
+      "size": 1657,
+      "sha256": "a5f144b58bc998f1116a79df45fce01c47efe448d0d34fa27e2b1ded8fc6651f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/symbian/config.h",
+      "size": 2638,
+      "sha256": "7eba257b9e79c832f4bcae5a03222fdc6391ba3e41170c00d0c31470352010a3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/symbian/vorbis.mmp",
+      "size": 2122,
+      "sha256": "48ea94d7c8a7e65f84d30a2cee2db88e00fcafc493337ac8c6416a046b6f9f57"
+    },
+    {
+      "path": "android_app/vendor/aotuv/test/CMakeLists.txt",
+      "size": 186,
+      "sha256": "f6699fc20a6409bd1c67faf5fa04124dfdabba5ab76a5b4b253baf2d8f51acef"
+    },
+    {
+      "path": "android_app/vendor/aotuv/test/Makefile.am",
+      "size": 482,
+      "sha256": "70385dce08796ac6033824991fd9165854ffe15f1cc576118ced0ef1c5b102bb"
+    },
+    {
+      "path": "android_app/vendor/aotuv/test/Makefile.in",
+      "size": 19758,
+      "sha256": "0f04569408a1aa3912b66cc36cdd22a49ce1b3f4447fa1d9fa1ef6dfe2d00b6e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/test/test.c",
+      "size": 2962,
+      "sha256": "de4b2af0aa6827b5912ae79dd29234fbd39c4d3b6129b44c40c0b9d2aa805f31"
+    },
+    {
+      "path": "android_app/vendor/aotuv/test/util.c",
+      "size": 1658,
+      "sha256": "b74ffa6bfe1c8acb93bf54b699cd7f529496702611ec19b3c18e45490bba3cae"
+    },
+    {
+      "path": "android_app/vendor/aotuv/test/util.h",
+      "size": 1216,
+      "sha256": "f30bcf0c356f466339e5e77c92c89c272ad7438cafd6d7340c77fe601ee4d62b"
+    },
+    {
+      "path": "android_app/vendor/aotuv/test/write_read.c",
+      "size": 8265,
+      "sha256": "a04423d621fcc492ef2295a4ecb4e9124cf2cfe943f149090bb8f983d9e6ea4b"
+    },
+    {
+      "path": "android_app/vendor/aotuv/test/write_read.h",
+      "size": 1496,
+      "sha256": "8edb55d00eb17a188b38b3a051a76ca872d39be8c68cf2a0748c825e6ab6a6b2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vorbis-uninstalled.pc.in",
+      "size": 322,
+      "sha256": "70ccbd831b21fddea4d4386ab3e59a250c20f771a619f3a804f7aee3d6f18f22"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vorbis.m4",
+      "size": 4997,
+      "sha256": "b24c550d41b716c1eb2a68234664a933d7accbfa5ffbc17a36b7791f7eeb6db3"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vorbis.pc.in",
+      "size": 333,
+      "sha256": "eb3e063744c763993976ea7af539ba307ed9a260c24e58679ddf8437694becbe"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vorbisenc-uninstalled.pc.in",
+      "size": 388,
+      "sha256": "0e366ca7335cd6d5c1e85e6d4710835640b9e13ece20e08610e64d0568377181"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vorbisenc.pc.in",
+      "size": 383,
+      "sha256": "a4ced7c53bf496d790d8f164cf22a4c6ac0f14c9f70c5b4be438fd2a3016d47d"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vorbisfile-uninstalled.pc.in",
+      "size": 414,
+      "sha256": "91f3645c09802d657f3c79af82266b2baf0fbb2cfdbe6c4905088ec1db54dacc"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vorbisfile.pc.in",
+      "size": 409,
+      "sha256": "c78713f0897b40b7779264d0ad824fa66e96d1482925c8ec7452ad8a28e0bc54"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/16.vqs",
+      "size": 3475,
+      "sha256": "45f16cb2dd8bdef249f6b05c641e101f7d142587fdf4c735119f7352d9ec23f8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/16u.vqs",
+      "size": 3118,
+      "sha256": "f8cbf327b076faf01547eb01f439b92f562193f79a94a3031203b42bdec79923"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44c-1.vqs",
+      "size": 2480,
+      "sha256": "f3fc998d25691e3508dec003e4872f73a1312955298eac07279f481e40853cd2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44c0.vqs",
+      "size": 2448,
+      "sha256": "4a59595bd955ad6f965191afb72e8dd1922164b411ee99179bdf660c30ba4535"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44c1.vqs",
+      "size": 2478,
+      "sha256": "8b8d842940213bf42f08ed3b6502bf74ccd09a9e82cb720d8e35f1c859e3d3ea"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44c2.vqs",
+      "size": 1330,
+      "sha256": "5db2fba0e6a09a471025d8fd37a40adf6109b8e53e25378db680365a9153cee9"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44c3.vqs",
+      "size": 1333,
+      "sha256": "97f3721c707a51a4a7e26f7fd3cf314fa86647931813217c29272ea8e1763855"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44c4.vqs",
+      "size": 1339,
+      "sha256": "7b31f510489a3ba326f2f30dd9fe1850a434d8ee5eea1ed625d9461a1e03d621"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44c5.vqs",
+      "size": 1351,
+      "sha256": "7e5ac748ec5b81b76db8361c73160d8487154293763a5f975603911df05d7391"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44c6.vqs",
+      "size": 1538,
+      "sha256": "93d443726d1af8591a1d4257595f14551b736d1c963a739f88090c4ca79978c9"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44c7.vqs",
+      "size": 1540,
+      "sha256": "aee6b6d42cb907e94b2ec2147048b410a49e3d5ee5130e4d5a382ca6ab41ae56"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44c8.vqs",
+      "size": 1565,
+      "sha256": "7062c59e17a63cbbfddb2c8ca3cf65cb6f49d790ae69bef64be7504751906ced"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44c9.vqs",
+      "size": 1565,
+      "sha256": "393dc926736361fe8cbd3ff4dcaafc6a5fd46f7765f0f78510cbaac2abb95479"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44p-1.vqs",
+      "size": 1580,
+      "sha256": "c22739cea486dfa57d6a070c5c6da6866eb7bc07ac29263e451c633e27af4a72"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44p0.vqs",
+      "size": 1558,
+      "sha256": "1243883aadc59414db68ff1bd6c9533b3f6f4b247bad45f8c084a48bc10a6af7"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44p1.vqs",
+      "size": 1558,
+      "sha256": "5930934c02dfce28807fa46d2ed4e04441e801bb2337655529b46ee09f146319"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44p2.vqs",
+      "size": 1741,
+      "sha256": "b7ef3be567d5ceed6e219217d339057911d1bd6af3edb6015dc656360d17ac52"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44p3.vqs",
+      "size": 1798,
+      "sha256": "4b39ef91a63378a0d1895abeff8b982314307702a714e4b44a9ef86395a7edb7"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44p4.vqs",
+      "size": 1798,
+      "sha256": "b8f5649098a183294a9ca5aca1af8dc32fd6d68112ba3466f47e42213d60f89e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44p5.vqs",
+      "size": 1799,
+      "sha256": "1ea4b8c293c16bc2315ea1035803ebc1021d80d408b4bfb0ff10c4c74767a3cd"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44p6.vqs",
+      "size": 1799,
+      "sha256": "b78dfdadb7700ab5a1a60e37ebf2ee56eebb592bbe743fa9d50720fd6767edf1"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44p7.vqs",
+      "size": 1805,
+      "sha256": "8d52916fe2a1f535b0ba6a5b064f6740c868acda770d49a5338cc267fa8b5513"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44p8.vqs",
+      "size": 1809,
+      "sha256": "41ec776c701981b41de4d8e14a48a33b62abeeb086effc6764d75821688f7ae2"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44p9.vqs",
+      "size": 1814,
+      "sha256": "b7c650816418f89a7257204e4f654a8ee298ebd6356097382ef08710a43c19c4"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44u0.vqs",
+      "size": 1031,
+      "sha256": "2c1b205907c31ef4e452f7742bd2e4d87b62e8c4a243fb8039d744ba5aeeedbc"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44u1.vqs",
+      "size": 1035,
+      "sha256": "3c57e821a9aa99b55499a3e0b693efe9322d21b18dfd68206751daffb1690644"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44u2.vqs",
+      "size": 1037,
+      "sha256": "af467ea131714895ac02232ccbdfac1cbadf268582b480aff93935672b5815d6"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44u3.vqs",
+      "size": 1048,
+      "sha256": "3fe67e9ad62691db44d9780d8692b5f3c56a598a43b467cf1402fba6e7ed8650"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44u4.vqs",
+      "size": 1058,
+      "sha256": "2ed59a18473fc02e4cab7b777582fbd824eb87ff050aa98151034f9db2187e6a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44u5.vqs",
+      "size": 1273,
+      "sha256": "45f8dbd7e1dccabe6945c91463ac1425ee253327651900c7a62ed50d9b4a00aa"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44u6.vqs",
+      "size": 1278,
+      "sha256": "36b2a715f585cbaf6b350b7953774674f168e098cf17038d4db04006e9871442"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44u7.vqs",
+      "size": 1315,
+      "sha256": "a1dcb843e1a9c904727a8641380f81e1126a5b2bf077c5f74cbc5a6d18449d94"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44u8.vqs",
+      "size": 1453,
+      "sha256": "96334c03313dae5d8fb1a48570ed9c4bf275607ab81c21250691ed0a43138995"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/44u9.vqs",
+      "size": 1471,
+      "sha256": "d81aa12985d5d39b0413f679768cfd4f3bf01f23388e020ef153857818d22d3e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/8.vqs",
+      "size": 1879,
+      "sha256": "7efa775584b8b8e6b856a3db2f01f9fa333bdbc0a9bfe19e12aa742356188a4b"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/8u.vqs",
+      "size": 1596,
+      "sha256": "663bf80a1e30f28c454861936cf80029bfb3bc4911dddcc98edc4d8c1c339c9c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/Makefile.am",
+      "size": 1239,
+      "sha256": "83ca493a401a5a0de096d22c922ace9da2ed74739ddf3c613ff4a2d08d24f730"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/Makefile.in",
+      "size": 22379,
+      "sha256": "ffdda033261b32c2a15f6d56b94df354d577700763c66d22cfc860bc468ce68e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/bookutil.c",
+      "size": 12261,
+      "sha256": "fe54cb4621e91161819f38a2f49088630ed11864f8fedf3504dd648e5716a900"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/bookutil.h",
+      "size": 1796,
+      "sha256": "8530e60f19336f0e64d1886f0cc99dfea4548d561b442b8bb09f0dba9a5eff47"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/distribution.c",
+      "size": 6714,
+      "sha256": "cc3e124c7b97cd7f874b2eabe283aa0f04dd799c50d0f445d71432db746e2af0"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/floor_11.vqs",
+      "size": 191,
+      "sha256": "bae5f08db8f061640f7063f845f5c26b949c3950161742b328b3666575c7c68f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/floor_22.vqs",
+      "size": 667,
+      "sha256": "0f9d2dee84a9b30c711b7e266589e81400322a33da15ca880643e3227bbb20c0"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/floor_44.vqs",
+      "size": 2401,
+      "sha256": "15aa7102290d4ccbfbcd11722cfee30d81b84b749f3d320e2311e04e59978172"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/huffbuild.c",
+      "size": 5031,
+      "sha256": "39ea9b43822e4068eb2ffbf1299f0a215d7848b6d2d4c7639741dbd1eadec152"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/latticebuild.c",
+      "size": 5270,
+      "sha256": "1fe80671dc065ffb8a32b1992b03254435d5691324347caff01784e8de0ee92e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/latticetune.c",
+      "size": 4399,
+      "sha256": "b73d1fd913a314653f049f4f5086a2831e3322c321a6b0d63d87367baac82784"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/localcodebook.h",
+      "size": 5183,
+      "sha256": "0ac962d3de0b76d962abc4790442f801e9daff44b5fee37577ff28b22cddbb26"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/make_floor_books.pl",
+      "size": 2704,
+      "sha256": "08e4911c0d7baa5a8e7f77a469f2320bfd9134e12326b0d08ac90489281472e9"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/make_residue_books.pl",
+      "size": 4440,
+      "sha256": "e7552fb94891be0369a9e36cc53ff1c612c674d05548f56adfb26d1c5e59803c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/metrics.c",
+      "size": 8678,
+      "sha256": "6a9e4500c27a048bd00fec2bf3c35d7ae3b46b65498ed8090ecd243bd6087e2a"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/vqgen.c",
+      "size": 16546,
+      "sha256": "5d8c5323f93b0655b2d288065c9610ba947a81b131408a0af650d22d69d2f9be"
+    },
+    {
+      "path": "android_app/vendor/aotuv/vq/vqgen.h",
+      "size": 2457,
+      "sha256": "29d1b7345ef9b9ed04e2b359f4d77b54a009b1eb85035c24ac5c07ede4c801d7"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2005/README",
+      "size": 450,
+      "sha256": "a4af487632875c23dc40736a7af677f89c2c106d0e098f349fad086642b7d8a8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2005/libogg.vsprops",
+      "size": 775,
+      "sha256": "f214b783ba47df750182e7d952f8ef615ddbb23a4aec105d5653e9eff73f17d6"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2005/libvorbis/libvorbis_dynamic.vcproj",
+      "size": 28977,
+      "sha256": "8bf91306766adc2683b5cd33c265a2cb97b35c7c11ece0faa4e4bcd3785a8931"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2005/libvorbis/libvorbis_static.vcproj",
+      "size": 24049,
+      "sha256": "4a1e019f12029bc9d3634a7ce3d4e24c8bf8d0f80e83903ee000457ff9f14469"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2005/libvorbisfile/libvorbisfile_dynamic.vcproj",
+      "size": 8462,
+      "sha256": "27fd44c5738d588a9ba4842f0af685b914f43cff02224362eaa751299b384984"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2005/libvorbisfile/libvorbisfile_static.vcproj",
+      "size": 6450,
+      "sha256": "d6ba247f1871be86f406f73e5c44d4629710621ffc2e3699f5983c481f801322"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2005/vorbis_dynamic.sln",
+      "size": 3585,
+      "sha256": "f7a6b9137459f4b8775779331425e528ba17a709553812ce68035191039c59de"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2005/vorbis_static.sln",
+      "size": 3581,
+      "sha256": "293b54b07235279f32a6bb68da002ca764636dfb5787ac1cd0f989e9aa7c1135"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2005/vorbisdec/vorbisdec_dynamic.vcproj",
+      "size": 8369,
+      "sha256": "ecfb655a5cae4985427fb95bf4f68511532efaf033dd72630e58606117f0de49"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2005/vorbisdec/vorbisdec_static.vcproj",
+      "size": 8453,
+      "sha256": "5071287bb516c9e32fe756a2478eb0693ffbd289353c3c7c19496278919899ae"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2005/vorbisenc/vorbisenc_dynamic.vcproj",
+      "size": 8413,
+      "sha256": "345e3a5832c8d5f7769c34981964b26d91266c9c9fb13f58ac40085bd4d7756d"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2005/vorbisenc/vorbisenc_static.vcproj",
+      "size": 8497,
+      "sha256": "a28a835b088afbcae583217ea624624416a1e6a9f3d7157960e602b715a78a3f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2008/README",
+      "size": 450,
+      "sha256": "a4af487632875c23dc40736a7af677f89c2c106d0e098f349fad086642b7d8a8"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2008/libogg.vsprops",
+      "size": 775,
+      "sha256": "cb9e9aed8c8b6c5dd09b5ade71680ec3165fb3565af584da8c77fff04f424aa9"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2008/libvorbis/libvorbis_dynamic.vcproj",
+      "size": 24641,
+      "sha256": "293937ebb8ae021864d38ceeaa0b359e8b1d5dd27c94333a194dfb01a2cdce45"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2008/libvorbis/libvorbis_static.vcproj",
+      "size": 24102,
+      "sha256": "8ffc4711b1a3704adf25c15581c845a7c938a04208240e6a94341501d28a85b0"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2008/libvorbisfile/libvorbisfile_dynamic.vcproj",
+      "size": 8462,
+      "sha256": "729f013f888f2b764ff596e6b5b108fa2fba8adb9ef1cf9c47a87f4f7945fb7c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2008/libvorbisfile/libvorbisfile_static.vcproj",
+      "size": 6324,
+      "sha256": "27d8726e8439e2d2501e5b981fb118ffce314c87af6ca60d479b521677c15f80"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2008/vorbis_dynamic.sln",
+      "size": 6544,
+      "sha256": "8328f8587d424bb9b3e95f4524c64121b7f33b632c9c8b7c750461599fa7efda"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2008/vorbis_static.sln",
+      "size": 6540,
+      "sha256": "e3710bcc7ef6ddc4474bf61e8efb27035409cd2939a011233812690fbee29275"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2008/vorbisdec/vorbisdec_dynamic.vcproj",
+      "size": 8369,
+      "sha256": "bc84c903ccab1b22705724d4343da7b17c09ba6710950f6e81c4a903d1caf9a6"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2008/vorbisdec/vorbisdec_static.vcproj",
+      "size": 8453,
+      "sha256": "7548cfa8bde978c08bd7492ecbbf16aad3331eb12f84b7fa7be808722e41abcd"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2008/vorbisenc/vorbisenc_dynamic.vcproj",
+      "size": 8413,
+      "sha256": "054a94888d7bb212c60159dd22ddade9f74b70afd2e70f68aa721f7fbbfc7f30"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2008/vorbisenc/vorbisenc_static.vcproj",
+      "size": 8497,
+      "sha256": "1c638f7579eda7eebb5d863ad59c3086a51768f6c0277dac48d0802e66c1e4ba"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2010/README",
+      "size": 450,
+      "sha256": "402b78ff41d46699b7abb96ca282180c5c576c4f581e515da5395ccd048f5929"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2010/libogg.props",
+      "size": 1142,
+      "sha256": "bd12a55edf2012f9dc350d7ad8d062cdef45ae7b31e3f9305a64512507458f70"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2010/libvorbis/libvorbis_dynamic.vcxproj",
+      "size": 16436,
+      "sha256": "956f0fcb17926ccd91964c4c7f50f75dfbb2e95c71f466c80c75910a1b1a340e"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2010/libvorbis/libvorbis_static.vcxproj",
+      "size": 13146,
+      "sha256": "6976a8015bbe9cfe6b8b97d10e65727c8d0c41e840c50d6751e3ce1e706788bc"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2010/libvorbisfile/libvorbisfile_dynamic.vcxproj",
+      "size": 12196,
+      "sha256": "99cd043ef30a3b44b9ee23487e259b552bc8be2c92d7b0dcf311a7f1501c38ed"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2010/libvorbisfile/libvorbisfile_static.vcxproj",
+      "size": 9067,
+      "sha256": "8b0013e37ec70ad664082cc07e5420e2bb8c0e87e0adbb5e25728cb274adae1c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2010/vorbis_dynamic.sln",
+      "size": 3590,
+      "sha256": "e4f5eb24636a99e28cef0e96d07073f67c20d74e9a0f8037a36c5fdaf41400f6"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2010/vorbis_static.sln",
+      "size": 3593,
+      "sha256": "29ffe8fd9e92572e6031ea97034951cbd247fc315747c424f9218a11a7158912"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2010/vorbisdec/vorbisdec_dynamic.vcxproj",
+      "size": 12373,
+      "sha256": "b67602dfe4cc13913633b59415ba4e9069766b594c3dd9e3ca23837d04592b5c"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2010/vorbisdec/vorbisdec_static.vcxproj",
+      "size": 12428,
+      "sha256": "85284716176a02e5504292b0fe8acc48a914f03a6fc6985623043f0e8e0c2729"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2010/vorbisenc/vorbisenc_dynamic.vcxproj",
+      "size": 12483,
+      "sha256": "eccbcec8d2fc33ffd1e362daa50b749483293ea68d50f0e013b802cb144bf92f"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/VS2010/vorbisenc/vorbisenc_static.vcxproj",
+      "size": 12538,
+      "sha256": "c85d7ff5f4e784512bd6da204ea4596c55b90d6530a4e9c37997ba374fe34259"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/vorbis.def",
+      "size": 1120,
+      "sha256": "e59c8a7d5e78bf805acfb90c1f66e68a952f0c9fb2b92c39a3cf17a501950c18"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/vorbisenc.def",
+      "size": 185,
+      "sha256": "35e51349a43cc3974739161d980da59ef53f94c932d0a41b080b013dc477afeb"
+    },
+    {
+      "path": "android_app/vendor/aotuv/win32/vorbisfile.def",
+      "size": 546,
+      "sha256": "4e7a4374af11ff5f9a848da7bbbce41b6425e667668e473969e18e7d48f6545c"
+    },
+    {
+      "path": "android_app/vendor/libogg/.gitignore",
+      "size": 615,
+      "sha256": "193a4c133e7ca2fb0e116b8d900c66a48fd4f6ea89a84d6583c97baf58e5d736"
+    },
+    {
+      "path": "android_app/vendor/libogg/.gitlab-ci.yml",
+      "size": 539,
+      "sha256": "8d56bc0698bd50fb9f56a8230c090bc6f7772cc47817d96c2cd8129d2bbdae01"
+    },
+    {
+      "path": "android_app/vendor/libogg/.travis.yml",
+      "size": 859,
+      "sha256": "38a7b6caf627d6a31f18a421d80e6d57c3c0c4d696fa8aa720564c98532de547"
+    },
+    {
+      "path": "android_app/vendor/libogg/AUTHORS",
+      "size": 205,
+      "sha256": "081c3cd725f0c13f3d8ca53d6a580d356d4ddd9b806eff69dd94a328509bedb9"
+    },
+    {
+      "path": "android_app/vendor/libogg/CHANGES",
+      "size": 3549,
+      "sha256": "e9a191d35d79120579ba026a354028a0f1ea2fb986dea3721d9ae1c340849640"
+    },
+    {
+      "path": "android_app/vendor/libogg/CMakeLists.txt",
+      "size": 6491,
+      "sha256": "4096196662da0541b7cdc00ad26db3ebf9f00e23255af99986bf9b1b39ec0f95"
+    },
+    {
+      "path": "android_app/vendor/libogg/COPYING",
+      "size": 1494,
+      "sha256": "29460b3b44148114c28cc2480737368428747e68374d16cb8d910949ded03d19"
+    },
+    {
+      "path": "android_app/vendor/libogg/Makefile.am",
+      "size": 1099,
+      "sha256": "6206858febe443d4d5e033deb08a1c9a1e867004034213fe67233ca1f5bae982"
+    },
+    {
+      "path": "android_app/vendor/libogg/README.md",
+      "size": 4744,
+      "sha256": "c6a3ff00b31918599fa3804a99fa78768b81da757f19bc964e33e5389e3ef866"
+    },
+    {
+      "path": "android_app/vendor/libogg/appveyor.yml",
+      "size": 965,
+      "sha256": "096ace90525ab6004bb86c6a303bf6933eaefae4fad33419cb7d61aa1fc62ff7"
+    },
+    {
+      "path": "android_app/vendor/libogg/autogen.sh",
+      "size": 270,
+      "sha256": "884798bc738de69adb35a491805c4a78da77cbff8babbebd9a05e9eeaa235bd4"
+    },
+    {
+      "path": "android_app/vendor/libogg/cmake/CheckSizes.cmake",
+      "size": 2128,
+      "sha256": "1d30bfd1b79d6959dacbcef120cf01eae9771f46380f49afe3737e3709a7622c"
+    },
+    {
+      "path": "android_app/vendor/libogg/cmake/OggConfig.cmake.in",
+      "size": 497,
+      "sha256": "10da2f9db5e03b69f9da54a80ba4c13775ab592a2125600e30de9411215b0c80"
+    },
+    {
+      "path": "android_app/vendor/libogg/configure.ac",
+      "size": 5465,
+      "sha256": "d0f3d78a72d4f5b0eae8d79b0e8e015ba87c37d6d7a26a61f3f2b90d9a17af10"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/Makefile.am",
+      "size": 316,
+      "sha256": "d77bcfdcef6eb3b1bedbfbfc7738ef1e96b64201fe1ed847e1a1f69bdf6ba87c"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/fish_xiph_org.png",
+      "size": 2536,
+      "sha256": "d9d43ccd360e8a2b5785d0b21061141cbca284c7fc378202fc139c47670ce0d9"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/framing.html",
+      "size": 14936,
+      "sha256": "3280ba231ef865a603db9c371d7345ce4c04e6c0bc95208d1fe2ab5aca96e6e4"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/index.html",
+      "size": 1944,
+      "sha256": "975dd35241cad9554b5de25243c131b83e444c03362b3a77efe1dc8257b33a83"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/Makefile.am",
+      "size": 2009,
+      "sha256": "5e0f279b892deeb46f57137a63621ce86a36fce71b7ea14a4a9426f088201a1a"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/bitpacking.html",
+      "size": 3491,
+      "sha256": "a746b397a6279045f9872df6fa7236019dea268088944ba9e2156741ca98351e"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/datastructures.html",
+      "size": 1781,
+      "sha256": "ff442d9a3038da10d7972d6ddaba03db80703cb95685fca76a3380d89f4c74ab"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/decoding.html",
+      "size": 4120,
+      "sha256": "b8a74fc8bde34f8f6a0786b4e894540651b5c8f67d69d9b0bd643ac553ea8803"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/encoding.html",
+      "size": 2965,
+      "sha256": "d1acd9a27570312c2bff44a93f4d4ee2be48895d9c30e6c9dffe5781c37f2d31"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/general.html",
+      "size": 3787,
+      "sha256": "a2773ee12f129ba0efc2a723719350458ccca731273f0eac1880df50e4a050e0"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/index.html",
+      "size": 1102,
+      "sha256": "4d650b7036532e5b54991a1f950a6fcdfff80f98cb0c7b69bf5ac7055843d0dc"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_iovec_t.html",
+      "size": 1457,
+      "sha256": "ce13be18f566f4f2c9adb84360674f29aa14c74416af39998c27e82c085a42a8"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_packet.html",
+      "size": 2334,
+      "sha256": "01dff1eaff53d5d605ad817c532d9e574b0ea778dc74d92f681ee9beff57a2ea"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_packet_clear.html",
+      "size": 1495,
+      "sha256": "3193a9819189b4d9f67049003d1205d7d0cea78a0b6c0c5a0f72e48567b12135"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_page.html",
+      "size": 2294,
+      "sha256": "da71a3f7a11d09a633ce17455702e7f012bbcad0b4a94ca3ce54a9ad9eb67e65"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_page_bos.html",
+      "size": 1448,
+      "sha256": "0107fcf1a426273998658b825f09caf06044a6e55c591529e4029fe8a6095ebc"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_page_checksum_set.html",
+      "size": 1280,
+      "sha256": "28dae416aa4dc384bb6895bb551bc13a8bf6f33a7b2c7c07572d2b647035386f"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_page_continued.html",
+      "size": 1479,
+      "sha256": "83ef0d773dc91de993945a23d5a155e207f0dc40a72a285d87e81d4640cc8b84"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_page_eos.html",
+      "size": 1445,
+      "sha256": "6dc8d844f036875605c7415cabecfdadcb52b2d1ffc2e9d58fad875c6f2682ba"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_page_granulepos.html",
+      "size": 1632,
+      "sha256": "2cc4ba96c400633dfedb638605fec5f1c7ffd5a0207123e80cda37ed7c66c6ab"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_page_packets.html",
+      "size": 1926,
+      "sha256": "52c51a356ef45c83c08b2107dbe465cbe554b1fa0d645621f4b33baec30e084b"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_page_pageno.html",
+      "size": 1408,
+      "sha256": "59b9cc5ea0ef2af41bbce27f011b59537813484eedeb54ba5c229bd3ca4a50ae"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_page_serialno.html",
+      "size": 1461,
+      "sha256": "9bfa25bac6845f8130a63d84795a50e355bf4cf11cb67801ba23aa90177eba31"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_page_version.html",
+      "size": 1582,
+      "sha256": "586eec2dcef58d809b3fc2057decab5d9ee45feaaa7b6b908454a58ec7afb28c"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_check.html",
+      "size": 2382,
+      "sha256": "40df940d9db4510766aff3ccaa3dac4c412bd0b39665c35361bbebd287f6cd45"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_clear.html",
+      "size": 1531,
+      "sha256": "0e71287dbb6c65f00436522ae29d5ca6f1a08d22e0bf762687682759935aefd4"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_destroy.html",
+      "size": 1797,
+      "sha256": "6fb26ef3bc2728ecf3d068cba8a26d877e23403a9ca01f8a458ad627ab99aa41"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_eos.html",
+      "size": 1467,
+      "sha256": "f4d51aaa058cf64b1bcfe2dedb7d8ae65b2270dca3702ee62eba2c28f323f564"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_flush.html",
+      "size": 2698,
+      "sha256": "6712ed6058443150c199c1602d6ed8c3db1daa8ed2d48eda7e0a683051f63bfc"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_flush_fill.html",
+      "size": 2859,
+      "sha256": "9e7594ab92c5219d0f0edde4f2551be14034847edfbce370bbdc140ad9930e3d"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_init.html",
+      "size": 1693,
+      "sha256": "05f327703fb75fbfd112c863adf4c4ea288c23c703595ae0ffd71a303baca9fe"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_iovecin.html",
+      "size": 2501,
+      "sha256": "dff0b84d8d616638fce9d1a51982194e28561b0960d349c0fce0eb2612585c41"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_packetin.html",
+      "size": 1959,
+      "sha256": "85576a6f1a72e761db592682a48076f7baee17af1f1255c55e598cdc8fb8290d"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_packetout.html",
+      "size": 3039,
+      "sha256": "785930051eb917b4a4b82e057f41c06c0d21c4022b151e6d59d7a6df177e6888"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_packetpeek.html",
+      "size": 2398,
+      "sha256": "6172c38da763d177c10c36f40d3d42b8ca64579c2ac38e0325bb1875aee8f17d"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_pagein.html",
+      "size": 2251,
+      "sha256": "71d4d817e8102d49a5f648d7216a9a4b119ec77d51870c1c4b0c8131c7777fa8"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_pageout.html",
+      "size": 2842,
+      "sha256": "6e548c56995dcc088c2cefd8016cfb249929105d3be2bcfe7792af80ffd14852"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_pageout_fill.html",
+      "size": 3075,
+      "sha256": "4d7f2296bf6b8a10e9361f9233753fffdd97b7e61bf90f99de6bb3d63a2cd5d6"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_reset.html",
+      "size": 1446,
+      "sha256": "d7fb76202bb60468f7c4dabc035e60db3379f2c8474383c311032ab6cb320450"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_reset_serialno.html",
+      "size": 1671,
+      "sha256": "5abc6b442aa8939721452e1aa2ada84adc64f9023984cf9e807db1e0b3cf5f79"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_stream_state.html",
+      "size": 4489,
+      "sha256": "73fafac3d8217d1eeb39e8eb18d5f9c16d13468834a470184b56bd245d497700"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_sync_buffer.html",
+      "size": 2141,
+      "sha256": "a50d6592fcca409120a4d601f046fe09c46b60504ff687a424d0e46e2a6b0dda"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_sync_check.html",
+      "size": 2342,
+      "sha256": "f307494d0d90c5544997fb8b6176719c625b47ee1c73b0c1e9ca1c450762526f"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_sync_clear.html",
+      "size": 1786,
+      "sha256": "7bb924460e7b743c839064bd00ca3088128db7059c0505157989ffa8dffaac4b"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_sync_destroy.html",
+      "size": 1806,
+      "sha256": "8e9a39b1fa5131bd9993e3688bb51513e2040ed308d32bce357d306eaf224ef9"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_sync_init.html",
+      "size": 1689,
+      "sha256": "7cf052087a9c74c6a6a48199361cce7bcfc2cd3162039e58d3b3a06ce2329040"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_sync_pageout.html",
+      "size": 2609,
+      "sha256": "b7dc703e662bc45b4b577e759783c1b257f35f0875596e8aa606cc81ff5cdc04"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_sync_pageseek.html",
+      "size": 2074,
+      "sha256": "ef048de736b1a44a5eb603af2b68264f4337259f1a559f87b12a6d1bbf6597f6"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_sync_reset.html",
+      "size": 1562,
+      "sha256": "b337699a270aa003cd8c107267be6f59c272d25412153fc3d2cfd82a6bdd46ec"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_sync_state.html",
+      "size": 2322,
+      "sha256": "6f3408f5d6cacd0128edf2121f7b88ec872b10af7cab7b409a7847a666baadd3"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/ogg_sync_wrote.html",
+      "size": 2099,
+      "sha256": "dd7afb0dc67cef6410563fe5c0b7a96ab2382a63b4233a059cea0cdf6a1e30cf"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_adv.html",
+      "size": 1435,
+      "sha256": "8cefbe8f6e3787bd0716e71586fe25b9a7eac683e5500e405bb0f029b355ea07"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_adv1.html",
+      "size": 1349,
+      "sha256": "fe4ac460ae7f41e4707b836a0f20d2a90312c1dc3f3019d873d33b893abcf1d2"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_bits.html",
+      "size": 1498,
+      "sha256": "d8b3443d639d9f25bf7053138f03ce728435596cb2a29373e1c08cb3415f8b65"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_buffer.html",
+      "size": 1570,
+      "sha256": "81e2138f25d510dc5b418b72bbfb9439d1e454edf80e1e2f34da34462ea4641f"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_bytes.html",
+      "size": 1799,
+      "sha256": "e2bf0edfcce0dc38a30d1b17bf57dc0436e84a7339d3790897317d71a9461b7b"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_get_buffer.html",
+      "size": 1488,
+      "sha256": "2c72f66eefac9ed6ca4e663b64f550a08622f71192d1db94ed6a22d41d9a6948"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_look.html",
+      "size": 1702,
+      "sha256": "030e89d3f05aa015f756bbbc9fadfdcdfdc6196e5dea71c2176ada04fc25786b"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_look1.html",
+      "size": 1512,
+      "sha256": "e68c8d2cb28b171506f92057d7a0f06a6dc582de8f514234de9c29dd42d5c305"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_read.html",
+      "size": 1629,
+      "sha256": "5b94c1d5bf50c449f13d5ca7ad29227ecb268a4620ea44b3d469a66164eb422e"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_read1.html",
+      "size": 1604,
+      "sha256": "b6ceba5a0a4bb620907bf1fbd122355ade67163ae133fb70c705368703c42e49"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_readinit.html",
+      "size": 1765,
+      "sha256": "8064424fde3193de33f199b543aa98d29aacc863539e2df507aeee84e07f7765"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_reset.html",
+      "size": 1437,
+      "sha256": "12bb79760f35ef23bb4434f99f63e65c1de38d48321812b5d9d8eab47ee3dd32"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_write.html",
+      "size": 1731,
+      "sha256": "2df1bbc4e78b46f7f4807dfe5c37c03ede3a4def95120ae87535118c0c01e933"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_writealign.html",
+      "size": 1569,
+      "sha256": "5984864f78764d6a93fe94de581893bb70cf503dba8cce0d272d2d8069f73673"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_writecheck.html",
+      "size": 2676,
+      "sha256": "6819ba9cbce217b43f038296769362ea2d5047831bf2bcd62214563b2936d4b7"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_writeclear.html",
+      "size": 1454,
+      "sha256": "bbbe87eb53174d2f9c9d3ef55922fafaaf4cf8fe5f2f9d27ef88da3fb0148c02"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_writecopy.html",
+      "size": 1768,
+      "sha256": "8bcc3c9083d156ed50c14da5285b21a5ee0cc6fa4c277cac457c96093b7eae54"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_writeinit.html",
+      "size": 1563,
+      "sha256": "8be0b0333385076e53cfc00183aa5c4879f5ccaa108d820f736eb63ea6b4bcb9"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/oggpack_writetrunc.html",
+      "size": 1604,
+      "sha256": "3cd457826e1056101f47ac91b7f11f30d82eeffb84a1f5f72d48b455e30d53c0"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/overview.html",
+      "size": 1179,
+      "sha256": "e5cc154c71ff86af36534743c156e11088a7747a3b4bc9996a37bf032e6487fd"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/reference.html",
+      "size": 4307,
+      "sha256": "f20c899b9b0d42d95db868adbfef08371b65ef86042836823bd8de68a26a2583"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/libogg/style.css",
+      "size": 286,
+      "sha256": "efa1e863680893847f20e183cef263608414530ea3e358cc76d8d6188d385855"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/multiplex1.png",
+      "size": 54409,
+      "sha256": "758b4c95cf431c5b5f5803c56a2eb5c6f8311656ac253e6e7546a1d3515fa177"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/multiplex1.svg",
+      "size": 32363,
+      "sha256": "2f2825bb4394dadfa73a34227a6e2fdbde8089226d9ab30dfab0823c82db261b"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/ogg-multiplex.html",
+      "size": 19371,
+      "sha256": "dee2243a7c92f32a3f303183b153ed2b59d1ac35e50c5ac7ecd59b536063dd88"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/oggstream.html",
+      "size": 24331,
+      "sha256": "84a9795700c56c5a0e147f9331acd824c442a911bc58b31dcde3c16aca4ff9e0"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/packets.png",
+      "size": 19776,
+      "sha256": "47bb12b97020c711cfce816f409a2305ca6b8df3141b8f321262f9885e04d49c"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/packets.svg",
+      "size": 33437,
+      "sha256": "3d38b9f53fe6a80b3beb84c37d335b0f3495647bfa1ec4f6d3b4c7922883e785"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/pages.png",
+      "size": 43547,
+      "sha256": "6d39711e662b28c990516b88fa23c0f71791881f421dcd158e15ee9280a4cbfd"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/pages.svg",
+      "size": 64529,
+      "sha256": "a3d2637b1fbe5cf23ee78f0ca12adb3310bcf405d8551465b3481628aa7e0963"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/release.txt",
+      "size": 1249,
+      "sha256": "ef0b4b1773b1562557e33a94d8dd18adf7d582fbfaa19d96009827e1771fec1e"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/rfc3533.txt",
+      "size": 32888,
+      "sha256": "4a036a211aad4941ed4d5ffd8dbc6e51c345f75d3e75ab1aba415914c60ea31a"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/rfc3534.txt",
+      "size": 10352,
+      "sha256": "63db61dc4748b6551ef8d08f36f3939229519afab9aeb98f82791127ca1bdbc2"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/rfc5334.txt",
+      "size": 27805,
+      "sha256": "f8b4404995228452070c73314aab245012f98fc237876f82db021985606ad5f7"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/skeleton.html",
+      "size": 15387,
+      "sha256": "6656a01df4c701823ebccf1fbdf24e28e787af2cd4f879c19a5d4fdbc7ecf02a"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/stream.png",
+      "size": 2254,
+      "sha256": "7aef2906fe37b86abe53a3aa668be1881d73ef3b8efc7762a9e354e5edf6a63a"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/vorbisword2.png",
+      "size": 1394,
+      "sha256": "f97e4fdc963779b4bbcf1c86ae9cf586d69010f11aa0d142ee0f4b6955d1635e"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/white-ogg.png",
+      "size": 2652,
+      "sha256": "a8cd12b9700b2e503261cef7529e3c7f3b27b433b90f3b5f14636aba602ab2a8"
+    },
+    {
+      "path": "android_app/vendor/libogg/doc/white-xifish.png",
+      "size": 965,
+      "sha256": "393224c5730de09be8a1c9a8a0a6d53add3d77caebc8603e8e033eb527b15a35"
+    },
+    {
+      "path": "android_app/vendor/libogg/include/Makefile.am",
+      "size": 76,
+      "sha256": "813159a2676c778cd7e42bb5eb2593794e59d59aadd43e2734aad442ef118dc1"
+    },
+    {
+      "path": "android_app/vendor/libogg/include/ogg/Makefile.am",
+      "size": 181,
+      "sha256": "606be69f7ba61ad2a4e8ab570a20e2124e5a12b9034c86254d56dfc11ab56581"
+    },
+    {
+      "path": "android_app/vendor/libogg/include/ogg/config_types.h",
+      "size": 266,
+      "sha256": "a36904d97fbeda99fc773986aec5a0603464cf41cbc36d54c1b388debd3c0ace"
+    },
+    {
+      "path": "android_app/vendor/libogg/include/ogg/config_types.h.in",
+      "size": 626,
+      "sha256": "25729d1be3d20e538bb6a6b31534bf6f68f41d6ffb7223c3529fcbaa72b85e38"
+    },
+    {
+      "path": "android_app/vendor/libogg/include/ogg/ogg.h",
+      "size": 8582,
+      "sha256": "9158491901a1d0a8dda75b9fee3661b269c6ea337a75d1ee3f4d8e1ec62827e8"
+    },
+    {
+      "path": "android_app/vendor/libogg/include/ogg/os_types.h",
+      "size": 4939,
+      "sha256": "310a09431492bf49f8d25cd7c492986c8e11a2b28dc3e75102bcdd8c48fc17b5"
+    },
+    {
+      "path": "android_app/vendor/libogg/libogg.spec.in",
+      "size": 3050,
+      "sha256": "19fa7b3c840f8b8e4a006160a4815872cbe50e9cc3ea81034dbe8e8d86bc819c"
+    },
+    {
+      "path": "android_app/vendor/libogg/ogg-uninstalled.pc.in",
+      "size": 324,
+      "sha256": "6a6bf6f262b774249d501c6a70bbb61768f62fb70de94271a4c58fb03bf72f7e"
+    },
+    {
+      "path": "android_app/vendor/libogg/ogg.m4",
+      "size": 4074,
+      "sha256": "089d43feb729394c89b4bf6359840988384d016f3a1c57b9f07e4fe15a5d335e"
+    },
+    {
+      "path": "android_app/vendor/libogg/ogg.pc.in",
+      "size": 280,
+      "sha256": "4a0c0e186aacc1659db36327963bc3e2a4622f1a786083e6d7ebd168c6656066"
+    },
+    {
+      "path": "android_app/vendor/libogg/releases.sha2",
+      "size": 3450,
+      "sha256": "43810efb7619179706c9b3f3cf1579c99e3e88da7773ffff6cb36eeeb6623240"
+    },
+    {
+      "path": "android_app/vendor/libogg/src/Makefile.am",
+      "size": 720,
+      "sha256": "3471617735fa3a203c2364ff40346f804df55efd8b0c856af8b0d32e7e76ce36"
+    },
+    {
+      "path": "android_app/vendor/libogg/src/bitwise.c",
+      "size": 31303,
+      "sha256": "9b93649b943d5414fc7980bfc8d5a7a602945a5352d6c735839d263094238cc8"
+    },
+    {
+      "path": "android_app/vendor/libogg/src/crctable.h",
+      "size": 24180,
+      "sha256": "16ea1d38ab17f2b57684185057dff785931f2bffd184e4967170fbb8138bfe5b"
+    },
+    {
+      "path": "android_app/vendor/libogg/src/framing.c",
+      "size": 68522,
+      "sha256": "2dc4c557d37a517e43ceff24d6dfb1930fc68af56b25ef6681fc8d9057b261f6"
+    },
+    {
+      "path": "android_app/vendor/libogg/win32/.gitignore",
+      "size": 1504,
+      "sha256": "4e3d808edc1c4fa498bb6057a1280376eb10d0df85b134f35b4581374fdadb19"
+    },
+    {
+      "path": "android_app/vendor/libogg/win32/VS2015/libogg.sln",
+      "size": 2057,
+      "sha256": "6585e44b7d7b0519df4ac1c719497aae655075c0eae44e799f65565bdad681f4"
+    },
+    {
+      "path": "android_app/vendor/libogg/win32/VS2015/libogg.vcxproj",
+      "size": 16182,
+      "sha256": "f3c665d0f54e4735d8224a0b2b4ee3091c1cf4382059a81701ee8bccaacf4d68"
+    },
+    {
+      "path": "android_app/vendor/libogg/win32/VS2015/libogg.vcxproj.filters",
+      "size": 1534,
+      "sha256": "211d3262e017a2b6334e1af40c727fdae2519362f9056e5fa432236212c7870e"
+    },
+    {
+      "path": "android_app/vendor/libogg/win32/ogg.def",
+      "size": 1348,
+      "sha256": "7af98d734b11943f8dd92b4630019bcd252ab8bb9f20c29edcf78eb1f50b2235"
+    },
+    {
+      "path": "android_app/vendor/shizuku/LICENSE",
+      "size": 1062,
+      "sha256": "64870037f294b6f2b75c8ebe77cc0702acb3b64f86b4b0e58bf8558525303686"
+    },
+    {
+      "path": "android_app/vendor/shizuku/aidl.aar",
+      "size": 23673,
+      "sha256": "33fe7191cdd69fcb66d649264f3b0c47acb2f3d6343afc05b98dbbff6f221963"
+    },
+    {
+      "path": "android_app/vendor/shizuku/aidl.jar",
+      "size": 25083,
+      "sha256": "584945c98f21b0c4e3ccdb74b51528f89852174c30bb2a4786c43a8ca456e496"
+    },
+    {
+      "path": "android_app/vendor/shizuku/api.aar",
+      "size": 24652,
+      "sha256": "4def9bde498ef8626614c2fc5db9af4749c86f16f6c33e3f5658d35e70bab59b"
+    },
+    {
+      "path": "android_app/vendor/shizuku/api.jar",
+      "size": 25678,
+      "sha256": "4315fcd853f487321548be5a997749fe43105fa29aaaa6f6e7a8cdc958a38357"
+    },
+    {
+      "path": "android_app/vendor/shizuku/provider.aar",
+      "size": 7056,
+      "sha256": "b0f18cd9812464ec171c53cac93a819fe411718a3965c311f01eb4de265381b3"
+    },
+    {
+      "path": "android_app/vendor/shizuku/provider.jar",
+      "size": 6671,
+      "sha256": "35aee86b938cb8d06b315c9d73c30f41ec7cfdc10009a5de83733bc5c4db5051"
+    },
+    {
+      "path": "android_app/vendor/shizuku/shared.jar",
+      "size": 2130,
+      "sha256": "8557b8c715d374f8da18e148ca5b971d1c7435e91447e6d4f7664403c7328760"
+    },
+    {
+      "path": "android_app/vendor/texture-decoder/LICENSE",
+      "size": 1115,
+      "sha256": "5fc1e997725e9831762c4ee8e9c4f5b2d621121a5d0381f5bf18bb9b3a88729b"
+    },
+    {
+      "path": "android_app/vendor/texture-decoder/astc.cpp",
+      "size": 48849,
+      "sha256": "a855bb368ac3323414ebacd99eac34bbd35e603a1894fd9505ae14198a2091e3"
+    },
+    {
+      "path": "android_app/vendor/texture-decoder/astc.h",
+      "size": 195,
+      "sha256": "a40b189aeaf7259f120fc8511609fa32e1b363ab2d189bf250a918027cc6791f"
+    },
+    {
+      "path": "android_app/vendor/texture-decoder/color.h",
+      "size": 2729,
+      "sha256": "379350db5599ad1492b54619aaf0a206ca27e852a5ff18491fd0fad4cfd02559"
+    },
+    {
+      "path": "android_app/vendor/texture-decoder/endianness.h",
+      "size": 7493,
+      "sha256": "98ad1ab158d7e51ba23ba029c8d8adf8f52e87854aae69fdb5298fb0a9992021"
+    },
+    {
+      "path": "android_app/vendor/texture-decoder/fp16.h",
+      "size": 1508,
+      "sha256": "304456f23ddfbfd1bd4b61a03fb6e3175cad691c43e21a09770c1c361dd4edfc"
+    },
+    {
+      "path": "android_app/vendor/texture-decoder/fp16/bitcasts.h",
+      "size": 1638,
+      "sha256": "b4cb03151c021fc218a87da13e0a25399cf46ed3ba8c8242b4d530f48892764a"
+    },
+    {
+      "path": "android_app/vendor/texture-decoder/fp16/fp16.h",
+      "size": 22448,
+      "sha256": "a37491d15b0ba5c0f2fb622dad5f418656f8651d05e9f1d456598e1bd65c1634"
+    },
+    {
+      "path": "android_app/vendor/wav2wem/LICENSE",
+      "size": 18322,
+      "sha256": "498d32907f132c2cd7d3ae269f304aed87156293f63e724b83d9f62ed787d55a"
+    },
+    {
+      "path": "android_app/vendor/wav2wem/THIRD_PARTY_NOTICES.md",
+      "size": 3633,
+      "sha256": "05b85bb5bd104725f531c89b79df0b441129f3423e748ff54924424beb4c691c"
+    },
+    {
+      "path": "android_app/vendor/wav2wem/assets.go",
+      "size": 399,
+      "sha256": "3bf1ed37294d62a6593d21caa5d53f7d5376a8dfa2b75147ba1460d1f4af0948"
+    },
+    {
+      "path": "android_app/vendor/wav2wem/assets/packed_codebooks_aoTuV_603.bin",
+      "size": 74387,
+      "sha256": "00a93eab267d281401b1efd54e888a2e183299b9e6c446c48d09f701a89d9d27"
+    },
+    {
+      "path": "android_app/vendor/wav2wem/bitstream.go",
+      "size": 1886,
+      "sha256": "721a70d083b272ddd48469c8a51ff887cb5ac3f50288b2e46834e71fd60d8a76"
+    },
+    {
+      "path": "android_app/vendor/wav2wem/cmd/android-wem/main.go",
+      "size": 559,
+      "sha256": "64d629091a39dca2ef77298623b53ff9ec29af93d700e61b615f3464589405b1"
+    },
+    {
+      "path": "android_app/vendor/wav2wem/codebooks.go",
+      "size": 5500,
+      "sha256": "a58e457fd8010b5b48e9b9bbbb9fb5064e34a584691e4ba9a608b99edd32a9a7"
+    },
+    {
+      "path": "android_app/vendor/wav2wem/go.mod",
+      "size": 46,
+      "sha256": "ed5512a317ad8e6dbd14da63720afbd66053dd688798c8a00ff44c458ce67d2f"
+    },
+    {
+      "path": "android_app/vendor/wav2wem/oggdemux.go",
+      "size": 2953,
+      "sha256": "d546fdff316381a2f82142a6100f320bbfaa16e3e22aaabc9a397ea18ab797ee"
+    },
+    {
+      "path": "android_app/vendor/wav2wem/repacketize.go",
+      "size": 870,
+      "sha256": "b75348f5a837c8ac2af084d0a6af85087f308395605f87a32ae593e6f414269f"
+    },
+    {
+      "path": "android_app/vendor/wav2wem/vorbis.go",
+      "size": 6053,
+      "sha256": "deab06b3c7cf5be1668f953670989106a41abacbd74d6982586cda93b2fd9a86"
+    },
+    {
+      "path": "android_app/vendor/wav2wem/wem.go",
+      "size": 6786,
+      "sha256": "bb047c0c29442b317cb03fc2130729c18a4d2184275a000fadd09a6c2d19ca9d"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/.gitignore",
+      "size": 198,
+      "sha256": "32a6452ac4175242a2197ad4d8a95a00f96dc28daebf9533a371bb1d00dd352c"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/CHANGELOG",
+      "size": 2718,
+      "sha256": "eefdf808cc20345c11c409ea1f580c3e0f42dfe1b44c2196c50c56378c0eba0f"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/COPYING",
+      "size": 1533,
+      "sha256": "cd4daa2e77cb78d415dd18fdad0e29b6ad26576e08743d29f6da655ed688793d"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/Makefile",
+      "size": 155,
+      "sha256": "689d3e2c952cbe3c87a83aea5737a4ce460b5ff4e88b719ebc541e28dde44965"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/Makefile.common",
+      "size": 571,
+      "sha256": "cecbad715a7a92bbd0374f2e29861def370d537683b23b981126aab5ea931a46"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/Makefile.mingw",
+      "size": 229,
+      "sha256": "23c8c46e058688e344151fb330ecdcc91e1d3482324d6504df30633d317ee802"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/README.md",
+      "size": 2176,
+      "sha256": "bed721fcb161f7953457ac9331f55a0db51527f7ffc12609b1dbbe8b959120c2"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/notes.md",
+      "size": 1839,
+      "sha256": "32779a9feb8f345aef7d97c19a1e45cca4afa3569d517422e917ecc8d8ab1c0d"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/package.sh",
+      "size": 420,
+      "sha256": "e666e010d235309f047ce8f9f276ef575ba0118736071a5ca00d552c082980a4"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/packed_codebooks.bin",
+      "size": 74164,
+      "sha256": "442e9442aad0bbd263df4d721d6747a74d440c899978b1fab984bcbf455fd592"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/packed_codebooks_aoTuV_603.bin",
+      "size": 74387,
+      "sha256": "00a93eab267d281401b1efd54e888a2e183299b9e6c446c48d09f701a89d9d27"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/src/Bit_stream.h",
+      "size": 11526,
+      "sha256": "b6fcdb8f771a7d253edceaa06553128b145818da111b3c94b541bff440b05ab7"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/src/codebook.cpp",
+      "size": 9535,
+      "sha256": "964b297cf6026df749621b1ee97367eaa40bb6aacc1317c4d63aa749dd2e50d1"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/src/codebook.h",
+      "size": 2212,
+      "sha256": "a5896248f0fa7e52a49dd8de14c5edfbc15dfe47cfce63ef773401cdd7b98f3d"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/src/crc.c",
+      "size": 3386,
+      "sha256": "fc92a1e4407c373d47c33be3349c87c094ecd89bfff2752298beb7fb683290a4"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/src/crc.h",
+      "size": 196,
+      "sha256": "1fc05d26a573553395bc2ba28ecd411fee8e4933068549c30662fda952c5c3ff"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/src/errors.h",
+      "size": 1797,
+      "sha256": "ad2570c03f34ae5994623edbf56f40639943fe3b8d753efb2978e364d0b84fc7"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/src/ww2ogg.cpp",
+      "size": 5309,
+      "sha256": "40bef0164834323855e9b36b5e593b021be05b9ac13ed46dbdbdd8d60f5c9249"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/src/wwriff.cpp",
+      "size": 41887,
+      "sha256": "c8af33dd778ab19d1f72aa64c870181f68c90503641bab3acf130ac746f2d315"
+    },
+    {
+      "path": "android_app/vendor/ww2ogg/src/wwriff.h",
+      "size": 1938,
+      "sha256": "b11e0141921273a2b7faddd5837fcb80cb87f1a9125e09f414bad1f5497acacf"
+    },
+    {
+      "path": "desktop_app/Craft.spec",
+      "size": 1620,
+      "sha256": "f33668db8145ed4c36e914f2149ab04adedb39691f5fe4dd31459baa54b5f395"
     },
     {
       "path": "desktop_app/audio/avcodec-vgmstream-63.dll",
@@ -67,13 +3528,13 @@
     },
     {
       "path": "desktop_app/audio/wav2wem-LICENSE",
-      "size": 18322,
-      "sha256": "498d32907f132c2cd7d3ae269f304aed87156293f63e724b83d9f62ed787d55a"
+      "size": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
     },
     {
       "path": "desktop_app/audio/wav2wem-NOTICES.md",
-      "size": 3633,
-      "sha256": "05b85bb5bd104725f531c89b79df0b441129f3423e748ff54924424beb4c691c"
+      "size": 3551,
+      "sha256": "f5c71c08123d94df19c17f6dd909e0d4d81afa7848403e01d118b5edc58ca70b"
     },
     {
       "path": "desktop_app/audio/wav2wem.exe",
@@ -87,28 +3548,28 @@
     },
     {
       "path": "desktop_app/background.js",
-      "size": 7879,
-      "sha256": "e86198e99f9c9ff11e2d0f436f5b4b29658bc535712b59b3d11a66f519a2dbdb"
+      "size": 7819,
+      "sha256": "5c5aa7272a30ae9ecb740ee2ff97ec590b0f97dd5b2100d901560db1b92b06dc"
     },
     {
       "path": "desktop_app/backup_migration.py",
-      "size": 3528,
-      "sha256": "32893b410aa4b64ce447ffce12a2518720eef88e4aab0d010d00630014a7be85"
+      "size": 3452,
+      "sha256": "cd3e4519991bf4960da97f66eaf9cc2c6b3cb6c0778625101b8eb892ee2a1956"
     },
     {
       "path": "desktop_app/banks.py",
-      "size": 8139,
-      "sha256": "ea9ce8b7acd4dbb8103f1f8a19728719a583af9c26901bf2e5ff55be73bf3965"
+      "size": 7924,
+      "sha256": "1a4f869880517ecceccb5eac54419f7c2117dac38cc2dd47339f02e78557d923"
     },
     {
       "path": "desktop_app/battle_field.py",
-      "size": 2871,
-      "sha256": "1aab94ada07c5e16eb895e2710686f6f1e30b5ca3cf2502bebe83e9c5db968ea"
+      "size": 3340,
+      "sha256": "8502f56b620e5a77894ddcb1053c850c6801f0bf4a74732e5890e28c769ba266"
     },
     {
       "path": "desktop_app/battle_stages.py",
-      "size": 2991,
-      "sha256": "58229205f6d1077ddc6869c595e3e5198b214490cc8bf478829741f896f80da8"
+      "size": 2932,
+      "sha256": "e34bea85198f270e62a2dd6eb78e95998b94710187a19f6ee79d7caee2fb32a0"
     },
     {
       "path": "desktop_app/candidate.bin",
@@ -117,8 +3578,8 @@
     },
     {
       "path": "desktop_app/card_hover.js",
-      "size": 3905,
-      "sha256": "e2a2f845062f915601581ba2828f2e5287eee57bfb4410de8f02a5c3236ff2ea"
+      "size": 3848,
+      "sha256": "1f128bd48c312dcd6334f255d96559e5bf41a3a39322c5f036f24f4d051c12c7"
     },
     {
       "path": "desktop_app/card_layers.py",
@@ -137,13 +3598,8 @@
     },
     {
       "path": "desktop_app/config_pack.py",
-      "size": 27359,
-      "sha256": "b7bd5d06bf07192087372f21e4acab2bc043a46edb4e499169dffa3e5efe3291"
-    },
-    {
-      "path": "desktop_app/Craft.spec",
-      "size": 1643,
-      "sha256": "6102aa42706d407ded725eb2e00317633cb9abd840804cb772995bb9f22069de"
+      "size": 26866,
+      "sha256": "a3f7ee067a11ca67f3ad763df6feedc2bfadc4a9de8d996f0f05a6c0756590cf"
     },
     {
       "path": "desktop_app/cross_server.py",
@@ -152,48 +3608,63 @@
     },
     {
       "path": "desktop_app/desktop.py",
-      "size": 24275,
-      "sha256": "2aa05d7c4050e48d892c6b1ae1ca80360b69ce3e69723228377eb580b505488f"
+      "size": 23883,
+      "sha256": "48d6d1e266f773e1b8e47ba83144b7670736d11add079c211d6d3e4ac42c5ad8"
     },
     {
       "path": "desktop_app/error_report.py",
-      "size": 14437,
-      "sha256": "6cdca4ad991f54917671b766eef32bdaddb44efa799bd54742eb2ac07e56c87e"
+      "size": 14136,
+      "sha256": "93335a7c8316459b9e240ad1a90d1f0df0d6a55451450eeac21fe0ea5880ce81"
     },
     {
       "path": "desktop_app/field.js",
-      "size": 4778,
-      "sha256": "1d4babe44968f90cf5a680fa3d4e02759cd687c86db42d7d09b15429f9349388"
+      "size": 4691,
+      "sha256": "7acfa52bb849d334e58c33ca73c4cba66b760491080d57275e13bf9b152bc318"
     },
     {
       "path": "desktop_app/foil.js",
-      "size": 14085,
-      "sha256": "b80a8bd17182810205989c079add559fadb797b0bb8f03ee1c6dd21820557e81"
+      "size": 13831,
+      "sha256": "ee15cd48d349bd8c62e97ab119a6615d0c86b8033bc3d4faad4169c4691b1d05"
     },
     {
       "path": "desktop_app/foil.py",
-      "size": 15145,
-      "sha256": "8e79d4b2c8120fddb4af0c718a1df633697b4d832eb7a8bbee078bf8504a9718"
+      "size": 14828,
+      "sha256": "56205920f7ce4cb3c1ba97eb7ed64acda5bf33acfaaf10caf4034ed9504c2494"
     },
     {
       "path": "desktop_app/foil_native.py",
-      "size": 14272,
-      "sha256": "3533ae3507d797e92c52025c2665792dedfa1318e66ab483a068c3ad9925adbd"
+      "size": 13960,
+      "sha256": "df92f27ac37d329fe7d982a274f94cf0046cad55fd34f76294984e2e8e3e418d"
     },
     {
       "path": "desktop_app/game_data.py",
-      "size": 15786,
-      "sha256": "b328212acf0f3309a8795c13865e78e024bc2a41e0ab246f286436636d3a58e8"
+      "size": 15462,
+      "sha256": "897b552c7b621f37403cfaee03638870a3398ec49415eb91fd98f9634716e9e6"
     },
     {
       "path": "desktop_app/header_render.py",
-      "size": 2214,
-      "sha256": "ca1af9e261231850757e4b7496bf22c050c39dea9575e2a592d60b52bc022803"
+      "size": 2170,
+      "sha256": "9efaaeca488eed9cf4ba469edacd71811bdb78319c058d74f47ea7a81b79ee8a"
     },
     {
       "path": "desktop_app/hero1223/LICENSE",
       "size": 1468,
       "sha256": "435774fb793b0f67892899fc934f98009e64fd90ad3ab964117274e279a0f50e"
+    },
+    {
+      "path": "desktop_app/hero1223/class_1223.skel",
+      "size": 1728984,
+      "sha256": "bff893ac8d90f6f1d3aaf01d0dd49d1e4e1245fb091cd91ecf58a6ef55d966e9"
+    },
+    {
+      "path": "desktop_app/hero1223/hero.atlas",
+      "size": 26145,
+      "sha256": "1e96c3abe56561fea822c507373254801ca1ab8ce83738f4676cfc18676e86f3"
+    },
+    {
+      "path": "desktop_app/hero1223/hero.png",
+      "size": 4462563,
+      "sha256": "efd05e23733c0aa17aeb1e434f7afc2a9159acdb8d62ff8bf28cb07a68e0eeb0"
     },
     {
       "path": "desktop_app/hero1223/spine-player.min.css",
@@ -206,24 +3677,34 @@
       "sha256": "c331c0c12abbc75fa4e40c6e7d7856925721f3ab2a75be385637bb07878dc4d9"
     },
     {
+      "path": "desktop_app/hero1223/tile0.webp",
+      "size": 251734,
+      "sha256": "9fcb15e9e7d852b1cc134e875f11c260cd8cdc9d4ad39e9fecfbbd91be798e85"
+    },
+    {
+      "path": "desktop_app/hero1223/tile1.webp",
+      "size": 94398,
+      "sha256": "1289523958e37e94240750aa35378d255791269bdc9743aab336165fb904d3ef"
+    },
+    {
       "path": "desktop_app/home_audio.py",
-      "size": 4661,
-      "sha256": "b7ffb8de84c7d6105f1148e3e0a3497235b4cf03a67166a9c6ced8a7195940c0"
+      "size": 4659,
+      "sha256": "ca37caa1c5ae783eb391e197a1cf9e47798f05e165b16d86a480477370ba041e"
     },
     {
       "path": "desktop_app/home_background.js",
-      "size": 9605,
-      "sha256": "648599c9caa75c2f0c7607da4fb751a2274fff559e8348beef97c0eaec2023a8"
+      "size": 9475,
+      "sha256": "fc6526ce5da86213472af3fbad80d5d572f26327778b7557c137dc6cb215484a"
     },
     {
       "path": "desktop_app/home_background.py",
-      "size": 18925,
-      "sha256": "e5ca7d233c85db5e36bcb8f4f944b07dfaa0e7e7fecfaad6516921d18ee23e11"
+      "size": 18535,
+      "sha256": "c6360c16986de624102ab3870a24e65ab4084aadc053d1cb86aaf540ca264e22"
     },
     {
       "path": "desktop_app/home_bundle.py",
-      "size": 4694,
-      "sha256": "4ac91685bc4f63a51d789e193b62a9f2170f7f085b28d3791c9e4b587108f2b7"
+      "size": 4693,
+      "sha256": "9f0b5504cb1d00c0692e6e90ddf7a4401b95f8de418ec1eb3f8a367938e2acc0"
     },
     {
       "path": "desktop_app/home_entry.webp",
@@ -232,8 +3713,8 @@
     },
     {
       "path": "desktop_app/home_text.py",
-      "size": 2348,
-      "sha256": "f2882f86ebe1812b5d0e4e3629331b3c398b21e18036a5eb30c87cd5eb7394b5"
+      "size": 2297,
+      "sha256": "f45f768ae5a42ccc74ed2e891ec6094f3ee68ffbee1430673a2ff5ed7b2971ef"
     },
     {
       "path": "desktop_app/icon.ico",
@@ -242,8 +3723,8 @@
     },
     {
       "path": "desktop_app/index.html",
-      "size": 76732,
-      "sha256": "535f7cdec590cf3eed9d43523ba03c3180d59cdc9d51dc95c45c69e52fad6684"
+      "size": 75954,
+      "sha256": "c39ba1c20364bfe1c7ef3443b588c0afc8b4af31fb4e4514749d4bf78a95b3ce"
     },
     {
       "path": "desktop_app/legacy_recovery.py",
@@ -251,14 +3732,19 @@
       "sha256": "3dac95f2f13d2bc92fdf4ba1487fca95a9665c850b97f3b97213109922469d66"
     },
     {
+      "path": "desktop_app/lib/unitypy-1.25.4.dist-info/licenses/LICENSE",
+      "size": 1067,
+      "sha256": "c0d40160134c68c648a76e253b744e4a6825dbb4a1df597b79aac33dd5e4828f"
+    },
+    {
       "path": "desktop_app/local_art.py",
-      "size": 2660,
-      "sha256": "533e75e3b45cdc95d6dfc0c5473190989867112ea89bec25809dd7e5cc943c45"
+      "size": 2599,
+      "sha256": "b01264cb6049be1e20bf854fea8d42486e1939a8e00195cdcdcd42e18df642d3"
     },
     {
       "path": "desktop_app/master_edits.py",
-      "size": 10126,
-      "sha256": "6820889d58957b6e14ae30c7c2e9357bdb518dc2762728085dc76fdd7a90f869"
+      "size": 10692,
+      "sha256": "75c3b31e4b9e0fb505e409f1b2ffdee3e09fa95f18a9346338e66e6ac2dd91c9"
     },
     {
       "path": "desktop_app/project_prefs_stream.py",
@@ -267,13 +3753,13 @@
     },
     {
       "path": "desktop_app/reduced_stage.py",
-      "size": 10974,
-      "sha256": "fc0245b90b4c4d6351d98d24ed238f43bc71bafce1f7f11982b54576e1a74fac"
+      "size": 10797,
+      "sha256": "4fa08c60cac2cd47b08c6b5d8a560cf1e7633fa7c5f86b70308b834a7dc2fb94"
     },
     {
       "path": "desktop_app/server_profiles.js",
-      "size": 6137,
-      "sha256": "3380b71a7368d8eea77988b1af5dd2ed378f01c6c2b88a0865c5d531e6ab5681"
+      "size": 6054,
+      "sha256": "f0d5ae661b9f7535cffb7235ae33a62ae2f4f9fe913bd550fbaa766568af44a6"
     },
     {
       "path": "desktop_app/server_profiles.py",
@@ -292,23 +3778,23 @@
     },
     {
       "path": "desktop_app/workshop.py",
-      "size": 50822,
-      "sha256": "7cb94d831c69e269af5345fd66c93275175bcac8fbaa64bb427367e975ec913d"
+      "size": 49900,
+      "sha256": "3c364cc88b40e0dea9257eb4f7fb87f937e3c5e99b308c591c5cb2a5396b61a4"
     },
     {
       "path": "desktop_app/编码器许可证/LICENSE",
-      "size": 18322,
-      "sha256": "498d32907f132c2cd7d3ae269f304aed87156293f63e724b83d9f62ed787d55a"
+      "size": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
     },
     {
       "path": "desktop_app/编码器许可证/README.md",
-      "size": 2971,
-      "sha256": "dca00476086dbb95cdef6eea93139c68812d78495a9ecc3c3d13af625e2b64c2"
+      "size": 2898,
+      "sha256": "81dfe355019b2b6be473569c7b6809492619294ef0302f870fc57b7e07369a02"
     },
     {
       "path": "desktop_app/编码器许可证/THIRD_PARTY_NOTICES.md",
-      "size": 3633,
-      "sha256": "05b85bb5bd104725f531c89b79df0b441129f3423e748ff54924424beb4c691c"
+      "size": 3551,
+      "sha256": "f5c71c08123d94df19c17f6dd909e0d4d81afa7848403e01d118b5edc58ca70b"
     },
     {
       "path": "desktop_app/编码器许可证/wav2wem-source.zip",
@@ -317,48 +3803,63 @@
     },
     {
       "path": "desktop_app/编码器许可证/来源.txt",
-      "size": 165,
-      "sha256": "9bc7afb1b2dd9d6a9e0e11220ef616093ef8704cc1e8941c62d3816efdbce8c5"
+      "size": 162,
+      "sha256": "564abfa4e4aced6ec0b1b60033ccf42b2c36308f0ad33e0d1d3f499201a9fa04"
+    },
+    {
+      "path": "docs/Android.md",
+      "size": 1136,
+      "sha256": "9b416ee13cf569c45d84f0cba44c8e3885863f73e40f2e680012800f18de3df4"
     },
     {
       "path": "docs/Git上传与发布流程.md",
-      "size": 6225,
-      "sha256": "4d64ebeedee2dbb76a4d0d477d47a2bdce6b429563ce55e5c9ffe1facfdb2728"
+      "size": 6125,
+      "sha256": "43e89fc18e8d1d855fcbbf8b2f7144febb7aecb4866a0d58bd2846c3d68c571f"
     },
     {
       "path": "docs/release/issue核查与修复说明.md",
-      "size": 7253,
-      "sha256": "82e8b16098f7535afe447da24bb6c9e7f77ebb28f8ca91d7ace3de3c277854af"
+      "size": 7174,
+      "sha256": "c8e0725952b521e20c5b17dd314afc3954cc5c106839a8544ba505c6bb80581b"
+    },
+    {
+      "path": "docs/release/v1.1.1.md",
+      "size": 1518,
+      "sha256": "94b354a0368865e3bc0472ad8ed318d19a03b93647e900dfc5bce3e53b112329"
     },
     {
       "path": "docs/release/使用说明.md",
-      "size": 18368,
-      "sha256": "a7ba095f1939930f598a6d4088ecda8d69db046b68fb38ea609eab9bb2dd274d"
+      "size": 18192,
+      "sha256": "f2151560eb76f93944dc31d07ed9e6fcc866e11865481dceb1458d2d6af48167"
     },
     {
       "path": "docs/release/安装器使用与发布说明.md",
-      "size": 5146,
-      "sha256": "301e37645178b7d87cf703654ef6380fecd321a237f3184d7d3cf129c21ba7d5"
+      "size": 5084,
+      "sha256": "353e29f945246f464a0e0cd20d4abed0fa73aa2f60865a4242a097e144ad09cf"
     },
     {
       "path": "docs/交付验证记录.json",
-      "size": 808,
-      "sha256": "ca734a3847e4d0e995f215bc533d4a29356d317d7b9423e681c5c840c9430ed9"
+      "size": 794,
+      "sha256": "7bfaa98edfd02e1b36a86945e668be83d43a04ba3f718049cd157be6c28987f0"
     },
     {
       "path": "docs/源码整理说明.md",
-      "size": 1609,
-      "sha256": "ad4531207fab09a85909326500c45ed964091ebb485919774fd0403c80d041f5"
+      "size": 1594,
+      "sha256": "7923c94a7835d55b401bb6311d8542f6b743c6f18fa038375ce2050d613ae651"
     },
     {
       "path": "docs/源码核对记录.json",
-      "size": 1108,
-      "sha256": "c0c3f5011f945c32f9ab4df64d34058ac8c4794c51999c43c513dd9d40a470c4"
+      "size": 1059,
+      "sha256": "358f9702a57e2146f76be29c2a7cf8931c80a2ab850fae7f95b16a48e0befd23"
+    },
+    {
+      "path": "installer/README.md",
+      "size": 5084,
+      "sha256": "353e29f945246f464a0e0cd20d4abed0fa73aa2f60865a4242a097e144ad09cf"
     },
     {
       "path": "installer/build_installer.py",
-      "size": 1811,
-      "sha256": "609226a80fe712b34443f3442716e24d0b7455c0cc37f64748b01228eb607665"
+      "size": 1813,
+      "sha256": "03d598562470d1e367aa87a65e862d93b2dc55c85f795949032f6a9fdf0a28ab"
     },
     {
       "path": "installer/install-core.ps1",
@@ -371,9 +3872,9 @@
       "sha256": "d254f71a002b59d6ef4191b669989340783fe9a6362069c0b59b3c0c995ca015"
     },
     {
-      "path": "installer/README.md",
-      "size": 5146,
-      "sha256": "301e37645178b7d87cf703654ef6380fecd321a237f3184d7d3cf129c21ba7d5"
+      "path": "licenses/python-packages.json",
+      "size": 7905,
+      "sha256": "a7a3e6c3f94c3e94cd399f5dd437ee7d97f3d66c3d2be00e99d87557bfa807a9"
     },
     {
       "path": "licenses/python/archspec-0.2.7.dist-info/LICENSE-APACHE",
@@ -392,8 +3893,8 @@
     },
     {
       "path": "licenses/python/astc_encoder_py-0.1.12.dist-info/LICENSE",
-      "size": 1090,
-      "sha256": "bfa48088ca21f18ee10e766ae0a78a29bc56939ef6ba766d75ad21d59f563587"
+      "size": 1069,
+      "sha256": "871b01a06ead50c425fe03687e67e04b1743e59466438b1301de7e1afb11731e"
     },
     {
       "path": "licenses/python/attrs-26.1.0.dist-info/licenses/LICENSE",
@@ -402,18 +3903,18 @@
     },
     {
       "path": "licenses/python/brotli-1.2.1.dist-info/licenses/LICENSE",
-      "size": 1103,
-      "sha256": "60ae0f13e76cc2eaaa108677eefa4ce16b647f6bbe8cf0a1ac9429d82eca7248"
+      "size": 1084,
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
     },
     {
       "path": "licenses/python/etcpak-0.9.15.dist-info/LICENSE",
-      "size": 1083,
-      "sha256": "e2d902370653ebee815a3bc10a084d8dac87bae43bba12b57f06465f675f328e"
+      "size": 1062,
+      "sha256": "ed343b31be95ce6bb42d55c80d00b7c7fa98d99c0379e4857f0e38d28341a16f"
     },
     {
       "path": "licenses/python/fmod_toolkit-0.1.3.dist-info/LICENSE",
-      "size": 1083,
-      "sha256": "3ad6b748666b08a02deb75c79a8b5298bf4e8e04341fea9d4058ace574351a23"
+      "size": 1062,
+      "sha256": "16c432f5e0ac00f263bccd2a5ae79156a1f462a86a99260c0fa94b2f35ce7468"
     },
     {
       "path": "licenses/python/fsspec-2026.9.0.dist-info/licenses/LICENSE",
@@ -422,113 +3923,113 @@
     },
     {
       "path": "licenses/python/lz4-4.4.5.dist-info/licenses/LICENSE",
-      "size": 1523,
-      "sha256": "a7d65d1dd4dcc86dca5d17d46aa4a1c77669c9b72f55f298e9e2212f2905c0cf"
+      "size": 1495,
+      "sha256": "e2ac43d6eb80eb4e52141817c812437e0b981b1d7b2dc7cc86c7ef5524044c6f"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/LICENSE.txt",
-      "size": 45831,
-      "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341"
+      "size": 45801,
+      "sha256": "dc97d59562c75c04557f1e9a68f3eae326699eb119d569cd4ed6a4eafe5f9abb"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
-      "size": 1039,
-      "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150"
+      "size": 1018,
+      "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
-      "size": 704,
-      "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0"
+      "size": 690,
+      "sha256": "3f2c1ffa76383a55ae0aac01c9737cd70050dff63e1f026694fbe9d662573c98"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
-      "size": 21155,
-      "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763"
+      "size": 20785,
+      "sha256": "e340270d4f64384569a91d546acb5b094d69ce47f0c015db77abb74dc6f815af"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
-      "size": 1441,
-      "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919"
+      "size": 1414,
+      "sha256": "f7b14309e5f54e5022b26448eefd419988ada2aec01d3c1162d84a0ea8f21f2c"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
-      "size": 1542,
-      "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb"
+      "size": 1514,
+      "sha256": "211e7d737d6179a08f791ebb0a99897ce7cd2457410c542876d125576edfe910"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
-      "size": 1573,
-      "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41"
+      "size": 1543,
+      "sha256": "c17011467b4fe6e20fbfbeda4df09e58c2bca5480a063e55735a4000a379aad9"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
-      "size": 1523,
-      "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af"
+      "size": 1498,
+      "sha256": "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
-      "size": 2314,
-      "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b"
+      "size": 2266,
+      "sha256": "a14cc25e10d40a3aa705b7de2fb764a6535d8ee9b2db4e1724900585457dfd55"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
-      "size": 1616,
-      "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7"
+      "size": 1593,
+      "sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
-      "size": 3582,
-      "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a"
+      "size": 3511,
+      "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
-      "size": 2805,
-      "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e"
+      "size": 2745,
+      "sha256": "469778be8f33d54e1bcaab28c281cc472916d2d273f835e55bc487d30503face"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
-      "size": 2986,
-      "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa"
+      "size": 2926,
+      "sha256": "0e111337b25494a773106695f0e799f642b8567aaacca4f116a74a8177179156"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
-      "size": 1176,
-      "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f"
+      "size": 1154,
+      "sha256": "e7d4f4fb20358f314210a892ae17351e04993813646f697ec387385ca2a36918"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
-      "size": 1540,
-      "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013"
+      "size": 1509,
+      "sha256": "6f5828a57223d4cc7f8ea505a2623e7b978b242752c1515e355f46ba2cec1800"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
-      "size": 1253,
-      "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59"
+      "size": 1226,
+      "sha256": "9d4098846018319cd68e228ee6220361787f73bccbf00237a85e4fc9621b998f"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
-      "size": 340,
-      "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763"
+      "size": 332,
+      "sha256": "268b0ca06759d31ea3ca68dd35f20e877916e927b1c2a835e4592a3c4354b1f9"
     },
     {
       "path": "licenses/python/opencv_python_headless-5.1.0.95.dist-info/LICENSE-3RD-PARTY.txt",
-      "size": 184750,
-      "sha256": "161002b0db58605237b44519c36b693520c43a531bb3a35c2ef0eea1842694ba"
+      "size": 181105,
+      "sha256": "62e642873f509a614458665c9e75522545bc6120ff45bda27617958725e22ff3"
     },
     {
       "path": "licenses/python/opencv_python_headless-5.1.0.95.dist-info/LICENSE.txt",
-      "size": 1090,
-      "sha256": "edef0fac1eb08d29d34563f724742e078da2513e196133a12c6ad9ff01e26107"
+      "size": 1070,
+      "sha256": "09d719058e782ac7bc71ba21c944e1136cde2bb957c0e888121f0218d6b5f02c"
     },
     {
       "path": "licenses/python/pillow-13.0.0.dist-info/licenses/LICENSE",
-      "size": 78481,
-      "sha256": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236"
+      "size": 76888,
+      "sha256": "6644596ba12c005c174b7a03d86c2ffe5f3fa7ecdf37d9aa8f71f3516e57c7a2"
     },
     {
       "path": "licenses/python/pycryptodomex-3.24.2.dist-info/LICENSE.rst",
-      "size": 2987,
-      "sha256": "60b8958a9ef9b7ec512087b725555372175ed2b02b969f8725b8534fde48acdd"
+      "size": 2926,
+      "sha256": "4e04660d77c1c64e89d79537919fb8240fa21484a7e3db29f358b2c7f84ea073"
     },
     {
       "path": "licenses/python/pyfmodex-0.7.2.dist-info/LICENSE",
@@ -537,8 +4038,8 @@
     },
     {
       "path": "licenses/python/texture2ddecoder-1.0.6.dist-info/LICENSE",
-      "size": 1083,
-      "sha256": "ac21b40ffa2fa7b89e822a5439cfa372a6b018f246b42ba08e93eb730cffafd2"
+      "size": 1062,
+      "sha256": "f933e94e0f23cc8ee4da01a7c5f832221f509c190819c5e2985b6cda7dbb9066"
     },
     {
       "path": "licenses/python/tpk_ar-0.2.4.dist-info/licenses/LICENSE",
@@ -547,58 +4048,53 @@
     },
     {
       "path": "licenses/python/unitypy-1.25.4.dist-info/licenses/LICENSE",
-      "size": 1088,
-      "sha256": "b350c142384a5cc7b1b71142311583286e3ec8a98eabce7516d9a1730133f3b6"
-    },
-    {
-      "path": "licenses/python-packages.json",
-      "size": 7987,
-      "sha256": "b8fd1a22863efb92bfe2999880ded48d0e76fb3c6e56a35bedea760f4f87ed4b"
-    },
-    {
-      "path": "maintenance/build-release.py",
-      "size": 2060,
-      "sha256": "10fcda6dc40a5d3a9820843d3ea6c045fc19b62ed75f179f20b544d7dbb8123d"
+      "size": 1067,
+      "sha256": "c0d40160134c68c648a76e253b744e4a6825dbb4a1df597b79aac33dd5e4828f"
     },
     {
       "path": "maintenance/README.md",
-      "size": 728,
-      "sha256": "b14764ad9cbfcba54dc66af00a9287f2268a7da134e77b332bd645cbf55f8474"
+      "size": 719,
+      "sha256": "03b9b8161986d28d001085c896c632ff4dfd70402d5f8650e5a0f9722a5ae82b"
+    },
+    {
+      "path": "maintenance/SharedFieldTest.java",
+      "size": 1216,
+      "sha256": "143e50283031ca98542a4332438c983aebfb418052fe1f2ec3ec8fa991335584"
+    },
+    {
+      "path": "maintenance/build-release.py",
+      "size": 2032,
+      "sha256": "feca15a044e1bc39c31294bd2ec3890e36a2a743bf2d5db14bbb4c1460848bdf"
+    },
+    {
+      "path": "maintenance/test_shared_fields.py",
+      "size": 1964,
+      "sha256": "248481f8170ade4c1f4fa794daf70a416f45b885d0daa7d4f5b73b3af75eb156"
     },
     {
       "path": "maintenance/verify-release.py",
-      "size": 641,
-      "sha256": "f656c3219b5bac4d18fce206de91f0472d1a8e6833f2a88006b78aab7e4709b6"
-    },
-    {
-      "path": "README.md",
-      "size": 3740,
-      "sha256": "8bf7bdf6777b03852a634a1c24f57399f951a4131d388d395f379eb7035445a1"
+      "size": 643,
+      "sha256": "5caf58a9a585bfe7c579d8077249adf34b944357f67ee5648b8d93d9d32b1167"
     },
     {
       "path": "requirements-dev.txt",
-      "size": 223,
-      "sha256": "5664bd6fde9ac7b02653dc1b2afeb44e2050efc31c92bbdc03b876f1c46fd5d7"
+      "size": 214,
+      "sha256": "fb37dc3bf43705b9a5ab5ada7a7837f72b95914f1bac46b1298fa6968a724100"
     },
     {
       "path": "requirements.lock",
-      "size": 531,
-      "sha256": "aba275e63caa2ec4e98127378b58816c7a347fecb873a6a0d18ed08ddf56e652"
-    },
-    {
-      "path": "THIRD_PARTY_NOTICES.md",
-      "size": 1184,
-      "sha256": "ca24a416b658aef44531643658b1032b5436d373e1c7aa3924af210845ec1b5d"
+      "size": 505,
+      "sha256": "af42079fe3773370be527b5656b4af42a03a8b5fd56b045bacca37cb31d265e0"
     },
     {
       "path": "tools/check-source.py",
-      "size": 1611,
-      "sha256": "56a4f5cd92e3338df51d079fe86c79b668ffee4bed252fba9aac56f32e6186ee"
+      "size": 1835,
+      "sha256": "6656e47c713533fe09087635813cb3ad27f8c22d47e8d53f726b1d6451f1dae4"
     },
     {
       "path": "tools/sync-to-repo.ps1",
-      "size": 1660,
-      "sha256": "36a951423a276f5984e60b2a5ad9145b549ead3ae0da5725fc6464c91b137379"
+      "size": 1639,
+      "sha256": "228ed42497cace0423613ca28c6af2ab81082328b69789e778b8aa49b242c1f7"
     },
     {
       "path": "初次使用指南.md",
@@ -607,8 +4103,8 @@
     },
     {
       "path": "影之工坊v1.1更新日志.md",
-      "size": 8516,
-      "sha256": "a2e24c67b3fd81405df40b3d32e11176a752a636a9ead79adae73a69d84a858d"
+      "size": 8680,
+      "sha256": "fd8a3abe44345f059483b5a0e95788097026da0275f11dda1176f4603aaff765"
     }
   ]
 }
