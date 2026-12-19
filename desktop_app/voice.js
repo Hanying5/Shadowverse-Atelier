@@ -6,7 +6,43 @@ function clearVoices(){
 }
 function voiceTools(j){
  const gain=voiceStates[j]?.gain??1;
- return `<div class="voice-tools" data-voice="${j}"><canvas class="voice-wave" width="600" height="152" aria-label="音频波形"></canvas><label>音量 <input type="range" min="0" max="200" step="1" value="${Math.round(gain*100)}" disabled><output>${Math.round(gain*100)}%</output></label><p class="voice-status">正在读取波形…</p><button type="button" onclick="restoreVoice(${j},this)">恢复原音频</button></div>`;
+ return `<div class="voice-tools" data-voice="${j}"><canvas class="voice-wave" width="600" height="152" aria-label="音频波形"></canvas><label>音量 <input type="range" min="0" max="200" step="1" value="${Math.round(gain*100)}" disabled><output>${Math.round(gain*100)}%</output></label><p class="voice-status">正在读取波形…</p>
+ <button type="button" onclick="downloadVoice(${j},this)">下载 WAV</button>
+ <button type="button" onclick="restoreVoice(${j},this)">恢复原音频</button>
+ <div class="voice-status" role="status" style="overflow-wrap:anywhere"></div></div>`;
+}
+async function downloadVoice(j,button){
+ const tools=button.parentElement,status=tools.querySelector('[role=status]');
+ const src=tools.previousElementSibling.src;
+ const name=[cards[idx].id,slots[j].label,j].join('-').replace(/[\\/:*?"<>|]/g,'_')+'.wav';
+ button.disabled=true;
+ status.textContent='正在准备导出…';
+ try{
+  const api=window.pywebview?.api;
+  // Older desktop builds need the picker while the click is still active.
+  let handle;
+  if(!api?.save_leader_audio){
+   if(!window.showSaveFilePicker)throw Error('当前环境不支持文件保存，请更新 WebView2');
+   handle=await window.showSaveFilePicker({suggestedName:name,types:[{description:'WAV',accept:{'audio/wav':['.wav']}}]});
+  }
+  const response=await fetch(src);
+  if(!response.ok)throw Error('读取语音失败');
+  const blob=await response.blob();
+  const header=await blob.slice(0,12).text();
+  if(!header.startsWith('RIFF')||!header.endsWith('WAVE')||blob.size<=44)throw Error('无效的 WAV 音频');
+  if(handle){
+   const writer=await handle.createWritable();
+   await writer.write(blob);
+   await writer.close();
+   status.textContent='已导出 '+handle.name;
+  }else{
+   const result=await api.save_leader_audio(name,await leaderBase64(blob));
+   if(result.error)throw Error(result.error);
+   status.textContent=result.cancelled?'已取消导出':'已导出到 '+result.path;
+  }
+ }catch(e){
+  status.textContent=e.name==='AbortError'?'已取消导出':'导出失败：'+e.message;
+ }finally{button.disabled=false}
 }
 function voiceWav(buffer,gain){
  const channels=buffer.numberOfChannels,frames=buffer.length;
@@ -38,6 +74,7 @@ function drawVoice(j,element){
 async function initVoices(){
  const generation=voiceGeneration;
  for(const element of document.querySelectorAll('[data-voice]')){
+  element.previousElementSibling.setAttribute('controlslist','nodownload');
   const j=Number(element.dataset.voice);
   try{
    if(!voiceStates[j]){
