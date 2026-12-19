@@ -94,6 +94,63 @@ function leaderPartGroups(atlas,data){
  return [...groups.values()];
 }
 
+// Semantic candidates only. Media order and event numbers do not identify subtitles.
+function leaderSubtitleMap(id,labels,names){
+ const keys=new Map(),owners=new Map(),actions=new Map();
+ for(const [key,text] of Object.entries(labels)){
+  if(!key.startsWith('ET_')||!key.endsWith('_'+id))continue;
+  keys.set(key.slice(3,-String(id).length-1),{key,text,state:text===''?'空串':text==='NONE'?'占位值 NONE':'有文本'});
+  owners.set(key,[]);
+ }
+ for(const name of names){
+  const stem=name.replace(/^\d+_/,'');
+  const extra=/^extra_[ab]([123])(?:_2)?$/.exec(stem);
+  let semantic;
+  if(extra)semantic='extra'+extra[1];
+  else if(/^lose_[12]$/.test(stem))semantic=stem.replace('_','');
+  else if(/^(hello|thanks|good|sorry|shock|think|excite)(?:_2)?$/.test(stem))semantic=stem.split('_')[0];
+  else if(stem==='excite_b')semantic='excite';
+  else if(/^(lose_boss|lose_extra|AI\d+)$/.test(stem))semantic=stem;
+  const candidates=semantic?[...new Set([semantic,stem])].map(s=>keys.get(s)).filter(Boolean):[];
+  for(const c of candidates)owners.get(c.key).push(name);
+  actions.set(name,candidates);
+ }
+ function lookup(scene,name,layer=0){
+  const candidates=scene==='battle'&&!layer?actions.get(name)||[]:[];
+  const sharedActions=[...new Set(candidates.flatMap(c=>owners.get(c.key)))].filter(n=>n!==name);
+  const status=!candidates.length?'未找到独立字幕':
+   (candidates.length>1?'多个候选，未选定':candidates[0].state)+(sharedActions.length?' · 可能共用':'')+' · 待实机确认';
+  return {candidates,sharedActions,status};
+ }
+ const orphans=[...keys.values()].filter(c=>!owners.get(c.key).length).map(c=>({...c,status:'未找到对应动作 · 待实机确认'}));
+ return {lookup,orphans};
+}
+
+function leaderActionRecord(scene,a,map){
+ const events=a.timelines.flatMap(t=>t instanceof spine.EventTimeline?t.events:[]).map(e=>({name:e.data.name,time:e.time}));
+ return {scene,name:a.name,label:leaderActionLabel(a.name),duration:a.duration,
+  usage:/idle|loop/.test(a.name)?'通常循环，按游戏调用核对':'单次或按游戏调用',events,
+  voiceEvents:events.filter(e=>/(?:^|\/)dx_btl_/i.test(e.name)),subtitle:map.lookup(scene,a.name)};
+}
+
+function renderLeaderSubtitle(box,map,scene,name,layer,id){
+ const {candidates,sharedActions,status}=map.lookup(scene,name,layer);
+ box.replaceChildren();
+ function line(parent,tag,value){
+  const node=document.createElement(tag);node.textContent=value;parent.append(node);return node;
+ }
+ line(box,'strong','动作字幕 · '+id+' · '+(scene==='vs'?'VS':'对战')+' / '+name);
+ line(box,'small',status);
+ for(const c of candidates)line(box,'div',c.state==='有文本'?c.text:c.state);
+ if(sharedActions.length)line(box,'small','可能共用：'+sharedActions.join('、'));
+ if(candidates.length||map.orphans.length){
+  const details=line(box,'details','');
+  line(details,'summary','字幕详情'+(map.orphans.length?' · '+map.orphans.length+' 条文本未找到对应动作':''));
+  for(const c of candidates)line(details,'div',c.key+' · '+c.state);
+  for(const c of map.orphans)line(details,'div',c.key+' · '+c.status+' · '+(c.text||'空串'));
+ }
+}
+
 function leaderActionLabel(name){
  const labels={
   '04_thanks':'感谢','05_good':'称赞','06_sorry':'道歉','07_shock':'惊讶','08_think':'思考','09_excite':'激励',
@@ -345,6 +402,9 @@ async function openLeaderDetail(target,entries,notice=""){
  <aside><strong>图集部件</strong> <input id="leaderPartSearch" placeholder="查找部件">
  <small id="leaderPartCount"></small><div id="leaderParts"></div></aside></div>
  <dialog id="leaderPartDetail"></dialog>
+ <details open class="leader-voice-panel" id="leaderAudioSection"><summary>动作语音与字幕</summary>
+ <div id="leaderAudioBody"><div id="leaderSubtitle" aria-live="polite"></div>
+ <h3>动作语音 · 日语</h3><div id="leaderVoice"></div></div></details>
  <p id="leaderPickStatus" role="status"></p>
  <div class="bar" id="leaderPngTools" hidden>
  <button id="leaderExportFolder">批量导出贴图</button>
@@ -365,7 +425,7 @@ async function openLeaderDetail(target,entries,notice=""){
  <input id="leaderPngInput" type="file" accept="image/png,.png" hidden>
  </div><p id="leaderPngStatus" role="status" hidden></p>
  <div id="leaderImportReview" hidden></div>
- <dialog class="leader-voice-panel" id="leaderVoicePanel"><h3>动作语音 · 日语</h3><div id="leaderVoice"></div></dialog>
+ <dialog class="leader-voice-panel" id="leaderVoicePanel"></dialog>
  <details id="leaderDraftList" hidden><summary></summary><ul></ul></details>
  <details><summary>资源信息</summary><pre id="leaderInfo"></pre></details>
  <p id="leaderCopyStatus" role="status"></p>
@@ -404,6 +464,8 @@ async function openLeaderDetail(target,entries,notice=""){
  const {stagedScenes,voiceDrafts,drafts,pending,hidden}=session;
  const dirty=()=>stagedScenes.size+voiceDrafts.size+(session.position?1:0)+(session.replacement?1:0)+(session.frame?1:0);
  let actionCatalogReady=false;
+ const subtitleMap=names=>leaderSubtitleMap(targetId,target.subtitles,names);
+ let subtitles=subtitleMap([]);
  let voice=null,allGroups=[],wanted='',resumePart=false;
  el('Title').textContent=target.name+' · '+targetId;
  el('Back').onclick=()=>{if(!busy)openLeaders()};
@@ -411,7 +473,9 @@ async function openLeaderDetail(target,entries,notice=""){
  el('Speaker').onclick=()=>{
   if(busy||session.encoding)return;
   const box=el('VoicePanel');
-  pop(box,()=>voice?.stop());
+  const section=el('AudioSection'),body=el('AudioBody');
+  box.append(body);
+  pop(box,()=>{section.append(body);voice?.stop()});
  };
 
  async function customInspect(snapshot){
@@ -466,13 +530,14 @@ async function openLeaderDetail(target,entries,notice=""){
   box.append(title,body,confirm,cancel);pop(box);
  });
  el('ActionsExport').onclick=()=>projectTask(async()=>{
-  const scenes={};
+  const scenes={};let map=subtitleMap([]);
   for(const mode of imageScenes()){
    const info=await leaderJSON('leader-open',{id:targetId,scene:mode});
    const data=(await leaderReadSkeleton(info)).data;
-   scenes[mode]={spineVersion:data.version,skins:data.skins.map(s=>s.name),bones:data.bones.map(b=>b.name),slots:data.slots.map(s=>s.name),actions:data.animations.map(a=>({name:a.name,label:leaderActionLabel(a.name),duration:a.duration,usage:/idle|loop/.test(a.name)?'通常循环，按游戏调用核对':'单次或按游戏调用',events:a.timelines.flatMap(t=>t instanceof spine.EventTimeline?t.events:[]).map(e=>({name:e.data.name,time:e.time}))}))};
+   if(mode==='battle')map=subtitleMap(data.animations.map(a=>a.name));
+   scenes[mode]={spineVersion:data.version,skins:data.skins.map(s=>s.name),bones:data.bones.map(b=>b.name),slots:data.slots.map(s=>s.name),actions:data.animations.map(a=>leaderActionRecord(mode,a,map))};
   }
-  const result=await window.pywebview.api.save_leader_actions(JSON.stringify({schema:'leader-actions/v1',targetId,server:target.server,resourceVersion:target.version,scenes},null,2),targetId);
+  const result=await window.pywebview.api.save_leader_actions(JSON.stringify({schema:'leader-actions/v2',targetId,server:target.server,resourceVersion:target.version,scenes,orphanSubtitles:map.orphans},null,2),targetId);
   if(result.error)throw Error(result.error);
   el('CopyStatus').textContent=result.cancelled?'已取消导出':'已导出 '+result.path;
  });
@@ -592,7 +657,7 @@ async function openLeaderDetail(target,entries,notice=""){
   el('PositionTools').inert=busy||!!session.encoding||!!session.replacement;
   parts.inert=busy;
   if(partDetail.open)partDetail.querySelectorAll('button').forEach(b=>b.disabled=busy);
-  el('VoicePanel').inert=busy;
+  el('VoicePanel').inert=el('AudioSection').inert=busy;
   el('ExportFolder').disabled=el('ImportFolder').disabled=busy||!actionCatalogReady||!imageScenes().length||!!(session.replacement&&!session.replacement.built);
   el('ExportVoice').disabled=el('ImportVoice').disabled=busy||!availability()?.voice||!!session.replacement;
   removeBlack.disabled=scaleToFit.disabled=busy;
@@ -1145,6 +1210,7 @@ async function openLeaderDetail(target,entries,notice=""){
   disposeLeaderPreview();
   if(el('VoicePanel').open)el('VoicePanel').close();
   if(partDetail.open)partDetail.close();
+  el('Subtitle').replaceChildren();
   host.replaceChildren();action.value='';action.onchange=null;voice=null;allGroups=[];
   el('Seek').disabled=true;el('Time').textContent='';
   groups=[];selected=null;partDetail.replaceChildren();partSearch.value='';renderParts();
@@ -1249,6 +1315,7 @@ async function openLeaderDetail(target,entries,notice=""){
  function indexParts(player,animation){
   const data=player.skeleton.data,skin=player.skeleton.skin||data.defaultSkin;
   const key=JSON.stringify([info.revision,scene.value,layer.value,skin?.name,animation.name]);
+  renderLeaderSubtitle(el('Subtitle'),subtitles,scene.value,animation.name,+layer.value,targetId);
   groups=leaderActionParts(key,data,animation,skin,allGroups);
   highlight();renderParts();
   const seek=el('Seek');
@@ -1369,6 +1436,7 @@ async function openLeaderDetail(target,entries,notice=""){
      if(!host.isConnected)return;
      const reader=new spine.SkeletonBinary(new spine.AtlasAttachmentLoader(new spine.TextureAtlas(text)));
      const data=reader.readSkeletonData(new Uint8Array(bytes));
+     if(mode==='battle'&&index===0)subtitles=subtitleMap(data.animations.map(a=>a.name));
      for(const anim of data.animations){
       const b=document.createElement('button');
       b.textContent=(index?item.label+' · ':'')+leaderActionLabel(anim.name).split(' · ')[0];
@@ -1384,6 +1452,7 @@ async function openLeaderDetail(target,entries,notice=""){
   if(!host.isConnected)return;
   if(!started){
    status.textContent='没有可播放的主体动画。';
+   renderLeaderSubtitle(el('Subtitle'),subtitles,'battle','无可用动作',0,targetId);
 
    if(availability().voice)voice=unboundVoice();
    else el('Voice').textContent='未下载日语语音包';

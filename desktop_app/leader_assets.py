@@ -157,6 +157,10 @@ def catalog(assets):
         return []
     master = assets["Master/mastermemory.bytes"][0].read_bytes()
     labels = dict(game_data.table(master, "MasterTextLabel"))
+    subtitles = {}
+    for key, text in labels.items():
+        if key.startswith('ET_'):
+            subtitles.setdefault(key.rsplit('_', 1)[-1], {})[key] = text
     entries = []
     for identifier in sorted({int(row[0]) for row in game_data.table(master, "LeaderSkinMaster")}):
         available = {scene: downloaded(assets, resource_name(identifier, scene)) for scene in SCENES}
@@ -164,7 +168,8 @@ def catalog(assets):
         if not any(available.values()):
             continue
         entries.append(dict(id=identifier, name=labels.get(f"LSPT_N{identifier}", str(identifier)),
-                            available=available, version=resource_version(assets, identifier)))
+                            available=available, subtitles=subtitles.get(str(identifier), {}),
+                            version=resource_version(assets, identifier)))
     return entries
 
 
