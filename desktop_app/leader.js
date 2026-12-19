@@ -395,16 +395,13 @@ async function openLeaderDetail(target,entries,notice=""){
  <div class="lc-edit">
  <aside id="leaderActions"></aside>
  <section><div class="home-preview" id="leaderPreview"></div>
- <button id="leaderSpeaker" class="lc-speaker" title="当前动作语音">🔊</button><button class="lc-gear" disabled title="骨骼动画编辑 · 待开放">⚙ 待开放</button>
+ <button id="leaderSpeaker" class="lc-speaker" title="当前动作语音与字幕">🔊</button><button class="lc-gear" disabled title="骨骼动画编辑 · 待开放">⚙ 待开放</button>
  <div class="lc-track"><input type="range" min="0" step="any" disabled id="leaderSeek"><small id="leaderTime"></small>
  <button id="leaderPause" disabled>暂停</button><button id="leaderStep" disabled>前进一帧</button>
  <button id="leaderResetView" disabled>重置视角</button></div></section>
  <aside><strong>图集部件</strong> <input id="leaderPartSearch" placeholder="查找部件">
  <small id="leaderPartCount"></small><div id="leaderParts"></div></aside></div>
  <dialog id="leaderPartDetail"></dialog>
- <details open class="leader-voice-panel" id="leaderAudioSection"><summary>动作语音与字幕</summary>
- <div id="leaderAudioBody"><div id="leaderSubtitle" aria-live="polite"></div>
- <h3>动作语音 · 日语</h3><div id="leaderVoice"></div></div></details>
  <p id="leaderPickStatus" role="status"></p>
  <div class="bar" id="leaderPngTools" hidden>
  <button id="leaderExportFolder">批量导出贴图</button>
@@ -425,7 +422,9 @@ async function openLeaderDetail(target,entries,notice=""){
  <input id="leaderPngInput" type="file" accept="image/png,.png" hidden>
  </div><p id="leaderPngStatus" role="status" hidden></p>
  <div id="leaderImportReview" hidden></div>
- <dialog class="leader-voice-panel" id="leaderVoicePanel"></dialog>
+ <dialog class="leader-voice-panel" id="leaderVoicePanel">
+ <h3>动作语音 · 日语</h3><div id="leaderVoice"></div>
+ <div id="leaderSubtitle" aria-live="polite"></div></dialog>
  <details id="leaderDraftList" hidden><summary></summary><ul></ul></details>
  <details><summary>资源信息</summary><pre id="leaderInfo"></pre></details>
  <p id="leaderCopyStatus" role="status"></p>
@@ -473,9 +472,7 @@ async function openLeaderDetail(target,entries,notice=""){
  el('Speaker').onclick=()=>{
   if(busy||session.encoding)return;
   const box=el('VoicePanel');
-  const section=el('AudioSection'),body=el('AudioBody');
-  box.append(body);
-  pop(box,()=>{section.append(body);voice?.stop()});
+  pop(box,()=>voice?.stop());
  };
 
  async function customInspect(snapshot){
@@ -657,7 +654,7 @@ async function openLeaderDetail(target,entries,notice=""){
   el('PositionTools').inert=busy||!!session.encoding||!!session.replacement;
   parts.inert=busy;
   if(partDetail.open)partDetail.querySelectorAll('button').forEach(b=>b.disabled=busy);
-  el('VoicePanel').inert=el('AudioSection').inert=busy;
+  el('VoicePanel').inert=busy;
   el('ExportFolder').disabled=el('ImportFolder').disabled=busy||!actionCatalogReady||!imageScenes().length||!!(session.replacement&&!session.replacement.built);
   el('ExportVoice').disabled=el('ImportVoice').disabled=busy||!availability()?.voice||!!session.replacement;
   removeBlack.disabled=scaleToFit.disabled=busy;
