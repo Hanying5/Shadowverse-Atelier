@@ -205,7 +205,7 @@ class Transaction:
             self.files[target] = old, temporary(self.scratch)
         self.files[target][1].write_bytes(data)
 
-    def commit(self, progress):
+    def commit(self, progress, restore=None):
         import sys
         w=sys.modules.get('workshop')
         if self.track_master and w is not None and w.P is not None:
@@ -214,6 +214,9 @@ class Transaction:
             if owners:
                 from master_edits import stage
                 stage(w,self,owners)
+        if restore is not None:
+            from global_restore import commit
+            return commit(restore,self,progress)
         written = []
         try:
             for backup, source in self.backups.items():
@@ -295,19 +298,36 @@ def import_resource_zip(w, package, tx, cards, status):
         status(5+70*(i+1)/len(entries),'正在准备 '+name)
 
 
-def execute(w, action, groups, single, filename, status, cross=False):
+def execute(w, action, groups, single, filename, status, cross=False, confirmation=None):
     if not w.P:
         raise ValueError('请先在设置中保存游戏路径')
     cards = {str(c['id']): c for c in w.cards}
     if single is not None and str(single) not in cards:
         raise ValueError('未知卡牌')
-    if action not in ('export','import','restore') or (action!='import' and not set(groups) & {'cards','stages','homes'}):
-        raise ValueError('请选择卡牌或背景')
+    preview = action == 'preview'
+    if preview:
+        if single is not None:raise ValueError('只支持预览全局还原')
+        action = 'restore'
+    global_mode = action == 'restore' and single is None
+    valid = {'cards','stages','homes'}
+    if global_mode:
+        valid.add('leaders')
+    if action not in ('export','import','restore') or (action!='import' and (not groups or set(groups)-valid)):
+        raise ValueError('请选择有效的操作范围')
     with w.lock, tempfile.TemporaryDirectory(dir=w.DATA) as folder:
         scratch = Path(folder)
         archive = scratch/'payload'
         tx = Transaction(scratch)
         manifest = []
+        tracked = set()
+        if global_mode:
+            import global_restore as restore
+            if (restore.journal_dir(w.DATA,w.P)/'pending.json').exists():
+                raise ValueError('存在未完成的全局还原，请重启工坊')
+            lines,errors=[],[]
+            if 'leaders' in groups:
+                restore.leaders(w,tx,lines,errors)
+            tracked=restore.tracked_master(w,groups,tx,lines,errors)
         if action == 'import':
             status(1,'正在读取配置')
             if zipfile.is_zipfile(filename):
@@ -403,18 +423,23 @@ def execute(w, action, groups, single, filename, status, cross=False):
                     status(30+45*(i+1)/len(manifest),'正在准备 '+owner)
         else:
             status(1,'正在检查备份')
-            rows=list(records(w,groups,single,cards))
+            rows=[] if set(groups)=={'leaders'} else list(records(w,groups,single,cards))
+            if global_mode:
+                rows=[row for row in rows if row[1]!=w.MASTER or row[0] not in tracked]
             manual={}
             with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3,allowZip64=True) as package:
                 def append(meta,value):
                     package.writestr(str(len(manifest)),value)
                     manifest.append(dict(owner=owner,name=name,**meta))
                 for i,(owner,name,target,backup) in enumerate(rows):
-                    if name==w.MASTER and action=='restore':tx.master_owners.add(owner)
+                    if name==w.MASTER and action=='restore' and not global_mode:tx.master_owners.add(owner)
                     status(3+65*i/max(1,len(rows)),'正在检查 '+owner)
                     current=tx.current(target)
                     original=backup.read_bytes()
                     for meta,value in differences(w,owner,name,original,current,cards):
+                        if global_mode:
+                            if name==w.MASTER:tx.master_owners.add(owner)
+                            lines.append(owner+' '+meta['kind'])
                         if action=='export':
                             image_prefixes=('Assets/_Wizard2Resources/Card/Textures/','Card/Header/','Card/IconCrest/','UI/Emblem/')
                             if meta['kind']=='resource' and not name.startswith(image_prefixes):
@@ -467,7 +492,7 @@ def execute(w, action, groups, single, filename, status, cross=False):
                         if recipe.is_file():
                             info=json.loads(recipe.read_bytes())
                             if action=='restore':
-                                tx.put(recipe,b'{}')
+                                if info:tx.put(recipe,b'{}')
                             elif current!=original and (info.get('stamp')==str(target.stat().st_mtime_ns) or info.get('sceneHash')==digest(current)):
                                 append(dict(kind='recipe',sceneHash=digest(current)),recipe.read_bytes())
                 for relative,payload in manual.items():
@@ -487,7 +512,17 @@ def execute(w, action, groups, single, filename, status, cross=False):
         if action=='import':
             from card_layers import sync_import
             sync_import(w,tx,manifest)
-        tx.commit(lambda p:status(76+23*p,'正在写入游戏文件'))
+        if global_mode:
+            snapshot=[(str(path),restore.lc.hash_file(old) if old else None,restore.lc.hash_file(new))
+                      for path,(old,new) in tx.files.items()]
+            token=digest(restore.lc.json_bytes([str(w.P),w.SERVER,sorted(groups),lines,snapshot]))
+            if preview:
+                return dict(lines=lines,errors=errors,token=token,count=len(snapshot))
+            if errors:raise ValueError('；'.join(errors))
+            if confirmation!=token:raise ValueError('还原范围或文件已变化，请重新确认')
+            if not snapshot:return '所选范围没有需要还原的更改'
+            w.leader_game().check_index()
+        tx.commit(lambda p:status(76+23*p,'正在写入游戏文件'),restore=w if global_mode else None)
         w.card_resource_changed.cache_clear()
         w.material_png.cache_clear()
         return f'已处理 {len(tx.files)} 个文件'

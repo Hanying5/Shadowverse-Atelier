@@ -37,6 +37,9 @@ import foil
 def configure_game(value, loaded=None):
  global P,OUT,cards,assets,deps,stages,game_resources,game_cards,style_faces,MASTER_RECOVERY,LEADER_INDEX_STAMP
  if value.strip():
+  import global_restore
+  if global_restore.recover(DATA,game_data.find_persistent(value)):
+   loaded=None
   state=loaded if loaded is not None else game_data.connect(value,DATA/'cache',KEY)
   P,assets,deps,cards,OUT,game_resources,game_cards=state
  else:

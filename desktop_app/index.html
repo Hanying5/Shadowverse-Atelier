@@ -121,14 +121,39 @@ const main=document.querySelector('main'),modal=document.querySelector('dialog')
 function transferPanel(single=null){
  const section=document.createElement('section');
  section.className='transfer-panel';
- section.innerHTML=(single===null?'<h3>更改管理</h3><fieldset><legend>导出或还原范围</legend><label><input type="checkbox" value="cards" checked>卡牌</label> <label><input type="checkbox" value="stages" checked>背景</label> <label><input type="checkbox" value="homes" checked>主界面</label></fieldset>':'')+
+ section.innerHTML=(single===null?'<h3>更改管理</h3><fieldset><legend>导出或还原范围</legend><label><input type="checkbox" value="cards" checked>卡牌</label> <label><input type="checkbox" value="stages" checked>背景</label> <label><input type="checkbox" value="homes" checked>主界面</label> <label><input type="checkbox" value="leaders" checked>主战者（仅还原）</label></fieldset>':'')+
  '<p>配置包含已写入游戏的更改。</p><div class="pack-actions"><button data-action="export">'+(single===null?'导出所有更改':'另存单卡配置')+'</button>'+
  (single===null?'<button data-action="import">导入配置文件</button><button data-action="restore">一键还原所有更改</button>':'')+'</div><progress hidden max="100"></progress><p role="status"></p>';
  for(const button of section.querySelectorAll('[data-action]'))button.onclick=async()=>{
   const action=button.dataset.action, groups=single===null?Array.from(section.querySelectorAll(':checked'),el=>el.value):['cards'];
   const message=section.querySelector('[role=status]'),progress=section.querySelector('progress');
-  if(action!=='import'&&!groups.length){message.textContent='请选择卡牌或背景';return}
-  if(action==='restore'&&!await nativeConfirm('将所选范围（'+groups.map(x=>x==='cards'?'卡牌':x==='homes'?'主界面':'背景').join('、')+'）的已备份资源恢复到原始状态？'))return;
+  if(action==='export'&&groups.includes('leaders'))groups.splice(groups.indexOf('leaders'),1);
+  if(action!=='import'&&!groups.length){message.textContent='请选择有效范围，主战者仅支持还原';return}
+  let confirmation=null;
+  if(action==='restore'){
+   const controls=Array.from(modal.querySelectorAll('button:enabled,input:enabled'));
+   controls.forEach(el=>el.disabled=true);
+   message.textContent='正在核对备份和当前文件…';
+   try{
+    const plan=await window.pywebview.api.transfer('preview',groups,null);
+    if(!modal.open||!section.isConnected)return;
+    if(plan.error)throw Error(plan.error);
+    const summary=groups.map(x=>({cards:'卡牌',homes:'主界面',stages:'背景',leaders:'主战者'})[x]).join('、');
+    if(!plan.count&&!plan.errors.length){message.textContent='所选范围没有需要还原的更改';return}
+    const dialog=document.createElement('dialog');
+    dialog.style.cssText='max-width:min(640px,85vw);overflow-wrap:anywhere';
+    dialog.innerHTML='<h2>确认还原</h2><p></p><pre style="white-space:pre-wrap;max-height:45vh;overflow:auto"></pre><form method="dialog"><button value="cancel" autofocus>取消</button> <button value="ok" style="background:#2857ef;color:white" data-confirm>恢复首次备份</button></form>';
+    dialog.querySelector('p').textContent=summary+'。只还原已应用的修改，保留未应用草稿。';
+    dialog.querySelector('pre').textContent=[...plan.errors.map(x=>'异常 · '+x),...plan.lines].join('\n');
+    dialog.querySelector('[data-confirm]').disabled=!!plan.errors.length;
+    document.body.append(dialog);
+    await new Promise(done=>{dialog.onclose=done;dialog.showModal()});
+    dialog.remove();
+    if(dialog.returnValue!=='ok'){message.textContent=plan.errors.length?'存在冲突，未写入':'已取消';return}
+    confirmation=plan.token;
+   }catch(error){message.textContent=error.message;return}
+   finally{controls.forEach(el=>el.disabled=false)}
+  }
   if(action==='import'&&!await nativeConfirm('将配置中的更改写入当前游戏？工坊会先备份本机原始资源。'))return;
   const enabled=Array.from(modal.querySelectorAll('button:not(:disabled),input:not(:disabled)'));
   enabled.forEach(el=>el.disabled=true);
@@ -138,7 +163,7 @@ function transferPanel(single=null){
   async function poll(){try{const state=await window.pywebview.api.transfer_progress();if(active){progress.value=state.percent;message.textContent=state.label}}finally{if(active)setTimeout(poll,250)}}
   const timer=setTimeout(poll,350);
   try{
-   const result=await window.pywebview.api.transfer(action,groups,single);
+   const result=await window.pywebview.api.transfer(action,groups,single,confirmation);
    if(result.error)throw Error(result.error);
    progress.value=result.cancelled?0:100;message.textContent=result.cancelled?'已取消':result.message;
   }catch(error){message.textContent=error.message;alert(error.message)}
@@ -580,7 +605,7 @@ async function restoreCard(){
  if(!await nativeConfirm('确认一键还原「'+card.name+'」？将恢复已备份的卡面、异画、横幅、纹章、信仰及其取景、战场取景坐标、卡名、语音和闪卡特效，并清除本卡待写入的调整。'))return;
  main.inert=true;
  try{
-  const result=await window.pywebview.api.transfer('restore',['cards'],card.id);
+  const result=await window.pywebview.api.transfer('restore',['cards'],card.id,null);
   if(result.error)throw Error(result.error);
   cards=await(await fetch('cards')).json();await edit(idx);alert(result.message);
  }catch(error){alert(error.message)}finally{main.inert=false}

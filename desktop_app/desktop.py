@@ -94,7 +94,7 @@ def main():
 
         def transfer_progress(self):
             return self.transfer_state
-        def transfer(self, action, groups, single):
+        def transfer(self, action, groups, single, confirmation=None):
             from config_pack import execute
             if not self.transfer_guard.acquire(blocking=False):
                 raise ValueError('已有任务正在执行')
@@ -113,7 +113,8 @@ def main():
                     if not selected:return dict(cancelled=True)
                     path=Path(selected if isinstance(selected,str) else selected[0])
                     if save and not path.suffix:path=path.with_suffix('.zip')
-                result=execute(workshop,action,groups,single,path,status)
+                result=execute(workshop,action,groups,single,path,status,confirmation=confirmation)
+                if action=="preview":return result
                 if action in ("import","restore") and workshop.P is not None:
                     workshop.refresh_card_names(workshop.assets[workshop.MASTER][0].read_bytes())
                 status(100,result)
