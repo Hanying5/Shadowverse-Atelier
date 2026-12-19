@@ -46,6 +46,7 @@ def card_and_group(w, entry):
 
 
 def value(w, raw, entry):
+    if entry['kind']=='leader-text':return subtitle_value(w,raw,entry['key'])
     kind=entry['kind']
     if kind=='home-text':
         from home_text import values
@@ -60,6 +61,7 @@ def value(w, raw, entry):
 
 
 def apply(w, raw, entry, after):
+    if entry['kind']=='leader-text':return patch_subtitles(w,raw,{entry['key']:after})
     kind=entry['kind']
     if kind=='home-text':
         from home_text import apply as patch
@@ -84,6 +86,9 @@ def stage(w, tx, owners):
     state=read(w);entries=state['entries']
     cards={str(card['id']):card for card in w.cards}
     for owner in sorted(owners):
+        if owner.startswith('主战者-'):
+            entries={key:item for key,item in entries.items() if item['owner']!=owner}
+            continue
         if owner not in cards and not owner.startswith('主界面-'):continue
         entries={key:item for key,item in entries.items() if item['owner']!=owner}
         for meta,payload in differences(w,owner,w.MASTER,original_raw,current,cards):
@@ -181,7 +186,7 @@ def synchronize(w, force=False, migrate=False):
                 # Exclude our already-present overlays from the new baseline.
                 official=apply(w,official,entry,entry['before'])
                 continue
-            if actual!=entry['before'] and not force:
+            if actual!=entry['before'] and (not force or entry['kind']=='leader-text'):
                 raise ValueError('官方值或其他工具的修改与旧基线不同，需确认后恢复')
             updated[key]['before']=actual
             patched=apply(w,patched,entry,entry['after']);restored+=1
@@ -204,3 +209,111 @@ def synchronize(w, force=False, migrate=False):
     result=dict(restored=restored,pending=pending,tracked=len(entries))
     record(w.DATA,'检查游戏更新后的主数据编辑','INFO' if not pending else 'WARN','master-edits','I_MASTER_REPLAY',result)
     return result
+
+
+def subtitle_value(w, raw, key):
+    matches = [text for name, text in w.game_data.table(raw, 'MasterTextLabel') if name == key]
+    if len(matches) != 1:
+        raise ValueError('字幕键缺失或重复：' + key)
+    return matches[0]
+
+
+def patch_subtitles(w, raw, changes):
+    rows = w.game_data.table(raw, 'MasterTextLabel')
+    seen = set()
+    for row in rows:
+        if row[0] not in changes:
+            continue
+        if row[0] in seen:
+            raise ValueError('字幕键重复：' + row[0])
+        seen.add(row[0])
+        row[1] = changes[row[0]]
+    if seen != changes.keys():
+        raise ValueError('字幕记录已变化')
+    updated = w.game_data.write_text_labels(raw, rows)
+    if w.game_data.table(updated, 'MasterTextLabel') != rows:
+        raise ValueError('字幕回读不一致，已取消写入')
+    return updated
+
+
+def subtitle_commit(w, game, voice, plans, edits, restoring):
+    """Include the master and its per-key records in the recoverable file batch."""
+    import tempfile
+    import config_pack
+    import global_restore
+    import leader_copy as lc
+    game.check_index()
+    identifier = game.identifier
+    state = read(w)
+    entries = state['entries']
+    owner = '主战者-' + str(identifier)
+    tracked = {e['key']:e for e in entries.values() if e['owner'] == owner and e['kind'] == 'leader-text'}
+    if restoring:
+        edits = {key:dict(before=e['after'], after=e['before']) for key,e in tracked.items()}
+    if not edits:
+        return None
+    path = w.assets[w.MASTER][0]
+    raw = path.read_bytes()
+    if state.get('master', path.name) != path.name or any(e['owner']==owner for e in state.get('pending', [])):
+        raise ValueError(owner + ' 主表版本变化或存在待处理记录，请重新读取')
+    original = baseline(w)
+    if state.get('baseline') and (not original or not original.stem.endswith(digest(original.read_bytes())[:20])):
+        raise ValueError('主表基线丢失或损坏，请保留备份')
+    scope = directory(w).name
+    changes = {}
+    for key, edit in edits.items():
+        if not key.startswith('ET_') or not key.endswith('_'+str(identifier)):
+            raise ValueError('字幕不属于当前主战者')
+        before, after = edit['before'], edit['after']
+        current = subtitle_value(w, raw, key)
+        if not restoring and (edit['scope'] != scope or edit['master'] != path.name or edit['server'] != w.SERVER):
+            raise ValueError('字幕草稿的服务器、目录或版本已变化：'+key)
+        if not isinstance(after,str) or not after.strip() or after.strip()=='NONE' or '\x00' in after:
+            raise ValueError('请填写有效台词')
+        previous = tracked.get(key)
+        if current == after and previous and previous['after'] == after:
+            continue
+        if current != before or (previous and previous['after'] != current):
+            raise ValueError(f'{key} 原文：{before}；现值：{current}；草稿：{after}')
+        if not current.strip() or current == 'NONE':
+            raise ValueError('特殊字幕记录只读')
+        if current == after:
+            continue
+        changes[key] = after
+        first = previous['before'] if previous else current
+        record = owner+'|leader-text|'+key
+        if first == after:
+            entries.pop(record,None)
+        else:
+            entries[record] = dict(owner=owner,kind='leader-text',key=key,before=first,after=after)
+    if not changes:
+        return None if plans else dict(alreadyApplied=True)
+    updated = patch_subtitles(w, raw, changes)
+    with tempfile.TemporaryDirectory(dir=w.DATA) as tmp:
+        tx = config_pack.Transaction(Path(tmp))
+        tx.track_master = False
+        if not original:
+            source = w.prior_backup(path)
+            base = source.read_bytes() if source else raw
+            name = path.name+'-'+digest(base)[:20]+'.bytes'
+            state['baseline'] = name
+            tx.put(directory(w)/'versions'/name, base)
+        state.update(master=path.name,applied_sha=digest(updated),server=w.SERVER)
+        tx.put(path, updated)
+        if tx.files[path][0].read_bytes()!=raw:
+            raise ValueError('提交期间主表发生变化，请重新读取')
+        tx.put(directory(w)/'state.json', json.dumps(state,ensure_ascii=False,indent=2).encode())
+        stores = lc.joint_stores(game,voice)
+        for kind,plan in plans.items():
+            store = stores[kind]
+            if store.state()!=plan['before'] or store.journal.exists():
+                raise ValueError('主战者备份已变化')
+            for slot in plan['scenes']:
+                entry = plan['before'][slot]
+                store.validate(slot,entry['base'])
+                store.read(entry['current'])
+                tx.put(store.target(slot),store.read(plan['after'][slot]['current']))
+            tx.put(store.state_path,lc.json_bytes(plan['after']))
+        game.check_index()
+        global_restore.commit(w,tx,lambda _:None)
+    return dict(applied=[*plans,'subtitles'])

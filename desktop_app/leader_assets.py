@@ -156,11 +156,13 @@ def catalog(assets):
     if not assets:
         return []
     master = assets["Master/mastermemory.bytes"][0].read_bytes()
-    labels = dict(game_data.table(master, "MasterTextLabel"))
+    rows = game_data.table(master, "MasterTextLabel")
+    labels = dict(rows)
     subtitles = {}
-    for key, text in labels.items():
+    for key, text in rows:
         if key.startswith('ET_'):
-            subtitles.setdefault(key.rsplit('_', 1)[-1], {})[key] = text
+            group = subtitles.setdefault(key.rsplit('_', 1)[-1], {})
+            group[key] = text if key not in group else None
     entries = []
     for identifier in sorted({int(row[0]) for row in game_data.table(master, "LeaderSkinMaster")}):
         available = {scene: downloaded(assets, resource_name(identifier, scene)) for scene in SCENES}
@@ -436,11 +438,14 @@ def save_project(data, cache, server, req):
     from uuid import uuid4
     target=int(req['targetId'])
     source=req['source']
-    if target<1 or source.get('kind') not in ('custom','installed'):raise ValueError('无效项目')
+    if target<1 or source.get('kind') not in ('custom','installed','subtitles'):raise ValueError('无效项目')
     project=uuid4().hex;root=data/'主战者项目'/project
     record=dict(schema='leader-skin/v1',id=project,name=str(req.get('name','主战者项目'))[:120],server=server,targetId=target,targetVersion=req['targetVersion'],source=source,background='keepTarget',voice='keepTarget' if source['kind']=='custom' else 'syncSource')
+    record['subtitles']=req.get('subtitles',{})
     try:
-        if source['kind']=='custom':
+        if source['kind']=='subtitles':
+            record.update(scenes=[],voice='keepTarget')
+        elif source['kind']=='custom':
             revision=source['snapshotId'];folder=preview_folder(cache,revision)
             info=json.loads((folder/'preview.json').read_bytes())
             if info.get('targetId')!=target or info.get('server')!=server or not info.get('custom'):raise ValueError('快照不属于当前目标和服务器')

@@ -99,7 +99,7 @@ function leaderSubtitleMap(id,labels,names){
  const keys=new Map(),owners=new Map(),actions=new Map();
  for(const [key,text] of Object.entries(labels)){
   if(!key.startsWith('ET_')||!key.endsWith('_'+id))continue;
-  keys.set(key.slice(3,-String(id).length-1),{key,text,state:text===''?'空串':text==='NONE'?'占位值 NONE':'有文本'});
+  keys.set(key.slice(3,-String(id).length-1),{key,text,state:text===null?'重复键，只读':text===''?'空串':text==='NONE'?'占位值 NONE':'有文本'});
   owners.set(key,[]);
  }
  for(const name of names){
@@ -133,7 +133,8 @@ function leaderActionRecord(scene,a,map){
   voiceEvents:events.filter(e=>/(?:^|\/)dx_btl_/i.test(e.name)),subtitle:map.lookup(scene,a.name)};
 }
 
-function renderLeaderSubtitle(box,map,scene,name,layer,id){
+function renderLeaderSubtitle(box,map,scene,name,layer,target,drafts,changed){
+ const id=target.id;
  const {candidates,sharedActions,status}=map.lookup(scene,name,layer);
  box.replaceChildren();
  function line(parent,tag,value){
@@ -141,7 +142,42 @@ function renderLeaderSubtitle(box,map,scene,name,layer,id){
  }
  line(box,'strong','动作字幕 · '+id+' · '+(scene==='vs'?'VS':'对战')+' / '+name);
  line(box,'small',status);
- for(const c of candidates)line(box,'div',c.state==='有文本'?c.text:c.state);
+ for(const c of candidates){
+  if(candidates.length!==1||c.state!=='有文本'||!c.text.trim()){
+   line(box,'div',c.state==='有文本'?c.text:c.state);
+   continue;
+  }
+  const draft=drafts.get(c.key);
+  if(draft)line(box,'small','已应用：'+c.text);
+  const original=draft?.after??c.text;
+  const text=line(box,'button',original);
+  text.type='button';text.className='subtitle-text';
+  text.title='点击编辑字幕';
+  const hint=line(box,'small',draft?'已保存草稿 · 点击修改，页底备份并应用后生效':'点击台词编辑');
+  if(draft&&draft.before!==c.text)hint.textContent='原文已变化：'+draft.before+'。请核对后重新保存。';
+  text.onclick=()=>{
+   const input=document.createElement('textarea');
+   input.setAttribute('aria-label','编辑动作字幕');
+   input.rows=3;input.value=original;text.replaceWith(input);
+   const save=document.createElement('button');
+   save.type='button';save.textContent='保存';save.hidden=true;
+   input.after(save);
+   const initial=input.value;
+   hint.textContent='保存为草稿后，点击页底「备份并应用」写入游戏';
+   input.oninput=()=>{
+    save.hidden=input.value===initial;
+    save.disabled=!input.value.trim()||input.value.trim()==='NONE';
+    hint.textContent=save.disabled?'不能保存空白或 NONE':'保存为草稿后，点击页底「备份并应用」写入游戏';
+   };
+   save.onclick=()=>{
+    if(input.value===c.text)drafts.delete(c.key);
+    else drafts.set(c.key,{before:c.text,after:input.value,server:target.server,scope:target.scope,master:target.master});
+    changed();
+    renderLeaderSubtitle(box,map,scene,name,layer,target,drafts,changed);
+   };
+   input.focus();input.select();
+  };
+ }
  if(sharedActions.length)line(box,'small','可能共用：'+sharedActions.join('、'));
  if(candidates.length||map.orphans.length){
   const details=line(box,'details','');
@@ -455,13 +491,14 @@ async function openLeaderDetail(target,entries,notice=""){
  const imageScenes=()=>['battle','vs'].filter(mode=>availability()?.[mode]);
  const writeToolsAvailable=()=>host.isConnected&&imageScenes().includes(scene.value)&&Number(layer.value)===0;
  const toolsAvailable=()=>!(session.replacement&&!session.replacement.built)&&writeToolsAvailable()&&!!info?.layers&&!info?.editError;
- const workspaceKey=JSON.stringify([target.server,targetId,target.version]);
+ const workspaceKey=JSON.stringify([target.server,target.scope,targetId,target.version]);
  if(!leaderSessions.has(workspaceKey))leaderSessions.set(workspaceKey,{
   stagedScenes:new Map(),voiceDrafts:new Map(),drafts:new Map(),pending:new Map(),hidden:new Map()
  });
  const session=leaderSessions.get(workspaceKey);
  const {stagedScenes,voiceDrafts,drafts,pending,hidden}=session;
- const dirty=()=>stagedScenes.size+voiceDrafts.size+(session.position?1:0)+(session.replacement?1:0)+(session.frame?1:0);
+ const subtitleDrafts=session.subtitleDrafts??=new Map();
+ const dirty=()=>subtitleDrafts.size+stagedScenes.size+voiceDrafts.size+(session.position?1:0)+(session.replacement?1:0)+(session.frame?1:0);
  let actionCatalogReady=false;
  const subtitleMap=names=>leaderSubtitleMap(targetId,target.subtitles,names);
  let subtitles=subtitleMap([]);
@@ -507,10 +544,11 @@ async function openLeaderDetail(target,entries,notice=""){
   try{await run()}catch(e){el('CopyStatus').textContent=e.message}
   finally{busy=false;syncTools()}
  }
- async function useReplacement(replacement){
+ async function useReplacement(replacement,edits=[]){
   if(dirty()&&!await nativeConfirm('新作品已解析，替换当前未应用的草稿？'))return;
   if(!host.isConnected)return;
   clearDraft();session.replacement=replacement;
+  for(const [key,value] of edits)subtitleDrafts.set(key,value);
   openLeaderDetail(target,entries,'正在预览 '+replacement.sourceName+' · 目标 '+targetId+'；未修改游戏文件');
  }
  el('Custom').onclick=()=>projectTask(async()=>{
@@ -539,9 +577,9 @@ async function openLeaderDetail(target,entries,notice=""){
   el('CopyStatus').textContent=result.cancelled?'已取消导出':'已导出 '+result.path;
  });
  el('ProjectSave').onclick=()=>projectTask(async()=>{
-  const replacement=session.replacement;if(!replacement)throw Error('请先选择整套来源或导入自制作品');
-  const source=replacement.custom?{kind:'custom',snapshotId:replacement.snapshotId}:{kind:'installed',leaderId:replacement.sourceId,version:replacement.report.sourceVersion};
-  const result=await window.pywebview.api.save_leader_project({targetId,targetVersion:target.version,name:targetId+' ← '+replacement.sourceName,scenes:Object.keys(replacement.scenes),source});
+  const replacement=session.replacement;
+  const source=!replacement?{kind:'subtitles'}:replacement.custom?{kind:'custom',snapshotId:replacement.snapshotId}:{kind:'installed',leaderId:replacement.sourceId,version:replacement.report.sourceVersion};
+  const result=await window.pywebview.api.save_leader_project({targetId,targetVersion:target.version,name:replacement?targetId+' ← '+replacement.sourceName:targetId+' 字幕草稿',scenes:Object.keys(replacement?.scenes||{}),source,subtitles:Object.fromEntries(subtitleDrafts)});
   if(result.error)throw Error(result.error);
   el('CopyStatus').textContent='已保存项目 '+result.name+'（'+result.id+'）';
  });
@@ -557,6 +595,17 @@ async function openLeaderDetail(target,entries,notice=""){
      const saved=await window.pywebview.api.load_leader_project(project.id);
      if(saved.error)throw Error(saved.error);
      if(saved.targetId!==targetId)throw Error('项目属于其他目标');
+     const edits=Object.entries(saved.subtitles||{});
+     for(const [key,value] of edits){
+      if(value.scope!==target.scope||value.server!==target.server||value.master!==target.master||saved.targetVersion!==target.version||target.subtitles[key]!==value.before)
+       throw Error(key+' 版本或原文不符。原文：'+value.before+'；现值：'+target.subtitles[key]+'；草稿：'+value.after);
+     }
+     if(saved.source.kind==='subtitles'){
+      if(subtitleDrafts.size&&!await nativeConfirm('用项目中的字幕替换当前字幕草稿？'))return;
+      box.close();subtitleDrafts.clear();
+      for(const [key,value] of edits)subtitleDrafts.set(key,value);
+      openLeaderDetail(target,entries,'已打开字幕草稿');return;
+     }
      let replacement;
      if(saved.source.kind==='custom')replacement=await customInspect(saved.snapshot);
      else{
@@ -565,7 +614,7 @@ async function openLeaderDetail(target,entries,notice=""){
       replacement=await leaderInspect(target,source);
       if(replacement.blocked.length)throw Error(replacement.blocked.join('\n'));
      }
-     box.close();await useReplacement(replacement);
+     box.close();await useReplacement(replacement,edits);
     }catch(e){el('CopyStatus').textContent=e.message;button.title=e.message;button.disabled=false;box.append(Object.assign(document.createElement('p'),{textContent:e.message}))}
    };
    box.append(button);
@@ -644,9 +693,9 @@ async function openLeaderDetail(target,entries,notice=""){
   el('Discard').disabled=busy||session.encoding||!dirty();
   el('CopyApply').disabled=busy||session.encoding||!dirty()||!!(session.replacement&&!session.replacement.built);
   el('SkinBuild').hidden=!session.replacement;el('SkinBuild').disabled=busy||session.encoding||!!session.replacement?.built;
-  el('ProjectSave').disabled=busy||!session.replacement;
+  el('ProjectSave').disabled=busy||(!session.replacement&&!subtitleDrafts.size);
   el('Summary').textContent=[...stagedScenes.keys()].map(k=>k==='battle'?'对战贴图':'VS 贴图')
-   .concat(voiceDrafts.size?['配音 × '+voiceDrafts.size]:[]).concat(session.position?['主战者位置']:[]).concat(session.frame?[session.frame.common?'公共框（影响所有共用角色）':'主战者框贴图']:[]).concat(session.replacement?[session.replacement.built?'整套候选（回读通过）':'整套预览（待生成候选）']:[]).join(' · ')||'暂无改动';
+   .concat(subtitleDrafts.size?['字幕 × '+subtitleDrafts.size]:[]).concat(voiceDrafts.size?['配音 × '+voiceDrafts.size]:[]).concat(session.position?['主战者位置']:[]).concat(session.frame?[session.frame.common?'公共框（影响所有共用角色）':'主战者框贴图']:[]).concat(session.replacement?[session.replacement.built?'整套候选（回读通过）':'整套预览（待生成候选）']:[]).join(' · ')||'暂无改动';
   el('FramePicker').disabled=busy||session.encoding;el('FrameInput').disabled=busy||session.encoding;
   el('CopyRestore').disabled=busy||!!dirty()||!restoreModes().length;
   el('Actions').inert=busy||!!session.encoding;
@@ -951,11 +1000,12 @@ async function openLeaderDetail(target,entries,notice=""){
   const modes=Object.keys(copyState?.scenes||{}).filter(k=>{
    const item=copyState.scenes[k];return item.restoreAllowed&&item.current!==item.base;
   });
+  if(target.subtitleApplied)modes.push('subtitles');
   if(copyState?.frame?.restoreAllowed&&copyState.frame.current!==copyState.frame.base)modes.push('frame');
   return modes;
  }
  function clearDraft(){
-  for(const map of [stagedScenes,voiceDrafts,drafts,pending,hidden])map.clear();
+  for(const map of [subtitleDrafts,stagedScenes,voiceDrafts,drafts,pending,hidden])map.clear();
   session.position=null;session.frame=null;session.skinToken=null;session.replacement=null;session.compare=false;session.pose=null;
   frameImage.src='leader-frame?'+new URLSearchParams({id:targetId,v:target.version});el('FrameMenu').hidden=true;
   pngStatus.textContent='';
@@ -967,11 +1017,11 @@ async function openLeaderDetail(target,entries,notice=""){
   try{
    const modes=restoreModes();
    const shared=restore?(modes.includes('frame')&&copyState.frame.common):session.frame?.common;
-   if(!await nativeConfirm('请完全退出游戏。确定'+(restore?'从首次备份还原本主战者的对战、VS、配音、静态图片和框体':'备份并应用 '+el('Summary').textContent)+'？'+(shared?' 公共框的改动或还原会影响所有使用公共框的主战者。':'')))return;
+   if(!await nativeConfirm('请完全退出游戏。确定'+(restore?'从首次备份还原本主战者的对战、VS、配音、字幕、静态图片和框体':'备份并应用 '+el('Summary').textContent)+'？'+(shared?' 公共框的改动或还原会影响所有使用公共框的主战者。':'')))return;
    el('CopyStatus').textContent='正在校验、备份并写入…';
    if(restore)await leaderPost('leader-skin-restore',{id:targetId});
-   else if(session.replacement?.built)await leaderPost('leader-skin-apply',{id:targetId,token:session.replacement.built.token,frame:session.frame?.token,drafts:Object.fromEntries(stagedScenes),sounds:voiceDrafts.size?{revision:session.revision,items:[...voiceDrafts.values()]}:null});
-   else await leaderPost('leader-copy-submit',{id:targetId,server:target.server,version:target.version,
+   else if(session.replacement?.built)await leaderPost('leader-skin-apply',{id:targetId,subtitles:Object.fromEntries(subtitleDrafts),token:session.replacement.built.token,frame:session.frame?.token,drafts:Object.fromEntries(stagedScenes),sounds:voiceDrafts.size?{revision:session.revision,items:[...voiceDrafts.values()]}:null});
+   else await leaderPost('leader-copy-submit',{id:targetId,subtitles:Object.fromEntries(subtitleDrafts),server:target.server,version:target.version,
     drafts:Object.fromEntries(stagedScenes),sounds:voiceDrafts.size?{revision:session.revision,items:[...voiceDrafts.values()]}:null,position:session.position,frame:session.frame?.token});
    if(targetId===1223&&(restore?modes.includes('battle'):(stagedScenes.has('battle')||session.position)))resetHomeLeader();
    clearDraft();
@@ -1014,7 +1064,7 @@ async function openLeaderDetail(target,entries,notice=""){
  el('CopyApply').onclick=()=>submit(false);
  el('CopyRestore').onclick=()=>submit(true);
  el('Discard').onclick=async()=>{
-  if(!await nativeConfirm('放弃当前主战者全部未应用的贴图、隐藏及配音修改？')||!host.isConnected)return;
+  if(!await nativeConfirm('放弃当前主战者全部未应用的修改（含字幕草稿）？')||!host.isConnected)return;
   const replacing=!!session.replacement;clearDraft();syncTools();
   if(replacing){openLeaderDetail(target,entries,'已放弃整套预览，恢复目标当前版本');return}
   if(info)showLayer(true);else voice?.refresh();
@@ -1312,7 +1362,7 @@ async function openLeaderDetail(target,entries,notice=""){
  function indexParts(player,animation){
   const data=player.skeleton.data,skin=player.skeleton.skin||data.defaultSkin;
   const key=JSON.stringify([info.revision,scene.value,layer.value,skin?.name,animation.name]);
-  renderLeaderSubtitle(el('Subtitle'),subtitles,scene.value,animation.name,+layer.value,targetId);
+  renderLeaderSubtitle(el('Subtitle'),subtitles,scene.value,animation.name,+layer.value,target,subtitleDrafts,syncTools);
   groups=leaderActionParts(key,data,animation,skin,allGroups);
   highlight();renderParts();
   const seek=el('Seek');
@@ -1449,7 +1499,7 @@ async function openLeaderDetail(target,entries,notice=""){
   if(!host.isConnected)return;
   if(!started){
    status.textContent='没有可播放的主体动画。';
-   renderLeaderSubtitle(el('Subtitle'),subtitles,'battle','无可用动作',0,targetId);
+   renderLeaderSubtitle(el('Subtitle'),subtitles,'battle','无可用动作',0,target,subtitleDrafts,syncTools);
 
    if(availability().voice)voice=unboundVoice();
    else el('Voice').textContent='未下载日语语音包';

@@ -148,8 +148,8 @@ def leaders(w, tx, lines, errors):
 
 
 def tracked_master(w, groups, tx, lines, errors):
-    # Leader subtitle owners are reserved for T11. Never treat them as cards.
-    kinds = {'cards': {'card-name', 'summon-name', 'field'}, 'homes': {'home-text'}, 'leaders': set()}
+    # Every owner restores only its own master records.
+    kinds = {'cards': {'card-name', 'summon-name', 'field'}, 'homes': {'home-text'}, 'leaders': {'leader-text'}}
     selected = set().union(*(kinds.get(group, set()) for group in groups))
     if not selected:
         return set()
@@ -172,7 +172,7 @@ def tracked_master(w, groups, tx, lines, errors):
                 raise ValueError('主表记录与已应用值不符')
             raw = master.apply(w, raw, entry, entry['before'])
             lines.append(owner + ' ' + {'home-text':'主界面台词','card-name':'卡名',
-                         'field':'取景','summon-name':'召唤名称'}[entry['kind']])
+                         'leader-text':'动作字幕','field':'取景','summon-name':'召唤名称'}[entry['kind']])
         except (ValueError, KeyError, StopIteration) as exc:
             errors.append(f'{owner} {entry["kind"]}：{exc}')
     if not errors:

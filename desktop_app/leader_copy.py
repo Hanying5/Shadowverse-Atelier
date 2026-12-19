@@ -812,6 +812,11 @@ def apply_joint(game, voice, drafts, sounds, position=None, frame=None):
 
 
 def commit_plans(game,voice,plans,restoring=False):
+    batch = getattr(game,'subtitle_batch',None)
+    if batch and (restoring or batch[1]):
+        from master_edits import subtitle_commit
+        result=subtitle_commit(batch[0],game,voice,plans,batch[1],restoring)
+        if result is not None:return result
     if not plans:
         raise ValueError('没有待应用的改动')
     stores = joint_stores(game, voice)

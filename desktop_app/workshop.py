@@ -606,7 +606,12 @@ class Handler(BaseHTTPRequestHandler):
    if op in ('leader.js','leader_pick.js'):return self.send((ROOT/op).read_bytes(),'text/javascript;charset=utf-8')
    if op=='leader-list':
     rows=leader_assets.catalog(assets)
-    for row in rows:row['server']=SERVER
+    import master_edits
+    w=sys.modules[__name__]
+    owners={e['owner'] for e in master_edits.read(w)['entries'].values() if e['kind']=='leader-text'} if rows else set()
+    for row in rows:
+     row.update(server=SERVER,scope=master_edits.directory(w).name,master=assets[MASTER][0].name,
+                subtitleApplied='主战者-'+str(row['id']) in owners)
     return self.send(json.dumps(rows,ensure_ascii=False).encode(),'application/json;charset=utf-8')
    if op=='leader-portrait':
     png=leader_assets.portrait(assets,KEY,OUT,int(q['id'][0]))
@@ -821,6 +826,8 @@ class Handler(BaseHTTPRequestHandler):
      if P is None:raise ValueError('请先设置客户端目录')
      if req.get('destination','game')!='game':raise ValueError('请重新打开最新版主战者编辑器')
      copy_session=leader_game(int(req.get('id',1223)))
+     if op in ('leader-copy-submit','leader-skin-apply','leader-skin-restore'):
+      copy_session.subtitle_batch=(sys.modules[__name__],req.get('subtitles') or {})
      leader_copy.recover_joint(copy_session,leader_voice_game(copy_session.identifier))
      if op=='leader-frame-stage':result=leader_copy.frame_stage(copy_session,req)
      elif op=='leader-skin-build':result=leader_copy.skin_build(copy_session,leader_voice_game(copy_session.identifier),req)
