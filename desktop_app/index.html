@@ -29,6 +29,7 @@ html,body{background:#fff}body:before{display:none!important}
 
 .home.atlas{grid-template-columns:1fr 1fr;gap:20px}.home.atlas .tile{grid-column:auto;height:clamp(160px,23vh,245px);padding:25px 30px}.orbital{min-height:clamp(360px,56vh,660px);border-bottom:0}.orbital:after{height:32px;bottom:-25px;box-shadow:0 -4px 20px #335dff44}.hero-copy h1{animation:none}.hero-copy{padding-bottom:28px}
 @media(max-width:650px){.home.atlas{gap:12px}.home.atlas .tile{height:150px;padding:16px;font-size:26px}}
+.home.atlas .leader-tile{background-image:linear-gradient(0deg,#10141dee,transparent 80%),url("leader-portrait?id=1223"),linear-gradient(140deg,#192a47,#301e49);background-position:center 34%}
 .directory-row{display:flex;align-items:center;gap:10px;width:min(72vw,680px);margin-top:6px}.directory-row input{flex:1;min-width:0}.directory-row button{flex:none;white-space:nowrap}
 .compare.triple.withField{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(420px,1.8fr);gap:18px;align-items:start}.withField .pane{width:100%;max-width:280px}.field-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field-state{min-width:0}.field-state h4{margin:0 0 9px;font-size:15px}.field-state canvas{width:100%;aspect-ratio:1;max-width:none}.field-state label{display:block;padding:8px 0;font-size:12px}.field-state input{width:100%}.field-state button{font-size:12px;padding:6px}.field-status{font-size:12px;line-height:1.5;color:#244aff}.restore-face{margin-top:12px;font-size:14px}
 @media(max-width:1100px){.compare.triple.withField{grid-template-columns:repeat(3,minmax(0,1fr))}.triple.withField .fieldPanel{grid-column:1/-1}.field-state canvas{max-width:210px}.withField .pane{width:100%}}
@@ -381,7 +382,14 @@ function mountTitleParticles(title){
 }
 function home(){
  hideCardHover(true);disposeHomePreview();disposeLeaderPreview();view='home';
- main.innerHTML='<section class="orbital"><div class="word-depth" aria-hidden="true"><div class="word-track"><span>SHADOWVERSE ATELIER</span><span>SHADOWVERSE ATELIER</span></div></div><div class="hero-copy"><small>SHADOWVERSE ATELIER</small><h1 class="particle-title">影之工坊</h1><nav><button onclick="preferences()">设置</button></nav></div><div id="leaderHero" aria-label="拉拉安瑟姆待机动画"></div></section><div class="home atlas">'+cats.map((c,j)=>'<button class="tile" '+(j===2?'data-home-tile ':'')+'style="background-image:'+(j===2?homeTileBackground():j===3?'linear-gradient(140deg,#192a47,#301e49)':'linear-gradient(0deg,#10141dee,transparent 80%),url(tile'+j+'.webp)')+'" onclick="category('+j+')">'+c+' ↗</button>').join('')+'</div>';
+ const tiles=cats.map((label,j)=>{
+  let appearance;
+  if(j===3)appearance='class="tile leader-tile"';
+  else if(j===2)appearance='class="tile" data-home-tile style="background-image:'+homeTileBackground()+'"';
+  else appearance='class="tile" style="background-image:linear-gradient(0deg,#10141dee,transparent 80%),url(tile'+j+'.webp)"';
+  return '<button '+appearance+' onclick="category('+j+')">'+label+' ↗</button>';
+ }).join('');
+ main.innerHTML='<section class="orbital"><div class="word-depth" aria-hidden="true"><div class="word-track"><span>SHADOWVERSE ATELIER</span><span>SHADOWVERSE ATELIER</span></div></div><div class="hero-copy"><small>SHADOWVERSE ATELIER</small><h1 class="particle-title">影之工坊</h1><nav><button onclick="preferences()">设置</button></nav></div><div id="leaderHero" aria-label="拉拉安瑟姆待机动画"></div></section><div class="home atlas">'+tiles+'</div>';
  warmHomeTile();masterRecoveryNotice();
  mountTitleParticles(main.querySelector('.particle-title'));
  const hero=main.querySelector('.orbital'), depth=hero.querySelector('.word-depth');
