@@ -1,4 +1,4 @@
-"""Extract and stage 1223 PNG parts without modifying the client."""
+"""Extract and stage leader PNG parts without modifying the client."""
 
 import base64
 import hashlib
@@ -22,11 +22,18 @@ ROTATE = {90: Image.Transpose.ROTATE_90, 180: Image.Transpose.ROTATE_180,
           270: Image.Transpose.ROTATE_270}
 
 
+def editable_identifier(resource, scene):
+    if scene in SCENES:
+        match = re.fullmatch(r"Prefabs/LeaderSkin/\w+_([1-9][0-9]*)", resource)
+        if match and resource == resource_name(int(match[1]), scene):
+            return int(match[1])
+    raise ValueError("此主战者或场景尚未开放贴图编辑")
+
+
 def source_data(cache, revision, scene):
     folder = preview_folder(cache, revision)
     info = json.loads((folder / "preview.json").read_bytes())
-    if info["resource"] != resource_name(1223, scene):
-        raise ValueError("当前支持 1223 的对战主体和 VS 登场")
+    editable_identifier(info["resource"], scene)
     layer = info["layers"][0]
     atlas = (folder / layer["atlas"]).read_text("utf8")
     return folder, layer, atlas, info.get("bundleHash")
@@ -136,6 +143,13 @@ def part_manifest(cache, scene, revision):
     return folder, json.loads(manifest.read_bytes())
 
 
+def part_png(cache, scene, revision, name):
+    folder, manifest = part_manifest(cache, scene, revision)
+    if not any(part["file"] == name for part in manifest["parts"]):
+        raise ValueError("部件不存在")
+    return (folder / "parts" / name).read_bytes()
+
+
 def prepare(cache, scene, revision, geometry, server):
     source, layer, atlas, bundle_hash = source_data(cache, revision, scene)
     folder = directory(cache, revision)
@@ -187,7 +201,8 @@ def prepare(cache, scene, revision, geometry, server):
                 write_cache(folder / "masks" / part["file"], png_bytes(packed_mask))
                 write_cache(folder / "parts" / part["file"], png_bytes(image))
                 parts.append(part)
-    manifest = dict(version=SCHEMA, leader=1223, scene=scene, revision=revision, server=server,
+    identifier = editable_identifier(json.loads((source / "preview.json").read_bytes())["resource"], scene)
+    manifest = dict(version=SCHEMA, leader=identifier, scene=scene, revision=revision, server=server,
                     bundleHash=bundle_hash, parts=parts,
                     skeletonHash=hashlib.sha256((source / layer["skeleton"]).read_bytes()).hexdigest(),
                     atlasHash=layer.get("atlasHash", hashlib.sha256(atlas.encode()).hexdigest()))
@@ -211,7 +226,10 @@ def export_zip(cache, revisions, selected=None):
             selections[scene] = dict(manifest, parts=parts)
         if not selections:
             raise ValueError("请选择需要导出的场景")
-        archive.writestr("manifest.json", json.dumps(dict(version=SCHEMA, leader=1223, scenes=selections),
+        identifiers = {manifest["leader"] for manifest in selections.values()}
+        if len(identifiers) != 1:
+            raise ValueError("请选择同一主战者的场景")
+        archive.writestr("manifest.json", json.dumps(dict(version=SCHEMA, leader=identifiers.pop(), scenes=selections),
                                                     ensure_ascii=False, indent=2))
     return output.getvalue()
 
@@ -313,7 +331,7 @@ def inspect_import(folder, part, path, incoming, earlier, batch, resolution):
 
 def stage(cache, revisions, files, manifest, previous=None, resolutions=None, remove=(),
           remove_black=False, scale_to_fit=False):
-    if manifest is not None and (manifest.get("version") != SCHEMA or manifest.get("leader") != 1223):
+    if manifest is not None and manifest.get("version") != SCHEMA:
         raise ValueError("所选目录的清单版本或主战者不匹配")
     previous = previous or {}
     resolutions = resolutions or {}
@@ -327,9 +345,15 @@ def stage(cache, revisions, files, manifest, previous=None, resolutions=None, re
     unchanged = 0
     cleaned = 0
     scaled = 0
+    identifiers = set()
     for scene, revision in revisions.items():
         folder, current = part_manifest(cache, scene, revision)
+        identifiers.add(current["leader"])
+        if len(identifiers) > 1:
+            raise ValueError("请选择同一主战者的场景")
         if manifest is not None:
+            if manifest.get("leader") != current["leader"]:
+                raise ValueError("所选目录的主战者不匹配")
             saved = manifest.get("scenes", {}).get(scene)
             if not saved or any(saved.get(key) != current.get(key) for key in
                                 ("revision", "server", "bundleHash", "skeletonHash", "atlasHash")):

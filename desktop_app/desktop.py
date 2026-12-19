@@ -164,6 +164,117 @@ def main():
             if not candidate.is_dir():candidate=Path.home()
             result=window.create_file_dialog(webview.FileDialog.FOLDER,directory=str(candidate))
             return result[0] if result else None
+        def save_leader_part(self, scene, revision, name):
+            try:
+                with workshop.lock:
+                    raw = workshop.leader_parts.part_png(workshop.OUT, scene, revision, name)
+                selected = window.create_file_dialog(webview.FileDialog.SAVE, save_filename=name,
+                                                     file_types=('PNG (*.png)',))
+                if not selected:
+                    return dict(cancelled=True)
+                target = Path(selected if isinstance(selected, str) else selected[0])
+                if target.suffix.lower() != '.png':
+                    target = target.with_suffix('.png')
+                    if target.exists() and not self.message_box(f'覆盖已有文件？\n{target}', True):
+                        return dict(cancelled=True)
+                workshop.leader_copy.atomic_write(target, raw)
+            except (OSError, ValueError) as error:
+                return dict(error=f'导出失败：{error}')
+            try:
+                os.startfile(target.parent)
+            except OSError:
+                return dict(path=str(target), opened=False)
+            return dict(path=str(target), opened=True)
+        def save_leader_audio(self, name, payload):
+            import base64
+            try:
+                raw = base64.b64decode(payload, validate=True)
+                if len(raw) > 50_000_000 or raw[:4] != b'RIFF':raise ValueError('无效 WAV 文件')
+                selected = window.create_file_dialog(webview.FileDialog.SAVE,
+                    save_filename=Path(name).name, file_types=('WAV (*.wav)',))
+                if not selected:return dict(cancelled=True)
+                target = Path(selected if isinstance(selected, str) else selected[0]).with_suffix('.wav').resolve()
+                if workshop.P is not None and target.is_relative_to(workshop.P.resolve().parent):
+                    raise ValueError('请选择游戏目录以外的位置')
+                workshop.leader_copy.atomic_write(target, raw)
+                return dict(path=str(target))
+            except (OSError, ValueError) as error:return dict(error=str(error))
+        def begin_leader_export(self, identifier, kind):
+            import uuid
+            try:
+                if kind not in ('贴图', '语音') or not str(identifier).isascii() or not str(identifier).isdecimal():
+                    raise ValueError('无效导出类型')
+                selected = window.create_file_dialog(webview.FileDialog.FOLDER)
+                if not selected:return dict(cancelled=True)
+                parent = Path(selected if isinstance(selected, str) else selected[0]).resolve()
+                if workshop.P is not None and parent.is_relative_to(workshop.P.resolve().parent):
+                    raise ValueError('请选择游戏目录以外的导出位置')
+                token = uuid.uuid4().hex
+                target = parent / f'{identifier}-{kind}-{token[:8]}'
+                target.mkdir()
+                self.leader_exports = getattr(self, 'leader_exports', {})
+                self.leader_exports[token] = target
+                return dict(token=token, path=str(target))
+            except (OSError, ValueError) as error:return dict(error=str(error))
+        def write_leader_export(self, token, name, payload):
+            import base64
+            try:
+                root = getattr(self, 'leader_exports', {}).get(token)
+                if root is None:raise ValueError('导出会话已失效')
+                path = Path(name)
+                if path.is_absolute() or '..' in path.parts or path.suffix.lower() not in ('.json', '.png', '.wav'):
+                    raise ValueError('无效导出文件名')
+                target = (root / path).resolve()
+                if not target.is_relative_to(root.resolve()):raise ValueError('无效导出位置')
+                if workshop.P is not None and target.is_relative_to(workshop.P.resolve().parent):
+                    raise ValueError('不能导出到游戏目录')
+                raw = base64.b64decode(payload, validate=True)
+                if len(raw) > 100_000_000:raise ValueError('单文件过大')
+                workshop.leader_copy.atomic_write(target, raw)
+                return dict(saved=True)
+            except (OSError, ValueError) as error:return dict(error=str(error))
+        def import_leader_custom(self, target):
+            try:
+                selected=window.create_file_dialog(webview.FileDialog.FOLDER)
+                if not selected:return dict(cancelled=True)
+                with workshop.lock:
+                    return workshop.leader_assets.import_custom(workshop.OUT,int(target),workshop.SERVER,selected if isinstance(selected,str) else selected[0])
+            except Exception as error:return dict(error=str(error))
+        def save_leader_project(self, request):
+            try:
+                with workshop.lock:
+                    if request['targetVersion']!=workshop.leader_assets.resource_version(workshop.assets,int(request['targetId'])):raise ValueError('目标资源已变化，请重新读取')
+                    return workshop.leader_assets.save_project(workshop.DATA,workshop.OUT,workshop.SERVER,request)
+            except Exception as error:return dict(error=str(error))
+        def list_leader_projects(self, target):
+            import json
+            rows=[]
+            with workshop.lock:
+                for path in (workshop.DATA/'主战者项目').glob('*/project.json'):
+                    try:
+                        item=json.loads(path.read_bytes())
+                        if item.get('server')==workshop.SERVER and item.get('targetId')==int(target):rows.append(dict(id=path.parent.name,name=item['name']))
+                    except (OSError,ValueError,KeyError):continue
+            return rows
+        def load_leader_project(self, project):
+            try:
+                with workshop.lock:
+                    result=workshop.leader_assets.load_project(workshop.DATA,workshop.OUT,workshop.SERVER,project)
+                    if result['targetVersion']!=workshop.leader_assets.resource_version(workshop.assets,result['targetId']):raise ValueError('目标资源版本已变化，项目已保留，请重新导入或选择来源')
+                    return result
+            except Exception as error:return dict(error=str(error))
+        def save_leader_actions(self, payload, identifier):
+            try:
+                import json
+                parsed=json.loads(payload)
+                if parsed.get('targetId')!=int(identifier) or len(payload)>5_000_000:raise ValueError('无效动作清单')
+                selected=window.create_file_dialog(webview.FileDialog.SAVE,save_filename=str(identifier)+'-目标动作清单.json',file_types=('JSON (*.json)',))
+                if not selected:return dict(cancelled=True)
+                target=Path(selected if isinstance(selected,str) else selected[0]).with_suffix('.json').resolve()
+                if workshop.P is not None and target.is_relative_to(workshop.P.resolve().parent):raise ValueError('请选择游戏目录以外的位置')
+                workshop.leader_copy.atomic_write(target,payload.encode('utf8'))
+                return dict(path=str(target))
+            except Exception as error:return dict(error=str(error))
         def ready(self):
             with self.guard:
                 if self.shown:return

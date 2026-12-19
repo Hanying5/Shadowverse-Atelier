@@ -602,11 +602,49 @@ class Handler(BaseHTTPRequestHandler):
     return self.send(json.dumps(h.entries(sys.modules[__name__]),ensure_ascii=False).encode(),'application/json;charset=utf-8')
    if op in ('leader.js','leader_pick.js'):return self.send((ROOT/op).read_bytes(),'text/javascript;charset=utf-8')
    if op=='leader-list':
-    return self.send(json.dumps(leader_assets.catalog(assets),ensure_ascii=False).encode(),'application/json;charset=utf-8')
+    rows=leader_assets.catalog(assets)
+    for row in rows:row['server']=SERVER
+    return self.send(json.dumps(rows,ensure_ascii=False).encode(),'application/json;charset=utf-8')
+   if op=='leader-portrait':
+    png=leader_assets.portrait(assets,KEY,OUT,int(q['id'][0]))
+    return self.send(png or b'','image/png')
+   if op=='leader-skin-inspect':
+    target,donor=int(q['target'][0]),int(q['source'][0])
+    if target==donor or min(target,donor)<1:raise ValueError('请选择不同的目标和来源')
+    result=dict(target=target,source=donor,targetVersion=leader_assets.resource_version(assets,target),sourceVersion=leader_assets.resource_version(assets,donor),scenes={},notes=[])
+    for mode in ('vs','battle'):
+     tn,sn=leader_assets.resource_name(target,mode),leader_assets.resource_name(donor,mode)
+     ta,sa=leader_assets.downloaded(assets,tn),leader_assets.downloaded(assets,sn)
+     item=dict(targetAvailable=ta,sourceAvailable=sa)
+     if ta and sa:
+      item['target']=leader_assets.open_scene(assets,KEY,OUT,target,mode)
+      item['source']=leader_assets.open_scene(leader_game(donor).original_assets(mode),KEY,OUT,donor,mode)
+     item['handling']='替换' if ta and sa else '保留目标' if ta else '跳过来源'
+     result['scenes'][mode]=item
+    return self.send(json.dumps(result,ensure_ascii=False).encode(),'application/json;charset=utf-8')
+   if op=='leader-frame':
+    return self.send(leader_assets.frame_png(assets,KEY,OUT,int(q['id'][0])),'image/png')
+   if op=='leader-frame-list':
+    return self.send(json.dumps(leader_assets.frame_catalog(assets),ensure_ascii=False).encode(),'application/json;charset=utf-8')
+   if op=='leader-frame-source':
+    return self.send(leader_copy.frame_source_png(leader_game(int(q['id'][0])),int(q['source'][0])),'image/png')
+   if op=='leader-frame-draft':
+    game=leader_game(int(q['id'][0]));record=leader_copy.frame_record(game,q['token'][0])
+    return self.send(leader_copy.frame_store(game).read(record['png']),'image/png')
    if op=='leader-open':
     identifier,scene=int(q['id'][0]),q['scene'][0]
-    source=leader_game().original_assets(scene) if P is not None and identifier==1223 and scene in leader_assets.SCENES else assets
+    if identifier < 1 or scene not in leader_assets.SCENES:raise ValueError('无效主战者或场景')
+    source=leader_game(identifier).original_assets(scene) if P is not None else assets
     info=leader_assets.open_scene(source,KEY,OUT,identifier,scene)
+    if scene=='battle' and not info.get('error'):
+     path,seed=source[leader_assets.resource_name(identifier,scene)]
+     try:
+      env=UnityPy.load(wbtool.decrypt_bytes(path.read_bytes(),KEY,seed))
+      _,tree=leader_assets.position_node(env)
+      info['positionScale']=leader_assets.position_scale(env,identifier)
+      info['position']=[tree['m_LocalPosition'][k] for k in ('x','y')]
+      info['appliedPosition']=leader_game(identifier).state().get(scene,{}).get('position',info['position'])
+     except ValueError as error:info['positionError']=str(error)
     return self.send(json.dumps(info,ensure_ascii=False).encode(),'application/json;charset=utf-8')
    if op=='leader-file':
     return self.send(*leader_assets.preview_file(OUT,q['revision'][0],q['name'][0]))
@@ -615,10 +653,7 @@ class Handler(BaseHTTPRequestHandler):
     return self.send(leader_parts.draft_file(OUT,q['revision'][0],q['draft'][0],name),
                      leader_assets.MIME[name.rsplit('.',1)[1]])
    if op=='leader-png':
-    folder,info=leader_parts.part_manifest(OUT,q['scene'][0],q['revision'][0])
-    name=q['name'][0]
-    if not any(part['file']==name for part in info['parts']):raise ValueError('部件不存在')
-    return self.send((folder/'parts'/name).read_bytes(),'image/png')
+    return self.send(leader_parts.part_png(OUT,q['scene'][0],q['revision'][0],q['name'][0]),'image/png')
    if op=='leader-export':
     revisions={scene:q[scene][0] for scene in leader_assets.SCENES if scene in q}
     return self.send(leader_parts.export_zip(OUT,revisions,q.get('name',[None])[0]),'application/zip')
@@ -760,23 +795,44 @@ class Handler(BaseHTTPRequestHandler):
    from error_report import OPERATION
    requested=self.headers.get('X-Craft-Operation','')
    if len(requested)<=64 and requested.replace('-','').isalnum():OPERATION.set(requested)
-   leader_copy_ops=('leader-copy-status','leader-copy-check','leader-copy-apply','leader-copy-restore')
-   if op not in ('apply','header','settings','master-replay','server-switch','cross-import','stage-apply','stage-restore','audio-convert','audio-preview','foil-native','card-rename','home-apply','home-restore','leader-geometry','leader-import',*leader_copy_ops):raise ValueError('当前后台不支持此操作，请从桌面重新打开影之工坊')
+   leader_copy_ops=('leader-frame-stage','leader-skin-build','leader-skin-apply','leader-skin-restore','leader-copy-submit','leader-copy-status','leader-copy-check','leader-copy-apply','leader-copy-restore')
+   if op not in ('apply','header','settings','master-replay','server-switch','cross-import','stage-apply','stage-restore','audio-convert','audio-preview','foil-native','card-rename','home-apply','home-restore','leader-geometry','leader-import','leader-voice',*leader_copy_ops):raise ValueError('当前后台不支持此操作，请从桌面重新打开影之工坊')
    if self.headers.get('Origin')!='http://127.0.0.1:'+str(self.server.server_port):raise ValueError('请求来源错误')
    if self.headers.get('X-Craft-Server',SERVER)!=SERVER:raise ValueError('服务器模式已切换，请刷新界面后重试')
    length=int(self.headers['Content-Length'])
    if length>100_000_000:raise ValueError('单批文件过大')
    req=json.loads(self.rfile.read(length))
+   if op=='leader-voice':
+    mode=req['mode']
+    if mode not in ('list','original','current','encode','preview','apply','restore','restore-all'):
+     raise ValueError('不支持的语音操作')
+    with lock:
+     if P is None:raise ValueError('请先设置客户端目录')
+     voice=leader_voice_game(int(req.get('id',1223)))
+     leader_copy.recover_joint(leader_game(voice.identifier),voice)
+     result=leader_copy.skin_voice(leader_game(voice.identifier),voice,req['skinToken'],mode,req) if req.get('skinToken') else voice.list_events(req['events']) if mode=='list' else voice.operation(mode,req)
+    if isinstance(result,bytes):return self.send(result,'audio/wav')
+    return self.send(json.dumps(result,ensure_ascii=False).encode(),'application/json;charset=utf-8')
    if op in leader_copy_ops:
     with lock:
      if P is None:raise ValueError('请先设置客户端目录')
-     destination=req.get('destination','copy')
-     if destination not in ('copy','game'):raise ValueError('请选择副本或游戏目录')
-     copy_session=leader_game() if destination=='game' else leader_copy.LeaderCopy(DATA,P,SERVER,OUT,assets,KEY)
-     if op=='leader-copy-check':result=copy_session.prepare(req['drafts'])
+     if req.get('destination','game')!='game':raise ValueError('请重新打开最新版主战者编辑器')
+     copy_session=leader_game(int(req.get('id',1223)))
+     leader_copy.recover_joint(copy_session,leader_voice_game(copy_session.identifier))
+     if op=='leader-frame-stage':result=leader_copy.frame_stage(copy_session,req)
+     elif op=='leader-skin-build':result=leader_copy.skin_build(copy_session,leader_voice_game(copy_session.identifier),req)
+     elif op=='leader-skin-apply':result=leader_copy.skin_apply(copy_session,leader_voice_game(copy_session.identifier),req)
+     elif op=='leader-skin-restore':result=leader_copy.skin_restore(copy_session,leader_voice_game(copy_session.identifier))
+     elif op=='leader-copy-submit':
+      identifier=int(req['id'])
+      if req['server']!=SERVER or req['version']!=leader_assets.resource_version(assets,identifier):
+       raise ValueError('客户端资源已变化，请重新打开主战者')
+      result=leader_copy.apply_joint(copy_session,leader_voice_game(identifier),req['drafts'],req.get('sounds'),req.get('position'),req.get('frame'))
+     elif op=='leader-copy-check':result=copy_session.prepare(req['drafts'])
      elif op=='leader-copy-apply':result=copy_session.apply(req['token'])
      elif op=='leader-copy-restore':result=copy_session.restore(req['scenes'])
-     else:result=copy_session.status()
+     else:
+      result=copy_session.status();result['frame']=leader_copy.frame_status(copy_session)
     return self.send(json.dumps(result,ensure_ascii=False).encode(),'application/json;charset=utf-8')
    if op in ('leader-geometry','leader-import'):
     if op=='leader-geometry':
@@ -950,8 +1006,11 @@ class Handler(BaseHTTPRequestHandler):
    reference=record(DATA,str(ex),'ERROR','http.post','E_WRITE' if isinstance(ex,PermissionError) else 'E_OPERATION',dict(endpoint=locals().get('op')),ex)
    self.send_response(400);self.send_header('Content-Type','text/plain; charset=utf-8');self.end_headers()
    self.wfile.write(((str(ex) or ('操作失败（'+type(ex).__name__+'）'))+'（错误编号 '+reference+'）').encode('utf8'))
-def leader_game():
- return leader_copy.LeaderGame(DATA,P,SERVER,OUT,assets,KEY,LEADER_INDEX_STAMP)
+def leader_game(identifier=1223):
+ return leader_copy.LeaderGame(DATA,P,SERVER,OUT,assets,KEY,LEADER_INDEX_STAMP,identifier)
+
+def leader_voice_game(identifier=1223):
+ return leader_copy.LeaderVoiceGame(DATA,P,SERVER,OUT,assets,KEY,LEADER_INDEX_STAMP,identifier)
 
 STARTUP_ERROR=''
 try:
@@ -962,10 +1021,19 @@ except Exception as error:
  record(DATA,str(error),'ERROR','startup','E_GAME_LOAD',error=error)
  STARTUP_ERROR=str(error)
 if P is not None:
- try:leader_game().recover()
- except (OSError,ValueError) as error:
-  from error_report import record
-  record(DATA,str(error),'WARN','leader-game','E_LEADER_RECOVERY',error=error)
+ for backup in (DATA/'主战者备份').glob('[0-9]*'):
+  if not backup.is_dir() or not backup.name.isascii() or not backup.name.isdecimal():continue
+  identifier=int(backup.name)
+  try:leader_copy.recover_joint(leader_game(identifier),leader_voice_game(identifier))
+  except (OSError,ValueError) as error:
+   from error_report import record
+   record(DATA,str(error),'WARN','leader-game','E_LEADER_RECOVERY',error=error)
+   continue
+  for editor in (leader_game,leader_voice_game):
+   try:editor(identifier).recover()
+   except (OSError,ValueError) as error:
+    from error_report import record
+    record(DATA,str(error),'WARN','leader-game','E_LEADER_RECOVERY',error=error)
 
 # Keep client selection and resource reads/writes in the same session.
 def synchronized(method):

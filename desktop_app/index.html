@@ -68,6 +68,53 @@ html,body{background:#fff}body:before{display:none!important}
 
 .layer-slot img{background-color:#edf0f5;background-image:linear-gradient(45deg,#dce1e9 25%,transparent 25%),linear-gradient(-45deg,#dce1e9 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dce1e9 75%),linear-gradient(-45deg,transparent 75%,#dce1e9 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
 .leader-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:24px}.leader-layout [hidden]{display:none}.leader-layout pre{white-space:pre-wrap;overflow-wrap:anywhere}#leaderPreview canvas{cursor:crosshair}#leaderImportReview img{display:block;max-width:min(100%,420px);max-height:240px;object-fit:contain;background:#212b42;border-radius:4px;margin:8px 0}#leaderImportReview fieldset{margin:8px 0}#leaderDraftList li{margin:6px 0}.leader-layout input,.leader-layout select,#leaderChoice{max-width:100%}.leader-parts{display:grid;max-height:36vh;overflow:auto;gap:4px}.leader-parts button{text-align:left;overflow-wrap:anywhere}.leader-parts button[aria-pressed=true]{color:white;border-color:#6f91ff;background:#243f70}@media(max-width:720px){.leader-layout{grid-template-columns:1fr}}
+#leaderPreview.dragging canvas{cursor:grabbing}#leaderPreview canvas{touch-action:none;user-select:none}
+.leader-voice-panel{border-top:1px solid #46516a;margin-top:18px;padding-top:14px;overflow-wrap:anywhere}
+.leader-voice-panel summary{cursor:pointer;font-weight:600}.leader-voice-panel summary small{margin-left:6px}
+.leader-voice-panel fieldset{padding:0;margin:0;border:0;min-width:0}
+.leader-voice-panel label{min-width:0;max-width:100%}.leader-voice-panel input[type=number]{width:5em}
+
+#leaderTitle{letter-spacing:normal;font-weight:600;margin:0 auto 0 0;font-size:24px}
+.lc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.lc-grid button,.lc-pair button{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;font-size:13px;white-space:normal;opacity:1}
+.lc-grid strong,.lc-pair strong{font-size:15px}
+:is(.lc-grid,.lc-pair) :is(img,span){height:116px;width:100%;object-fit:contain;display:grid;place-items:center;background:#72849d1c;border-radius:6px}
+#leaderSource{width:min(900px,90vw);max-height:84vh;overflow:auto}
+.lc-pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:18px;line-height:2}
+.lc-edit{display:grid;grid-template-columns:minmax(144px,17%) minmax(0,1fr) minmax(195px,22%);height:clamp(390px,56vh,690px);gap:14px}
+.lc-edit>section,.lc-edit>aside{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.lc-edit>aside{background:#72849d12;border:1px solid #8794a644;border-radius:10px;padding:10px;overflow:auto}
+#leaderPreview{flex:1;min-height:0;aspect-ratio:auto}
+.lc-edit button{padding:7px 10px;font-size:14px}
+.lc-edit .lc-gear{position:absolute;right:8px;top:8px;color:white;background:#283040;opacity:.85}
+.lc-track{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#leaderSeek{width:100%;accent-color:#98702d}
+#leaderTime,#leaderSummary{margin-right:auto}
+#leaderParts{overflow:auto;min-height:0}
+#leaderActions button,#leaderParts button{display:flex;align-items:center;gap:8px;text-align:left;width:100%;white-space:normal;overflow-wrap:anywhere;margin-top:5px}
+#leaderActions section+section{margin-top:12px}
+#leaderParts canvas{flex:none;background:#66758b44;border-radius:4px}
+.lc-edit [aria-pressed=true]{background:#304b71;color:white;border-color:#91afce}
+#leaderPartDetail{width:min(420px,90vw);overflow-wrap:anywhere}
+#leaderPartDetail img{display:block;width:100%;height:min(32vh,280px);object-fit:contain;background:repeating-conic-gradient(#c6cbd1 0 25%,#f3f4f6 0 50%) 0 0/20px 20px}
+#leaderPartDetail .bar{justify-content:center}
+#leaderInfo,#leaderCopyStatus{white-space:pre-wrap;overflow-wrap:anywhere}
+#leaderVoice select{max-width:100%}
+#leaderPngTools button{padding:7px 12px}
+#leaderPngTools[hidden],#leaderVoicePanel[hidden]{display:none}
+#leaderCopyApply:enabled{color:white;background:#284671}
+
+
+.lc-edit .lc-speaker{position:absolute;right:112px;top:8px;color:white;background:#283040;z-index:2}
+#leaderVoicePanel{width:min(560px,90vw);max-height:80vh;overflow:auto;margin:auto;padding:20px}
+#leaderVoicePanel select{max-width:100%}
+#leaderParts button[aria-pressed=true]{outline:2px solid #426d9c;outline-offset:-2px}
+
+.leader-frame-overlay{position:absolute;pointer-events:none;transform:translate(-50%,-50%);z-index:1;height:auto}
+.lc-frame-picker{position:relative;display:inline-block}.lc-frame-menu{position:absolute;top:100%;left:0;z-index:20;width:310px;max-height:370px;overflow:auto;padding:8px;background:var(--panel,#fff);border:1px solid #8995a9;border-radius:8px;box-shadow:0 6px 20px #0004}.lc-frame-menu[hidden]{display:none}.lc-frame-menu button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;white-space:normal;margin:3px 0}.lc-frame-menu img{width:64px;height:62px;object-fit:contain;background:#263041;border-radius:4px;flex:none}
+#leaderPositionTools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#leaderPositionTools[hidden]{display:none}
+#leaderPositionTools label{display:flex;align-items:center;gap:6px}#leaderPositionTools input[type=range]{width:120px}#leaderPositionTools input[type=number]{width:90px}
+#leaderFrameStatus{width:100%}
 </style><link rel="stylesheet" href="spine-player.min.css"><script src="spine-player.min.js"></script><header><button onclick="back()">‹ 返回</button>影之工坊 <small>SHADOWVERSE ATELIER</small></header><div id="veil" aria-hidden="true"><b></b></div><main></main><dialog id="modal"></dialog><script src="server_profiles.js"></script><script src="background.js"></script><script src="home_background.js"></script><script src="leader_pick.js"></script><script src="leader.js"></script><script src="card_hover.js"></script><script src="field.js"></script><script src="foil.js"></script><script src="voice.js"></script><script>
 const main=document.querySelector('main'),modal=document.querySelector('dialog');let cards=[],page=0,view='',idx=0,changes={},search='',filters=[[],[],[],[],[],[]],slots=[],urls={},variantTextureSources={};const cats=['卡牌','背景','主界面','主战者'],groups=[['0','1','2','3','4','5','6','7','8+'],['随从','法术','护符'],['中立','精灵','皇家护卫','巫师','龙族','梦魔','主教','超越者'],['铜卡','银卡','金卡','虹卡']];const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');const nocache=u=>u+'&t='+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 function transferPanel(single=null){
@@ -377,7 +424,11 @@ async function category(j){
   await Promise.all([j===0?library():stageList(),new Promise(resolve=>setTimeout(resolve,240))]);
  }catch(e){alert(e.message)}finally{popup.close();popup.remove()}
 }
-async function back(){if(homeBusy){alert('主界面资源正在处理，请等待完成。');return}if(view==='home-editor'){disposeHomePreview();return homeCatalog()}if(view==='home-catalog'){disposeHomePreview();return home()}if(view==='stage'){if(stageDirty&&!await nativeConfirm('放弃本次背景更改？'))return;return stageList()}if(view==='edit'){if((Object.keys(changes).length||fieldEdit||Object.keys(variantFieldEdits).length||Object.keys(foilEdits).length)&&!await nativeConfirm('放弃本次待写入的更改？'))return;library()}else home()}
+async function back(){
+ if(view==='leader'&&document.getElementById('leaderBack')){
+  document.getElementById('leaderBack').click();return;
+ }
+ if(homeBusy){alert('主界面资源正在处理，请等待完成。');return}if(view==='home-editor'){disposeHomePreview();return homeCatalog()}if(view==='home-catalog'){disposeHomePreview();return home()}if(view==='stage'){if(stageDirty&&!await nativeConfirm('放弃本次背景更改？'))return;return stageList()}if(view==='edit'){if((Object.keys(changes).length||fieldEdit||Object.keys(variantFieldEdits).length||Object.keys(foilEdits).length)&&!await nativeConfirm('放弃本次待写入的更改？'))return;library()}else home()}
 let modifiedCards=new Set(),onlyVariants=false;
 async function refreshModified(){const r=await fetch('modified-cards');if(!r.ok)throw Error('修改状态读取失败');modifiedCards=new Set(await r.json())}
 async function library(){

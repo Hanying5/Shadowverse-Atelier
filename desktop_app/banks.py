@@ -95,6 +95,13 @@ def event_media(b,names):
   except (KeyError,struct.error):pass
  return out
 
+def event_media_keys(package,names):
+ _,_,clips=_index(package)
+ rows=ordered_media(package)
+ if [package[pos:pos+len(payload)] for pos,(_,payload) in zip(clips,rows)]!=[payload for _,payload in rows] or len(clips)!=len(rows):
+  raise ValueError('无法核对语音事件与媒体索引')
+ return {name:rows[int(slot)-1][0] for name,slot in event_media(package,names).items()}
+
 def clip_media(b):
  objs,media,clips=_index(b)
  result={}
@@ -171,9 +178,11 @@ def media_key(file,original,current=None):
  return matches[0]
 
 def replace_media(b,items,original):
- reference=media_slots(original);current=media_slots(b);changes={}
- for f,value in items:
-  key=media_key(f,original,b)
+ return replace_media_keys(b,[(media_key(file,original,b),value) for file,value in items])
+
+def replace_media_keys(b,items):
+ current=media_slots(b);changes={}
+ for key,value in items:
   if key not in current:raise ValueError('当前语音包缺少该资源编号')
   if value[:4]!=b'RIFF' or value[8:12]!=b'WAVE' or len(value)!=8+u(value,4):raise ValueError('请选择有效 WEM')
   changes[key]=value
