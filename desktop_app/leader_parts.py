@@ -351,20 +351,34 @@ def stage(cache, revisions, files, manifest, previous=None, resolutions=None, re
         identifiers.add(current["leader"])
         if len(identifiers) > 1:
             raise ValueError("请选择同一主战者的场景")
+        exported_parts = None
         if manifest is not None:
             if manifest.get("leader") != current["leader"]:
                 raise ValueError("所选目录的主战者不匹配")
             saved = manifest.get("scenes", {}).get(scene)
             if not saved or any(saved.get(key) != current.get(key) for key in
-                                ("revision", "server", "bundleHash", "skeletonHash", "atlasHash")):
-                raise ValueError("游戏资源版本已变化，请重新导出此场景")
+                                ("server", "skeletonHash", "atlasHash")):
+                raise ValueError("导出时的服务器、骨骼或图集与当前场景不符，请重新导出")
+            if saved.get("bundleHash") != current.get("bundleHash"):
+                exported_parts = {part["file"]: part for part in saved["parts"]}
         modified = []
         for part in current["parts"]:
             path = f"{scene}/parts/{part['file']}"
             try:
                 if path in files:
+                    if exported_parts is not None and part["file"] not in exported_parts:
+                        continue
                     unknown.remove(path)
                     uploaded = read_png(files[path], part["canvas"], scale_to_fit)
+                    if exported_parts is not None:
+                        exported = exported_parts[part["file"]]
+                        if any(exported.get(key) != part[key] for key in ("canvas", "maskHash")):
+                            raise ValueError("部件画布或蒙版与导出时不同，请重新导出此部件")
+                        if pixels_digest(uploaded) == exported["pixelsHash"]:
+                            unchanged += 1
+                            if path not in previous or path in remove:
+                                continue
+                            uploaded = canonical_png(previous[path], part["canvas"])
                     resized = uploaded.size != tuple(part["canvas"])
                     removed = 0
                     if remove_black and (resized or pixels_digest(uploaded) != part["pixelsHash"]):

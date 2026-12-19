@@ -188,24 +188,29 @@ class LeaderCopy:
             if not re.fullmatch('[a-f0-9]{32}', token):
                 raise ValueError('草稿编号无效')
             folder, manifest = leader_parts.part_manifest(self.cache, scene, revision)
-            _, layer, _, base = leader_parts.source_data(self.cache, revision, scene)
-            if manifest['leader'] != self.identifier or manifest['server'] != self.server or manifest['bundleHash'] != base:
-                raise ValueError('草稿的客户端版本已变化')
+            _, layer, _, draft_hash = leader_parts.source_data(self.cache, revision, scene)
+            if manifest['leader'] != self.identifier or manifest['server'] != self.server or manifest['bundleHash'] != draft_hash:
+                raise ValueError('贴图草稿与当前主战者或服务器不符')
             source, seed = self.live(scene)
-            if scene in previous:
-                old = previous[scene]
-                if old['base'] != base or hash_file(self.target(scene)) != old['current']:
-                    raise ValueError(f'{SCENES[scene]}资源或源版本已变化')
-                payload = self.read(base)
-                edits = json.loads(self.read(old['changes']))
+            old = previous.get(scene)
+            base = old['base'] if old else draft_hash
+            staged = json.loads((folder / 'drafts' / token / 'changes.json').read_bytes())
+            if old:
+                if hash_file(self.target(scene)) != old['current']:
+                    raise ValueError(f'{SCENES[scene]}游戏文件与最后一次写入不一致，请重新读取客户端')
+                if draft_hash == old['current']:
+                    edits = staged
+                elif draft_hash == base and not old.get('skin'):
+                    edits = {**json.loads(self.read(old['changes'])), **staged}
+                else:
+                    raise ValueError(f'{SCENES[scene]}草稿对应旧图集，请重新打开主战者')
+                payload = self.read(draft_hash)
             else:
                 payload = source.read_bytes()
-                edits = {}
-            if digest(payload) != base:
-                raise ValueError('候选包源版本已变化')
+                edits = staged
+            if digest(payload) != draft_hash:
+                raise ValueError('贴图草稿对应的备份内容不一致')
             self.validate(scene, base)
-            staged = json.loads((folder / 'drafts' / token / 'changes.json').read_bytes())
-            edits.update(staged)
             prepared = []
             for part in manifest['parts']:
                 if part['file'] not in edits:
@@ -222,16 +227,19 @@ class LeaderCopy:
                 raise ValueError('草稿部件与原图集不一致')
             candidate, blocks = leader_bc7.rebuild(payload, self.key, seed, layer, folder,
                                                    manifest['parts'], prepared)
-            if previous.get(scene,{}).get('position') is not None:
+            if old and draft_hash != old['current'] and old.get('position') is not None:
                 import UnityPy,wbtool
                 env=UnityPy.load(wbtool.decrypt_bytes(candidate,self.key,seed))
                 obj,tree=leader_assets.position_node(env)
-                tree['m_LocalPosition']['x'],tree['m_LocalPosition']['y']=previous[scene]['position']
+                tree['m_LocalPosition']['x'],tree['m_LocalPosition']['y']=old['position']
                 obj.save_typetree(tree)
                 candidate=wbtool.decrypt_bytes(env.file.save(packer='lz4'),self.key,seed)
             self.put(payload)
-            entry = previous.get(scene, {}).copy()
-            entry.update(base=base, current=self.put(candidate), changes=self.put(json_bytes(edits)))
+            entry = dict(old or {})
+            accumulated = {}
+            if not entry.get('skin'):
+                accumulated = {**(json.loads(self.read(old['changes'])) if old else {}), **staged}
+            entry.update(base=base, current=self.put(candidate), changes=self.put(json_bytes(accumulated)))
             next_state[scene] = entry
             preview = self.preview(scene, entry['current'])
             if preview.get('error'):
@@ -367,8 +375,6 @@ class LeaderGame(LeaderCopy):
     def prepare(self, drafts):
         self.recover()
         self.check_index()
-        if any(entry.get('skin') for entry in self.state().values()):
-            return prepare_current_images(self,drafts)
         if not isinstance(drafts, dict) or not drafts or drafts.keys() - SCENES.keys():
             raise ValueError('请选择要检查的场景草稿')
         old = self.state()
@@ -739,7 +745,9 @@ def prepare_position(game, plans, request):
         if digest(live) != info['bundleHash']:raise ValueError('位置资源版本已变化')
         state[scene] = dict(base=game.put(live),current=game.put(live),changes=game.put(b'{}'),resource=game.identity(scene))
         atomic_write(game.state_path,json_bytes(state))
-    game.validate(scene,info['bundleHash'])
+    if info['bundleHash'] not in (state[scene]['base'], state[scene]['current']):
+        raise ValueError('位置草稿对应旧预览，请重新打开主战者')
+    game.validate(scene,state[scene]['base'])
     plan = plans.setdefault('image',dict(before=state,after=state.copy(),scenes=[]))
     entry = plan['after'].get(scene,state[scene]).copy()
     from UnityPy import load
@@ -1110,35 +1118,6 @@ def skin_build(game,voice,req):
 def skin_record(game,token):
     if not re.fullmatch('[a-f0-9]{32}',token):raise ValueError('无效整套候选编号')
     return json.loads((game.root/'整套候选'/(token+'.json')).read_bytes())
-
-
-def prepare_current_images(game,drafts):
-    state=game.state();after=state.copy();previews={}
-    if not drafts or set(drafts)-SCENES.keys():raise ValueError('无效贴图场景')
-    for scene,draft in drafts.items():
-        folder,manifest=leader_parts.part_manifest(game.cache,scene,draft['revision'])
-        path,seed=game.live(scene);raw=path.read_bytes();sha=game.put(raw)
-        if manifest['leader']!=game.identifier or manifest['server']!=game.server or manifest['bundleHash']!=sha:raise ValueError('当前皮肤贴图版本不符')
-        if scene not in state:state[scene]=dict(base=sha,current=sha,changes=game.put(b'{}'),resource=game.identity(scene))
-        if state[scene]['current']!=sha:raise ValueError('游戏文件已变化')
-        token=draft['token']
-        if not re.fullmatch('[a-f0-9]{32}',token):raise ValueError('无效贴图草稿')
-        edits=json.loads((folder/'drafts'/token/'changes.json').read_bytes());prepared=[]
-        for part in manifest['parts']:
-            if part['file'] in edits:
-                with Image.open(folder/'masks'/part['file']) as mask:
-                    if leader_parts.pixels_digest(mask)!=part['maskHash']:raise ValueError('蒙版摘要不符')
-                image=leader_parts.canonical_png(edits[part['file']],part['canvas'])
-                if leader_parts.outside_pixels(folder,part,image).any():raise ValueError('越界像素')
-                prepared.append((part,*leader_parts.stage_part(folder,part,image)))
-        if not prepared or len(prepared)!=len(edits):raise ValueError('没有有效的贴图改动')
-        _,layer,_,_=leader_parts.source_data(game.cache,draft['revision'],scene)
-        candidate,blocks=leader_bc7.rebuild(raw,game.key,seed,layer,folder,manifest['parts'],prepared)
-        after[scene]=dict(state[scene],current=game.put(candidate),changes=game.put(b'{}'))
-        previews[scene]=dict(preview=game.preview(scene,after[scene]['current']),blocks=blocks,current=after[scene]['current'])
-    atomic_write(game.state_path,json_bytes(state));token=uuid4().hex
-    atomic_write(game.root/'候选'/(token+'.json'),json_bytes(dict(before=state,after=after,scenes=list(drafts))))
-    return dict(token=token,scenes=previews)
 
 
 def skin_voice(game,voice,token,mode,req):
