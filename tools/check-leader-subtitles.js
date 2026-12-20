@@ -56,3 +56,47 @@ if(process.argv[2]){
  }
 }
 console.log('PASS');
+
+// T12 uses a single candidate per target key, even for shared animations.
+const {leaderSubtitlePlan:plan,leaderSubtitleDrafts:drafts}=vm.runInNewContext(
+ src.slice(src.indexOf('function leaderSubtitlePlan'),src.indexOf('async function leaderInspect'))+
+ ' ;({leaderSubtitlePlan,leaderSubtitleDrafts})',{leaderSubtitleMap:make});
+async function checkReplacement(){
+ const data={animations:['09_excite','09_excite_b','10_extra_a1','10_extra_b1'].map(name=>({name}))};
+ const scene={targetData:data,sourceData:data};
+ const target={id:1007,subtitles:{ET_excite_1007:'甲',ET_extra1_1007:'乙',ET_hello_1007:'丙'}};
+ const source={id:1006};
+ const pair={target:target.subtitles,source:{ET_excite_1006:'新',ET_extra1_1006:'NONE',ET_hello_1006:'',ET_AI00_1006:'独立'}};
+ const normal=plan(target,source,pair,scene);
+ assert.equal(normal.skipped[0],'ET_AI00_1006');
+ assert.equal(normal.rows[0].actions.length,2);
+ assert.equal(normal.rows[1].actions.length,2);
+ const selected=await drafts(target,normal,assert.fail);
+ assert.equal(selected.size,1);
+ assert.equal(selected.get('ET_excite_1007').after,'新');
+ assert.equal((await drafts(target,null,assert.fail)).size,0);
+ pair.source.ET_excite_b_1006='分支';
+ const conflict=plan(target,source,pair,scene);
+ const answers=[false,true];
+ assert.equal((await drafts(target,conflict,()=>answers.shift())).get('ET_excite_1007').after,'分支');
+ assert.equal((await drafts(target,conflict,()=>false)),null);
+ const keep=[false,false,true];
+ assert.equal((await drafts(target,conflict,()=>keep.shift())).size,0);
+ if(process.argv[3]){
+  const pairs=JSON.parse(fs.readFileSync(process.argv[3],'utf8'));
+  for(const [key,pair] of Object.entries(pairs)){
+   const [id,donor]=key.split('-').map(Number);
+   const t={id,subtitles:pair.target};
+   const result=plan(t,{id:donor},pair,scene);
+   const changes=await drafts(t,result,assert.fail);
+   const exceptional=[1005,9043].some(x=>x===id||x===donor);
+   if(exceptional)assert.equal(changes.size,0);
+   if(key==='1001-1006')assert.equal(changes.size,12);
+   if(key==='1211-1223')assert.equal(result.rows.filter(r=>r.reason).length,2);
+   if(key==='1223-1211')assert.equal(result.skipped.length,2);
+   for(const [k,v] of changes)assert.equal(v.after,pair.source[k.replace(/_\d+$/,'_'+donor)]);
+   console.log(key,changes.size,'changes',result.skipped.length,'skipped');
+  }
+ }
+}
+checkReplacement().then(()=>console.log('PASS replacement')).catch(e=>{console.error(e);process.exitCode=1});

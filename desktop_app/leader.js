@@ -8,6 +8,83 @@ async function leaderReadSkeleton(info,index=0){
  return {atlas,data};
 }
 function leaderEventKey(name){return name.replace(/dx_btl_\d+_/,'dx_btl_ID_')}
+function leaderSubtitlePlan(target,source,pair,scene){
+ const names=scene.targetData.animations.map(a=>a.name);
+ const targetMap=leaderSubtitleMap(target.id,pair.target,names);
+ const sourceMap=leaderSubtitleMap(source.id,pair.source,scene.sourceData.animations.map(a=>a.name));
+ const rows=[],skipped=[],used=new Set();
+ const usable=value=>typeof value==='string'&&value.trim()&&value.trim()!=='NONE';
+ for(const [key,before] of Object.entries(pair.target)){
+  if(target.subtitles[key]!==before)throw Error('目标字幕已变化，请重新打开主战者');
+  const sourceKey=key.slice(0,-String(target.id).length)+source.id;
+  const actions=names.filter(name=>targetMap.lookup('battle',name).candidates.some(c=>c.key===key));
+  const choices=new Set();
+  const row={key,sourceKey,before,actions,choices:[]};
+  rows.push(row);
+  const value=pair.source[sourceKey];
+  if(Object.hasOwn(pair.source,sourceKey))used.add(sourceKey);
+  if(!usable(before)){row.reason='目标为空、占位或重复键';continue}
+  if(!usable(value)){
+   row.reason=value===undefined?'来源缺少台词':value===null?'来源重复键':value==='NONE'?'来源为 NONE':'来源为空串';
+   continue;
+  }
+  choices.add(value);
+  for(const name of actions){
+   for(const c of sourceMap.lookup('battle',name).candidates){
+    if(usable(c.text)){choices.add(c.text);used.add(c.key)}
+   }
+  }
+  row.choices=[...choices];
+  if(choices.size===1)row.source=value;
+ }
+ for(const key of Object.keys(pair.source))if(!used.has(key))skipped.push(key);
+ return {rows,skipped,version:pair.version,originalCount:pair.originalCount};
+}
+
+async function leaderSubtitleDrafts(target,plan,ask){
+ const drafts=new Map();
+ for(const row of plan?.rows||[]){
+  let after=row.source;
+  if(row.choices.length>1){
+   for(const text of row.choices){
+    if(await ask(row.actions.join('、')+' 对应多句来源台词。使用「'+text+'」？取消可查看下一句。')){after=text;break}
+   }
+   if(!after&&!await ask('保留 '+row.key+' 的目标原文「'+row.before+'」？'))return null;
+  }
+  if(after&&after!==row.before)drafts.set(row.key,{before:row.before,after,scope:target.scope,master:target.master,server:target.server});
+ }
+ return drafts;
+}
+
+function leaderSubtitleSummary(replacement,drafts){
+ const plan=replacement.subtitlePlan;
+ if(!plan)return '保留目标字幕'+(drafts?.size?'，手动修改 '+drafts.size+' 条':'');
+ const scene=replacement.scenes.battle;
+ const voice=new Set(replacement.built?replacement.built.voiceReport.filter(r=>r.handling==='同步').map(r=>r.event):scene.matched);
+ const swapped=[],retained=[],conflicts=[],spoken=[],silent=[];
+ for(const row of plan.rows){
+  const desc=row.actions.join('、')||row.key;
+  if(!drafts&&row.choices.length>1){conflicts.push(desc);continue}
+  const changed=drafts?drafts.has(row.key):row.source&&row.source!==row.before;
+  if(changed)swapped.push(desc);
+  else retained.push(desc+'（'+(row.reason||(!drafts||row.source===row.before?'原文相同':'保留目标'))+'）');
+  for(const name of row.actions){
+   const animation=scene.sourceData.findAnimation(name);
+   if(!animation)continue;
+   const events=animation.timelines.flatMap(t=>t instanceof spine.EventTimeline?t.events:[]).map(e=>e.data.name).filter(n=>/dx_btl_/.test(n)&&!/_eng$/.test(n));
+   if(!events.length)continue;
+   if(!changed&&events.some(e=>voice.has(e)))spoken.push(name);
+   if(changed&&events.some(e=>!voice.has(e)))silent.push(name);
+  }
+ }
+ return ['字幕 · 替换 '+swapped.length+' 条，保留 '+retained.length+' 条，跳过 '+plan.skipped.length+' 条'+(plan.originalCount?'，来源按首次备份读取 '+plan.originalCount+' 条':''),
+  retained.length?'保留：'+retained.join('、'):'',
+  plan.skipped.length?'目标缺键，跳过：'+plan.skipped.join('、'):'',
+  conflicts.length?'需要选定一句或保留原文：'+conflicts.join('、'):'',
+  spoken.length?'换声但保留字幕，可能出现旧台词：'+spoken.join('、'):'',
+  silent.length?'换字幕但保留原声：'+silent.join('、'):''].filter(Boolean).join('\n');
+}
+
 async function leaderInspect(target,source){
  const report=await leaderJSON('leader-skin-inspect',{target:target.id,source:source.id});
  const lines=[],scenes={},blocked=[],details=[];
@@ -34,7 +111,7 @@ async function leaderInspect(target,source){
    lines.push(label+' · 骨骼 '+t.data.bones.length+' → '+s.data.bones.length+'，图集 '+s.atlas.pages.length+' 页，'+s.atlas.regions.length+' 区域；'+durations.length+' 个动作时长不同');
    lines.push(label+' · 皮肤 '+s.data.skins.map(s=>s.name).join(' / ')+'；材质与全部页已解析；页面 '+item.source.layers[0].pages.map(p=>p.width+'×'+p.height+(p.pma?' PMA':'')).join('、'));
    if(extra.length)lines.push(label+' · 来源额外动作 '+extra.join('、'));
-   if(missingBones.length||missingSlots.length)lines.push(label+' · 目标骨骼名 '+missingBones.length+' 项、插槽名 '+missingSlots.length+' 项不在来源中。外部挂点及特效依赖待实机核对，不开放提交。');
+   if(missingBones.length||missingSlots.length)lines.push(label+' · 目标骨骼名 '+missingBones.length+' 项、插槽名 '+missingSlots.length+' 项不在来源中。外部挂点及特效依赖待实机核对。');
    const eventsOf=a=>a.timelines.flatMap(t=>t instanceof spine.EventTimeline?t.events:[]).map(e=>[leaderEventKey(e.data.name),+e.time.toFixed(4)]);
    const timing=t.data.animations.filter(a=>s.data.findAnimation(a.name)&&JSON.stringify(eventsOf(a))!==JSON.stringify(eventsOf(s.data.findAnimation(a.name))));
    lines.push(label+' · '+timing.length+' 个动作事件或触发时间不同，按来源时间轴预览。完整动作和挂点差异见详情。');
@@ -58,8 +135,12 @@ async function leaderInspect(target,source){
    for(const k of ['position','positionScale','appliedPosition'])if(dt[k]!==undefined){scene.preview[k]=dt[k];scene.target[k]=dt[k]}
   }catch(e){lines.push('语音包或映射暂不可用 · '+e.message);scene.matched=[]}
  }
- lines.push('独立背景、头像、进化特效及静态资源保留目标当前版本。外部依赖和游戏兼容性待验收。');
- return {report,lines,scenes,blocked,details,sourceId:source.id,sourceName:source.name};
+ const subtitlePlan=scenes.battle?leaderSubtitlePlan(target,source,report.subtitles,scenes.battle):null;
+ const result={report,lines,scenes,blocked,details,subtitlePlan,sourceId:source.id,sourceName:source.name};
+ lines.push(leaderSubtitleSummary(result));
+ if(subtitlePlan)details.push({subtitles:subtitlePlan.rows,skipped:subtitlePlan.skipped});
+ lines.push('静态图同步双方已有的对应资源，缺项保留目标。独立背景和进化特效保留目标。');
+ return result;
 }
 
 let leaderPlayer=null,leaderGeneration=0,disposeLeaderVoice=null;
@@ -133,7 +214,7 @@ function leaderActionRecord(scene,a,map){
   voiceEvents:events.filter(e=>/(?:^|\/)dx_btl_/i.test(e.name)),subtitle:map.lookup(scene,a.name)};
 }
 
-function renderLeaderSubtitle(box,map,scene,name,layer,target,drafts,changed){
+function renderLeaderSubtitle(box,map,scene,name,layer,target,drafts,changed,plan){
  const id=target.id;
  const {candidates,sharedActions,status}=map.lookup(scene,name,layer);
  box.replaceChildren();
@@ -148,7 +229,9 @@ function renderLeaderSubtitle(box,map,scene,name,layer,target,drafts,changed){
    continue;
   }
   const draft=drafts.get(c.key);
-  if(draft)line(box,'small','已应用：'+c.text);
+  const row=plan?.rows.find(item=>item.key===c.key);
+  if(row||draft)line(box,'small','已应用：'+c.text);
+  if(row)line(box,'small','来源：'+(row.choices.join(' / ')||row.reason)+' · 下方为最终台词');
   const original=draft?.after??c.text;
   const text=line(box,'button',original);
   text.type='button';text.className='subtitle-text';
@@ -173,7 +256,7 @@ function renderLeaderSubtitle(box,map,scene,name,layer,target,drafts,changed){
     if(input.value===c.text)drafts.delete(c.key);
     else drafts.set(c.key,{before:c.text,after:input.value,server:target.server,scope:target.scope,master:target.master});
     changed();
-    renderLeaderSubtitle(box,map,scene,name,layer,target,drafts,changed);
+    renderLeaderSubtitle(box,map,scene,name,layer,target,drafts,changed,plan);
    };
    input.focus();input.select();
   };
@@ -377,8 +460,8 @@ function leaderDiff(target,source){
  const lines=[
   a.battle&&b.battle?'对战主体 · 骨骼、动作、图集与全部对应贴图成组替换':a.battle?'来源缺对战主体，保留当前对战':'当前缺对战主体，跳过来源对战',
   a.vs&&b.vs?'VS 登场 · 同步一号位与二号位':a.vs?'来源没有 VS 资源，保留当前主战者的 VS 登场':b.vs?'当前主战者没有 VS 登场，跳过来源的 VS 资源':'双方均无 VS，不生成 VS 候选',
-  a.voice&&b.voice?'日语配音 · 默认同步明确匹配项，保留目标调用标识及未匹配项，跳过多余来源。逐条映射待核对':a.voice?'来源缺语音，保留当前配音':'当前缺语音，跳过来源配音',
-  '独立背景、头像、进化特效和未适配静态资源均保留当前版本。'
+  !(a.battle&&b.battle)?'无共同对战场景，保留目标语音和字幕':a.voice&&b.voice?'日语配音 · 默认同步明确匹配项，保留目标调用标识及未匹配项，跳过多余来源。逐条映射待核对':a.voice?'来源缺语音，保留当前配音':'当前缺语音，跳过来源配音',
+  '独立背景、进化特效和未适配静态资源均保留当前版本。'
  ];
  const common=Object.keys(a).some(k=>a[k]&&b[k]);
  if(!common)lines.push('无共有可用内容，请下载缺包或选择其他来源。');
@@ -535,7 +618,7 @@ async function openLeaderDetail(target,entries,notice=""){
    details.push({scene:mode,missingActions:missing,skins:data.skins.map(s=>s.name),events:data.events.map(e=>e.name)});
   }
   if(!Object.keys(scenes).length)throw Error('作品与目标没有共有可预览场景');
-  lines.push('未提供的场景保留目标当前版本。独立背景、配音、头像和特效保留目标。请生成候选并回读后再备份应用。');
+  lines.push('未提供的场景保留目标当前版本。独立背景、配音、字幕、头像和特效保留目标。请生成候选并回读后再备份应用。');
   return {custom:true,snapshotId:snapshot.revision,sourceId:targetId,sourceName:snapshot.name,scenes,lines,details};
  }
  async function projectTask(run){
@@ -579,7 +662,7 @@ async function openLeaderDetail(target,entries,notice=""){
  el('ProjectSave').onclick=()=>projectTask(async()=>{
   const replacement=session.replacement;
   const source=!replacement?{kind:'subtitles'}:replacement.custom?{kind:'custom',snapshotId:replacement.snapshotId}:{kind:'installed',leaderId:replacement.sourceId,version:replacement.report.sourceVersion};
-  const result=await window.pywebview.api.save_leader_project({targetId,targetVersion:target.version,name:replacement?targetId+' ← '+replacement.sourceName:targetId+' 字幕草稿',scenes:Object.keys(replacement?.scenes||{}),source,subtitles:Object.fromEntries(subtitleDrafts)});
+  const result=await window.pywebview.api.save_leader_project({targetId,targetVersion:target.version,name:replacement?targetId+' ← '+replacement.sourceName:targetId+' 字幕草稿',scenes:Object.keys(replacement?.scenes||{}),source,subtitleVersion:replacement?.subtitlePlan?.version,subtitles:Object.fromEntries(subtitleDrafts)});
   if(result.error)throw Error(result.error);
   el('CopyStatus').textContent='已保存项目 '+result.name+'（'+result.id+'）';
  });
@@ -612,6 +695,7 @@ async function openLeaderDetail(target,entries,notice=""){
       const source=entries.find(e=>e.id===saved.source.leaderId);
       if(!source||source.version!==saved.source.version)throw Error('来源资源版本已变化，请重新选择');
       replacement=await leaderInspect(target,source);
+      if(saved.subtitleVersion&&saved.subtitleVersion!==replacement.subtitlePlan?.version)throw Error('项目中的字幕版本已变化，请重新核对来源和目标');
       if(replacement.blocked.length)throw Error(replacement.blocked.join('\n'));
      }
      box.close();await useReplacement(replacement,edits);
@@ -663,6 +747,11 @@ async function openLeaderDetail(target,entries,notice=""){
      try{
       const rows=await leaderJSON('leader-list');
       if(rows.find(r=>r.id===targetId)?.version!==inspected.report.targetVersion||rows.find(r=>r.id===source.id)?.version!==inspected.report.sourceVersion)throw Error('资源版本已变化，请重新选择');
+      const edits=await leaderSubtitleDrafts(target,inspected.subtitlePlan,nativeConfirm);
+      if(!edits){confirm.disabled=false;return}
+      if(!dialog.open||sourceId!==source.id)return;
+      subtitleDrafts.clear();
+      for(const [key,edit] of edits)subtitleDrafts.set(key,edit);
       session.replacement=inspected;session.compare=false;session.pose=null;
       dialog.close();openLeaderDetail(target,entries,'整套预览 · '+source.name+' → '+target.name+'；游戏文件未修改');
      }catch(e){dialog.querySelector('p').textContent=e.message}
@@ -1017,7 +1106,14 @@ async function openLeaderDetail(target,entries,notice=""){
   try{
    const modes=restoreModes();
    const shared=restore?(modes.includes('frame')&&copyState.frame.common):session.frame?.common;
-   if(!await nativeConfirm('请完全退出游戏。确定'+(restore?'从首次备份还原本主战者的对战、VS、配音、字幕、静态图片和框体':'备份并应用 '+el('Summary').textContent)+'？'+(shared?' 公共框的改动或还原会影响所有使用公共框的主战者。':'')))return;
+   const replacement=session.replacement,built=replacement?.built;
+   const report=restore||!built?'':[
+    Object.keys(built.previews).map(k=>k==='battle'?'对战':'VS').join('、')+'：替换骨骼、贴图与动画',
+    '配音：同步 '+built.voiceReport.filter(r=>r.handling==='同步').length+' 条，未匹配项保留',
+    '静态图：同步 '+built.staticReport.filter(r=>r.handling==='同步').length+' 项，保留 '+built.staticReport.filter(r=>r.handling!=='同步').length+' 项',
+    leaderSubtitleSummary(replacement,subtitleDrafts)
+   ].join('\n');
+   if(!await nativeConfirm('请完全退出游戏。确定'+(restore?'从首次备份还原本主战者的对战、VS、配音、字幕、静态图片和框体':'备份并应用 '+el('Summary').textContent)+'？'+(shared?' 公共框的改动或还原会影响所有使用公共框的主战者。':'')+(report?'\n'+report:'')))return;
    el('CopyStatus').textContent='正在校验、备份并写入…';
    if(restore)await leaderPost('leader-skin-restore',{id:targetId});
    else if(session.replacement?.built)await leaderPost('leader-skin-apply',{id:targetId,subtitles:Object.fromEntries(subtitleDrafts),token:session.replacement.built.token,frame:session.frame?.token,drafts:Object.fromEntries(stagedScenes),sounds:voiceDrafts.size?{revision:session.revision,items:[...voiceDrafts.values()]}:null});
@@ -1046,7 +1142,7 @@ async function openLeaderDetail(target,entries,notice=""){
   }
   const source=replacement.custom?{kind:'custom',snapshotId:replacement.snapshotId}:{kind:'installed',leaderId:replacement.sourceId,version:replacement.report.sourceVersion};
   el('CopyStatus').textContent='正在生成骨骼、图集、贴图和配音候选并回读…';
-  const built=await leaderPost('leader-skin-build',{id:targetId,targetVersion:target.version,source,scenes:Object.keys(replacement.scenes),events});
+  const built=await leaderPost('leader-skin-build',{id:targetId,targetVersion:target.version,source,scenes:Object.keys(replacement.scenes),events,subtitleVersion:replacement.subtitlePlan?.version});
   for(const [mode,preview] of Object.entries(built.previews)){
    const data=(await leaderReadSkeleton(preview)).data;
    const targetData=(await leaderReadSkeleton(replacement.scenes[mode].target)).data;
@@ -1059,7 +1155,7 @@ async function openLeaderDetail(target,entries,notice=""){
   session.compare=false;session.pose=null;
   const changes=Object.entries(built.previews).flatMap(([mode,p])=>(p.adaptations||[]).filter(a=>a.sourceSize.join()!=a.previousTargetSize.join()||a.sourcePMA!==a.targetPMA).map(a=>mode+' 第'+a.page+'页 '+a.previousTargetSize.join('×')+' → '+a.candidateSize.join('×')+(a.sourcePMA!==a.targetPMA?'，已转换 PMA':'')));
   const staticCount=(built.staticReport||[]).filter(r=>r.handling==='同步').length;
-  openLeaderDetail(target,entries,'整套候选回读通过；可继续编辑贴图或单条语音，再备份并应用。同步配音 '+built.voiceReport.filter(r=>r.handling==='同步').length+' 条，卡组、菜单及静态图片 '+staticCount+' 项。'+changes.join('；')+'。游戏文件尚未修改。');
+  openLeaderDetail(target,entries,'整套候选回读通过；可继续编辑贴图、配音或字幕。同步配音 '+built.voiceReport.filter(r=>r.handling==='同步').length+' 条，卡组、菜单及静态图片 '+staticCount+' 项。'+leaderSubtitleSummary(replacement,subtitleDrafts)+'。'+changes.join('；')+'。游戏文件尚未修改。');
  });
  el('CopyApply').onclick=()=>submit(false);
  el('CopyRestore').onclick=()=>submit(true);
@@ -1362,7 +1458,7 @@ async function openLeaderDetail(target,entries,notice=""){
  function indexParts(player,animation){
   const data=player.skeleton.data,skin=player.skeleton.skin||data.defaultSkin;
   const key=JSON.stringify([info.revision,scene.value,layer.value,skin?.name,animation.name]);
-  renderLeaderSubtitle(el('Subtitle'),subtitles,scene.value,animation.name,+layer.value,target,subtitleDrafts,syncTools);
+  renderLeaderSubtitle(el('Subtitle'),subtitles,scene.value,animation.name,+layer.value,target,subtitleDrafts,syncTools,session.replacement?.subtitlePlan);
   groups=leaderActionParts(key,data,animation,skin,allGroups);
   highlight();renderParts();
   const seek=el('Seek');

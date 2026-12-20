@@ -629,6 +629,10 @@ class Handler(BaseHTTPRequestHandler):
       item['source']=leader_assets.open_scene(leader_game(donor).original_assets(mode),KEY,OUT,donor,mode)
      item['handling']='替换' if ta and sa else '保留目标' if ta else '跳过来源'
      result['scenes'][mode]=item
+    battle=result['scenes']['battle']
+    if battle['targetAvailable'] and battle['sourceAvailable']:
+     import master_edits
+     result['subtitles']=master_edits.subtitle_pair(sys.modules[__name__],target,donor)
     return self.send(json.dumps(result,ensure_ascii=False).encode(),'application/json;charset=utf-8')
    if op=='leader-frame':
     return self.send(leader_assets.frame_png(assets,KEY,OUT,int(q['id'][0])),'image/png')
@@ -830,7 +834,13 @@ class Handler(BaseHTTPRequestHandler):
       copy_session.subtitle_batch=(sys.modules[__name__],req.get('subtitles') or {})
      leader_copy.recover_joint(copy_session,leader_voice_game(copy_session.identifier))
      if op=='leader-frame-stage':result=leader_copy.frame_stage(copy_session,req)
-     elif op=='leader-skin-build':result=leader_copy.skin_build(copy_session,leader_voice_game(copy_session.identifier),req)
+     elif op=='leader-skin-build':
+      source=req['source']
+      if source['kind']=='installed' and 'battle' in req['scenes']:
+       import master_edits
+       pair=master_edits.subtitle_pair(sys.modules[__name__],copy_session.identifier,int(source['leaderId']))
+       if req.get('subtitleVersion')!=pair['version']:raise ValueError('来源或目标字幕已变化，请重新选择来源')
+      result=leader_copy.skin_build(copy_session,leader_voice_game(copy_session.identifier),req)
      elif op=='leader-skin-apply':result=leader_copy.skin_apply(copy_session,leader_voice_game(copy_session.identifier),req)
      elif op=='leader-skin-restore':result=leader_copy.skin_restore(copy_session,leader_voice_game(copy_session.identifier))
      elif op=='leader-copy-submit':

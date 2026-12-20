@@ -1115,7 +1115,7 @@ def skin_build(game,voice,req):
         names=[leader_assets.resource_name(donor,mode) for mode in modes]+[leader_assets.voice_resource_name(donor)]
         names.extend(template.format(id=donor) for mode,template in leader_assets.STATIC_SLOTS.values() if mode in modes)
         sourceHashes={name:hash_file(game.assets[name][0]) for name in names if leader_assets.downloaded(game.assets,name)}
-    record=dict(plans=plans,source=source,sourceVersion=source.get('version'),sourceHashes=sourceHashes,events=req['events'],previews=previews,voiceReport=voice_report,staticReport=static_report)
+    record=dict(plans=plans,source=source,subtitleVersion=req.get('subtitleVersion'),sourceVersion=source.get('version'),sourceHashes=sourceHashes,events=req['events'],previews=previews,voiceReport=voice_report,staticReport=static_report)
     atomic_write(game.root/'整套候选'/(token+'.json'),json_bytes(record))
     return dict(token=token,previews=previews,voiceReport=voice_report,staticReport=static_report)
 
@@ -1139,6 +1139,11 @@ def skin_voice(game,voice,token,mode,req):
 
 def skin_apply(game,voice,req):
     record=skin_record(game,req['token']);plans=record['plans']
+    if record['source']['kind']=='installed' and 'battle' in record['events']:
+        import master_edits
+        pair=master_edits.subtitle_pair(game.subtitle_batch[0],game.identifier,int(record['source']['leaderId']))
+        if record.get('subtitleVersion')!=pair['version']:
+            raise ValueError('字幕版本冲突，请保留草稿并重新核对来源和目标')
     if any(not leader_assets.downloaded(game.assets,name) or hash_file(game.assets[name][0])!=sha for name,sha in record.get('sourceHashes',{}).items()):raise ValueError('来源内容已变化，请重建候选')
     if record['source']['kind']=='installed' and leader_assets.resource_version(game.assets,int(record['source']['leaderId']))!=record['sourceVersion']:raise ValueError('来源版本已变化，请重建候选')
     for scene,draft in req.get('drafts',{}).items():

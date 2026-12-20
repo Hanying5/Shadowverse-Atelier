@@ -314,6 +314,47 @@ def subtitle_commit(w, game, voice, plans, edits, restoring):
                 store.read(entry['current'])
                 tx.put(store.target(slot),store.read(plan['after'][slot]['current']))
             tx.put(store.state_path,lc.json_bytes(plan['after']))
+        # Stage the master after the assets. The journal covers both and both state files.
+        for target in (path,directory(w)/'state.json'):
+            tx.files[target]=tx.files.pop(target)
         game.check_index()
         global_restore.commit(w,tx,lambda _:None)
     return dict(applied=[*plans,'subtitles'])
+
+
+def subtitle_pair(w, target, donor):
+    """Bind a replacement to the target's live rows and the donor's original rows."""
+    path = w.assets[w.MASTER][0]
+    def collect(raw):
+        groups = {str(target): {}, str(donor): {}}
+        for key, text in w.game_data.table(raw, 'MasterTextLabel'):
+            if key.startswith('ET_'):
+                group = groups.get(key.rsplit('_', 1)[-1])
+                if group is not None:
+                    group[key] = text if key not in group else None
+        return groups[str(target)], groups[str(donor)]
+
+    current, live = collect(path.read_bytes())
+    source = live.copy()
+    state = read(w)
+    owner = '主战者-' + str(donor)
+    records = [e for e in state['entries'].values() if e['owner']==owner and e['kind']=='leader-text']
+    reason = f'{donor} 来源字幕原始版本无法确认，请核对备份和游戏更新'
+    if any(p.get('owner')==owner for p in state.get('pending', [])):
+        raise ValueError(reason)
+    if records:
+        file = baseline(w)
+        if not file or state.get('server') != w.SERVER:
+            raise ValueError(reason)
+        raw = file.read_bytes()
+        if not file.stem.endswith(digest(raw)[:20]):
+            raise ValueError(reason)
+        _, original = collect(raw)
+        for e in records:
+            key = e['key']
+            if live.get(key)!=e['after'] or original.get(key)!=e['before']:
+                raise ValueError(reason+'：'+key)
+            source[key] = original[key]
+    version = digest(json.dumps([w.SERVER, directory(w).name, path.name, target, donor,
+                                 current, live, source], sort_keys=True).encode())
+    return dict(version=version, target=current, source=source, originalCount=len(records))

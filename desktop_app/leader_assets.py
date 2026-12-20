@@ -442,6 +442,7 @@ def save_project(data, cache, server, req):
     project=uuid4().hex;root=data/'主战者项目'/project
     record=dict(schema='leader-skin/v1',id=project,name=str(req.get('name','主战者项目'))[:120],server=server,targetId=target,targetVersion=req['targetVersion'],source=source,background='keepTarget',voice='keepTarget' if source['kind']=='custom' else 'syncSource')
     record['subtitles']=req.get('subtitles',{})
+    record['subtitleVersion']=req.get('subtitleVersion')
     try:
         if source['kind']=='subtitles':
             record.update(scenes=[],voice='keepTarget')
