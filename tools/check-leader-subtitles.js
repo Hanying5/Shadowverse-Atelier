@@ -6,7 +6,10 @@ const make=vm.runInNewContext(src.slice(src.indexOf('function leaderSubtitleMap'
 const labels={ET_hello_1:'原文',ET_hello_2_1:'另一句',ET_hello_2:'其他角色',ET_AI00_1:'孤立'};
 const map=make(1,labels,['03_hello','03_hello_2']);
 assert.equal(map.lookup('battle','03_hello').candidates.length,1);
-assert.match(map.lookup('battle','03_hello_2').status,/多个候选/);
+assert.equal(map.lookup('battle','03_hello_2').candidates[0].key,'ET_hello_2_1');
+const secondary=make(1,{ET_hello_1:'原文'},['03_hello','03_hello_2']);
+assert.equal(secondary.lookup('battle','03_hello_2').candidates[0].unconfirmedAlias,true);
+assert.match(secondary.lookup('battle','03_hello_2').status,/同义待查/);
 assert.equal(map.lookup('vs','03_hello').candidates.length,0);
 assert.equal(map.lookup('battle','03_hello',1).candidates.length,0);
 assert.equal(map.orphans.length,1);

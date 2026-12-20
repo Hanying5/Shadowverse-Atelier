@@ -83,14 +83,20 @@ def _index(b):
    k=end
  return objs,media,clips
 
-def event_media(b,names):
+def event_media(b,names, require_unique_action=False):
  objs,media,_=_index(b)
  out={}
  for name in names:
   h=2166136261
   for char in name.lower().encode():h=((h*16777619)&0xffffffff)^char
   try:
-   typ,event=objs[h];typ,action=objs[u(event,5)];typ,sound=objs[u(action,6)]
+   event_type,event=objs[h]
+   if require_unique_action and (event_type!=4 or len(event)!=9 or event[4]!=1):
+    continue
+   action_type,action=objs[u(event,5)]
+   if require_unique_action and action_type!=3:
+    continue
+   typ,sound=objs[u(action,6)]
    if typ==2:out[name]=str(media[u(sound,9)])
   except (KeyError,struct.error):pass
  return out
@@ -100,7 +106,7 @@ def event_media_keys(package,names):
  rows=ordered_media(package)
  if [package[pos:pos+len(payload)] for pos,(_,payload) in zip(clips,rows)]!=[payload for _,payload in rows] or len(clips)!=len(rows):
   raise ValueError('无法核对语音事件与媒体索引')
- return {name:rows[int(slot)-1][0] for name,slot in event_media(package,names).items()}
+ return {name:rows[int(slot)-1][0] for name,slot in event_media(package,names,require_unique_action=True).items()}
 
 def clip_media(b):
  objs,media,clips=_index(b)

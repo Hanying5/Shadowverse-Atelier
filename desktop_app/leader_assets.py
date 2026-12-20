@@ -291,6 +291,33 @@ def preview_layer(stem, label, index, texts, textures, materials, folder, revisi
                 atlasHash=hashlib.sha256(atlas[0][1]).hexdigest())
 
 
+def external_1505(assets, key, env):
+    """Resolve both timeline packages referenced by the battle prefab."""
+    references = {ref.name.lower() for file in env.assets for ref in file.externals}
+    loaded = []
+    signatures = []
+    for mode in ('Excite', 'Evolve'):
+        name = f'Battle/Timeline/{mode}_1505'
+        if not downloaded(assets, name):
+            raise ValueError(f'缺少 1505 外部演出包 {name}')
+        path, seed = assets[name]
+        raw = path.read_bytes()
+        timeline = UnityPy.load(wbtool.decrypt_bytes(raw, key, seed))
+        if not any(file.name.lower() in references for file in timeline.assets):
+            raise ValueError(f'1505 本体未引用演出包 {name}')
+        texts = {obj.m_Name: obj.m_Script
+                 for reader in timeline.objects if reader.type.name == 'TextAsset'
+                 for obj in [reader.read()]}
+        try:
+            signatures.append((texts['class_1505.skel'], texts['class_1505.atlas']))
+        except KeyError as error:
+            raise ValueError(f'1505 演出包缺少主体 {name}') from error
+        loaded.append((name, raw, timeline))
+    if signatures[0] != signatures[1]:
+        raise ValueError('1505 两个外部演出包的骨骼或图集不同，无法选定统一预览')
+    return loaded
+
+
 def open_scene(assets, key, cache, identifier, scene):
     resource = resource_name(identifier, scene)
     entry = assets.get(resource)
@@ -298,8 +325,19 @@ def open_scene(assets, key, cache, identifier, scene):
         return dict(resource=resource, error="当前客户端未下载该场景的资源包")
     path, seed = entry
     payload = path.read_bytes()
-    digest = hashlib.sha256(resource.encode() + b"\0frame-position-v1\0")
+    external = []
+    env = None
+    if identifier == 1505 and scene == 'battle':
+        env = UnityPy.load(wbtool.decrypt_bytes(payload, key, seed))
+        try:
+            external = external_1505(assets, key, env)
+        except ValueError as error:
+            return dict(resource=resource,error=str(error))
+        env = external[0][2]
+    digest = hashlib.sha256(resource.encode() + (b"\0leader-special-v1\0" if external or identifier in (1105,100000,100001,100002,100003) else b"\0frame-position-v1\0"))
     digest.update(payload)
+    for _, raw, _ in external:
+        digest.update(hashlib.sha256(raw).digest())
     revision = digest.hexdigest()
     folder = cache / CACHE_VERSION / revision
     manifest = folder / "preview.json"
@@ -311,7 +349,8 @@ def open_scene(assets, key, cache, identifier, scene):
                 write_cache(manifest, json.dumps(cached, ensure_ascii=False).encode())
             return cached
 
-    env = UnityPy.load(wbtool.decrypt_bytes(payload, key, seed))
+    if env is None:
+        env = UnityPy.load(wbtool.decrypt_bytes(payload, key, seed))
     texts = {}
     textures = []
     for obj in env.objects:
@@ -329,8 +368,14 @@ def open_scene(assets, key, cache, identifier, scene):
     except (ValueError, KeyError) as error:
         return dict(resource=resource, error=str(error))
     if any(p['width']!=p.get('actualWidth',p['width']) or p['height']!=p.get('actualHeight',p['height']) or p['format']!=25 for p in result['layers'][0]['pages']):
-        result['editError']='此资源已支持动画与位置预览，贴图写回的尺寸和编码适配尚未开放'
-    background = stem + "_bg"
+        pages = [f"{p['name']}：图集 {p['width']}×{p['height']}，实际纹理 "
+                 f"{p['actualWidth']}×{p['actualHeight']}，编码 {p['format']}"
+                 for p in result['layers'][0]['pages']]
+        result['editError']='当前仅支持预览，逐部件贴图写回需要同尺寸 BC7。'+'；'.join(pages)
+    if external:
+        result['externalResources']=[name for name, _, _ in external]
+        result['editError']='1505 对战读取已核对的外部演出包。对战主体仅供预览，外部演出包写回尚未验证。'
+    background = stem + ("_beijing" if identifier == 100000 else "_bg")
     if scene == "battle" and any(f"{background}.{ext}" in texts for ext in ("skel", "atlas")):
         try:
             result["layers"].append(preview_layer(background, "背景", 1, texts, textures, materials, folder, revision))
@@ -485,6 +530,8 @@ def load_project(data, cache, server, project):
 
 def resource_version(assets, identifier):
     names = [resource_name(identifier, mode) for mode in SCENES]
+    if identifier == 1505:
+        names.extend(['Battle/Timeline/Excite_1505','Battle/Timeline/Evolve_1505'])
     names.extend([voice_resource_name(identifier), portrait_name(identifier)])
     names.extend(template.format(id=identifier) for _, template in STATIC_SLOTS.values())
     names.append(frame_resource(assets, identifier)[0])

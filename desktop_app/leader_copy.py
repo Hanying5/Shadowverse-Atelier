@@ -421,6 +421,18 @@ class LeaderGame(LeaderCopy):
         return self.assets
 
 
+def japanese_event_name(event, identifier):
+    match = re.fullmatch(r'(?:(1_JP)/)?(dx_btl_'+str(identifier)+r'_[a-z0-9_]+)', event, re.I)
+    if not match:
+        return None
+    prefix, name = match.groups()
+    if name.lower().endswith('_jpn'):
+        return name[:-4]
+    if (prefix or identifier in (1005,100000,100001,100002,100003,100012)) and not name.lower().endswith('_eng'):
+        return name
+    return None
+
+
 class LeaderVoiceGame(LeaderGame):
     """Installed Japanese battle voice with its own backup and journal."""
 
@@ -473,9 +485,9 @@ class LeaderVoiceGame(LeaderGame):
         _, original, current, revision = self.load()
         names = {}
         for event in events:
-            match = re.fullmatch(rf'(?:[^/]+/)?(dx_btl_{self.identifier}_[a-z0-9_]+)_jpn', event, re.I)
-            if match:
-                names[event] = 'Play_' + match[1]
+            name = japanese_event_name(event,self.identifier)
+            if name:
+                names[event] = 'Play_' + name
         before, after = media_slots(original), media_slots(current)
         if not before:
             raise ValueError('本机日语语音包没有可编辑的音频媒体')
@@ -736,6 +748,8 @@ def prepare_position(game, plans, request):
         raise ValueError('位置须在 -5 到 5 个 Unity 单位内')
     folder = leader_assets.preview_folder(game.cache, revision)
     info = json.loads((folder/'preview.json').read_bytes())
+    if info.get('externalResources'):
+        raise ValueError('1505 外部演出包的位置写回尚未验证')
     if info['resource'] != leader_assets.resource_name(game.identifier, 'battle'):
         raise ValueError('位置草稿属于另一位主战者')
     scene = 'battle'
@@ -864,11 +878,23 @@ def skin_bundle(game, scene, source, events):
     before=leader_bc7.object_digests(env)
     target_info=leader_assets.open_scene(game.assets,game.key,game.cache,game.identifier,scene)
     if target_info.get('error'):raise ValueError(target_info['error'])
+    if target_info.get('externalResources') or source.get('externalResources'):
+        raise ValueError('1505 对战涉及多个外部演出包，整套写回尚未验证')
     target_layer=target_info['layers'][0];layer=source['layers'][0]
     if len(layer['pages'])!=len(target_layer['pages']):raise ValueError('图集页数量不同，扩容尚未适配')
     folder=leader_assets.preview_folder(game.cache,source['revision'])
     atlas=(folder/layer['atlas']).read_text('utf8')
     page_defs=leader_assets.atlas_pages(atlas)
+    page_ids={p['id'] for p in target_layer['pages']}
+    if len(page_defs)!=len(layer['pages']) or len(page_ids)!=len(target_layer['pages']):
+        raise ValueError('图集页的纹理引用不唯一')
+    if any(p['id'] in page_ids for bg in target_info['layers'][1:] for p in bg['pages']):
+        raise ValueError('主体与背景使用同一纹理，整套替换会影响保留的背景')
+    for name, part, _ in leader_parts.page_parts(atlas):
+        x,y,width,height=part['rect']
+        page=layer['pages'][part['page']]
+        if min(x,y)<0 or x+width>page['width'] or y+height>page['height']:
+            raise ValueError('图集部件超出页面：'+name)
     skeleton=(folder/layer['skeleton']).read_bytes()
     for event in events:
         match=re.fullmatch(r'((?:[^/]+/)?dx_btl_)\d+(_[a-z0-9_]+)',event,re.I)
@@ -1090,10 +1116,11 @@ def skin_build(game,voice,req):
         if donor_voice.journal.exists() or (donor_voice.root.parent/'联合提交.json').exists():raise ValueError('来源有未完成提交，不能作为只读来源')
         _,donor_raw,_,_=donor_voice.load()
         own_state,original,active,_=voice.load()
-        target_events=[re.sub(r'dx_btl_\d+_',f'dx_btl_{game.identifier}_',e) for e in events if e.endswith('_jpn')]
-        target_info=voice.list_events(target_events);donor_info=donor_voice.list_events([e for e in events if e.endswith('_jpn')])
+        japanese_events=[e for e in events if japanese_event_name(e,donor)]
+        target_events=[re.sub(r'dx_btl_\d+_',f'dx_btl_{game.identifier}_',e,flags=re.I) for e in japanese_events]
+        target_info=voice.list_events(target_events);donor_info=donor_voice.list_events(japanese_events)
         source_media=media_slots(donor_raw);edits={}
-        for event in dict.fromkeys(e for e in events if e.endswith('_jpn')):
+        for event in dict.fromkeys(japanese_events):
             entry=donor_info['events'].get(event)
             if not entry:voice_report.append(dict(event=event,handling='保留目标，来源事件未映射'));continue
             target_event=re.sub(r'dx_btl_\d+_',f'dx_btl_{game.identifier}_',event)

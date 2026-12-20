@@ -648,7 +648,7 @@ class Handler(BaseHTTPRequestHandler):
     if identifier < 1 or scene not in leader_assets.SCENES:raise ValueError('无效主战者或场景')
     source=leader_game(identifier).original_assets(scene) if P is not None else assets
     info=leader_assets.open_scene(source,KEY,OUT,identifier,scene)
-    if scene=='battle' and not info.get('error'):
+    if scene=='battle' and not info.get('error') and not info.get('externalResources'):
      path,seed=source[leader_assets.resource_name(identifier,scene)]
      try:
       env=UnityPy.load(wbtool.decrypt_bytes(path.read_bytes(),KEY,seed))

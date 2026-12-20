@@ -33,6 +33,8 @@ def editable_identifier(resource, scene):
 def source_data(cache, revision, scene):
     folder = preview_folder(cache, revision)
     info = json.loads((folder / "preview.json").read_bytes())
+    if info.get("externalResources"):
+        raise ValueError("1505 外部演出包仅支持预览，无法导入或写入部件")
     editable_identifier(info["resource"], scene)
     layer = info["layers"][0]
     atlas = (folder / layer["atlas"]).read_text("utf8")

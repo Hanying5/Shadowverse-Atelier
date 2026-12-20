@@ -7,6 +7,12 @@ async function leaderReadSkeleton(info,index=0){
  const data=reader.readSkeletonData(new Uint8Array(bytes));
  return {atlas,data};
 }
+function isJapaneseLeaderEvent(name,id){
+ const match=/^(?:(1_JP)\/)?dx_btl_(\d+)_([a-z0-9_]+)$/i.exec(name);
+ if(!match||(id&&Number(match[2])!==Number(id))||/_eng$/i.test(name))return false;
+ const legacy=[1005,100000,100001,100002,100003,100012].includes(Number(match[2]));
+ return /_jpn$/i.test(name)||!!match[1]||legacy;
+}
 function leaderEventKey(name){return name.replace(/dx_btl_\d+_/,'dx_btl_ID_')}
 function leaderSubtitlePlan(target,source,pair,scene){
  const names=scene.targetData.animations.map(a=>a.name);
@@ -17,7 +23,7 @@ function leaderSubtitlePlan(target,source,pair,scene){
  for(const [key,before] of Object.entries(pair.target)){
   if(target.subtitles[key]!==before)throw Error('目标字幕已变化，请重新打开主战者');
   const sourceKey=key.slice(0,-String(target.id).length)+source.id;
-  const actions=names.filter(name=>targetMap.lookup('battle',name).candidates.some(c=>c.key===key));
+  const actions=names.filter(name=>targetMap.lookup('battle',name).candidates.some(c=>c.key===key&&!c.unconfirmedAlias));
   const choices=new Set();
   const row={key,sourceKey,before,actions,choices:[]};
   rows.push(row);
@@ -31,7 +37,7 @@ function leaderSubtitlePlan(target,source,pair,scene){
   choices.add(value);
   for(const name of actions){
    for(const c of sourceMap.lookup('battle',name).candidates){
-    if(usable(c.text)){choices.add(c.text);used.add(c.key)}
+    if(!c.unconfirmedAlias&&usable(c.text)){choices.add(c.text);used.add(c.key)}
    }
   }
   row.choices=[...choices];
@@ -71,7 +77,7 @@ function leaderSubtitleSummary(replacement,drafts){
   for(const name of row.actions){
    const animation=scene.sourceData.findAnimation(name);
    if(!animation)continue;
-   const events=animation.timelines.flatMap(t=>t instanceof spine.EventTimeline?t.events:[]).map(e=>e.data.name).filter(n=>/dx_btl_/.test(n)&&!/_eng$/.test(n));
+   const events=animation.timelines.flatMap(t=>t instanceof spine.EventTimeline?t.events:[]).map(e=>e.data.name).filter(n=>isJapaneseLeaderEvent(n,replacement.sourceId));
    if(!events.length)continue;
    if(!changed&&events.some(e=>voice.has(e)))spoken.push(name);
    if(changed&&events.some(e=>!voice.has(e)))silent.push(name);
@@ -97,13 +103,15 @@ async function leaderInspect(target,source){
    const extra=s.data.animations.filter(a=>!t.data.findAnimation(a.name)).map(a=>a.name);
    const skin=t.data.findSkin('JP')||t.data.defaultSkin;
    if(skin&&!s.data.findSkin(skin.name))blocked.push(label+' 缺少目标初始皮肤 '+skin.name);
-   if(missing.length)blocked.push(label+' 缺少动作 '+missing.join('、'));
+   if(missing.length)blocked.push(label+' 缺少动作 '+missing.join('、')+'。相关变体可在原动作列表单独预览，整套替换须补齐原名。');
+   if(item.target.externalResources||item.source.externalResources)
+    blocked.push(label+' · 1505 涉及兴奋和进化演出包，共用引用仅供预览');
    for(const layer of item.source.layers){
     for(const page of layer.pages)if(!page.materials?.length)throw Error('页面缺少材质引用');
     for(const file of layer.files){const r=await fetch(leaderAssetURL(item.source,file),{method:'GET'});if(!r.ok)throw Error('缺少 '+file);await r.arrayBuffer()}
    }
    const durations=t.data.animations.filter(a=>s.data.findAnimation(a.name)&&Math.abs(a.duration-s.data.findAnimation(a.name).duration)>1e-4);
-   const sourceEvents=s.data.events.filter(e=>/_jpn$/.test(e.name)),targetEvents=t.data.events.filter(e=>/_jpn$/.test(e.name));
+   const sourceEvents=s.data.events.filter(e=>isJapaneseLeaderEvent(e.name,source.id)),targetEvents=t.data.events.filter(e=>isJapaneseLeaderEvent(e.name,target.id));
    const targetNames=new Set(targetEvents.map(e=>leaderEventKey(e.name)));
    const matched=sourceEvents.filter(e=>targetNames.has(leaderEventKey(e.name))).map(e=>e.name);
    const missingBones=t.data.bones.filter(b=>!s.data.findBone(b.name)).map(b=>b.name);
@@ -192,14 +200,17 @@ function leaderSubtitleMap(id,labels,names){
   else if(/^(hello|thanks|good|sorry|shock|think|excite)(?:_2)?$/.test(stem))semantic=stem.split('_')[0];
   else if(stem==='excite_b')semantic='excite';
   else if(/^(lose_boss|lose_extra|AI\d+)$/.test(stem))semantic=stem;
-  const candidates=semantic?[...new Set([semantic,stem])].map(s=>keys.get(s)).filter(Boolean):[];
+  const variant=stem.endsWith('_2');
+  let candidates=semantic?[...new Set([semantic,stem])].map(s=>keys.get(s)).filter(Boolean):[];
+  if(variant&&keys.has(stem))candidates=[keys.get(stem)];
+  else if(variant)candidates=candidates.map(c=>({...c,unconfirmedAlias:true}));
   for(const c of candidates)owners.get(c.key).push(name);
   actions.set(name,candidates);
  }
  function lookup(scene,name,layer=0){
   const candidates=scene==='battle'&&!layer?actions.get(name)||[]:[];
   const sharedActions=[...new Set(candidates.flatMap(c=>owners.get(c.key)))].filter(n=>n!==name);
-  const status=!candidates.length?'未找到独立字幕':
+  const status=candidates.some(c=>c.unconfirmedAlias)?'无独立字幕 · 同义待查，仅供对照 · 待实机确认':!candidates.length?'未找到独立字幕':
    (candidates.length>1?'多个候选，未选定':candidates[0].state)+(sharedActions.length?' · 可能共用':'')+' · 待实机确认';
   return {candidates,sharedActions,status};
  }
@@ -209,9 +220,9 @@ function leaderSubtitleMap(id,labels,names){
 
 function leaderActionRecord(scene,a,map){
  const events=a.timelines.flatMap(t=>t instanceof spine.EventTimeline?t.events:[]).map(e=>({name:e.data.name,time:e.time}));
- return {scene,name:a.name,label:leaderActionLabel(a.name),duration:a.duration,
+ return {scene,name:a.name,label:leaderActionLabel(a.name),duration:a.duration,tracks:a.timelines.length,required:true,
   usage:/idle|loop/.test(a.name)?'通常循环，按游戏调用核对':'单次或按游戏调用',events,
-  voiceEvents:events.filter(e=>/(?:^|\/)dx_btl_/i.test(e.name)),subtitle:map.lookup(scene,a.name)};
+  voiceEvents:events.filter(e=>/(?:^|\/)dx_(?:btl|bonus)_/i.test(e.name)),subtitle:map.lookup(scene,a.name)};
 }
 
 function renderLeaderSubtitle(box,map,scene,name,layer,target,drafts,changed,plan){
@@ -224,7 +235,7 @@ function renderLeaderSubtitle(box,map,scene,name,layer,target,drafts,changed,pla
  line(box,'strong','动作字幕 · '+id+' · '+(scene==='vs'?'VS':'对战')+' / '+name);
  line(box,'small',status);
  for(const c of candidates){
-  if(candidates.length!==1||c.state!=='有文本'||!c.text.trim()){
+  if(candidates.length!==1||c.unconfirmedAlias||c.state!=='有文本'||!c.text.trim()){
    line(box,'div',c.state==='有文本'?c.text:c.state);
    continue;
   }
@@ -608,7 +619,7 @@ async function openLeaderDetail(target,entries,notice=""){
    const targetData=(await leaderReadSkeleton(targetInfo)).data;
    const missing=targetData.animations.filter(a=>!data.findAnimation(a.name)).map(a=>a.name);
    const missingSkin=(targetData.findSkin('JP')||targetData.defaultSkin)?.name;
-   const targetEvents=targetData.events.filter(e=>/_jpn$/.test(e.name)).map(e=>e.name);
+   const targetEvents=targetData.events.filter(e=>isJapaneseLeaderEvent(e.name,targetId)).map(e=>e.name);
    lines.push(mode+' · '+data.bones.length+' 根骨骼，'+data.animations.length+' 个动作，'+atlas.pages.length+' 页，'+atlas.regions.length+' 个区域');
    if(missing.length)lines.push(mode+' · 未完成目标动作 '+missing.join('、')+'。可预览已有动作，禁止游戏提交。');
    if(missingSkin&&!data.findSkin(missingSkin))lines.push(mode+' · 缺少目标皮肤 '+missingSkin+'，预览使用作品默认皮肤，禁止游戏提交。');
@@ -1132,6 +1143,7 @@ async function openLeaderDetail(target,entries,notice=""){
   const replacement=session.replacement;if(!replacement)return;
   const events={};
   for(const [mode,item] of Object.entries(replacement.scenes)){
+   if(item.target.externalResources||item.preview.externalResources)throw Error('1505 外部演出包仅支持预览');
    const targetData=(await leaderReadSkeleton(item.target)).data;
    const sourceData=(await leaderReadSkeleton(item.preview)).data;
    const missing=targetData.animations.filter(a=>!sourceData.findAnimation(a.name)).map(a=>a.name);
@@ -1444,7 +1456,10 @@ async function openLeaderDetail(target,entries,notice=""){
       if(player.paused){player.play();pause.textContent='暂停'}
       else{player.pause();voice?.stop();pause.textContent='播放'}
      };
-     status.textContent=info.editError|| (info.backgroundError?'主体已加载。背景：'+info.backgroundError:'');
+     const notes=[info.editError,info.backgroundError?'背景：'+info.backgroundError:''];
+     if(info.layers[0].pages.length>1)notes.push('主体 '+info.layers[0].pages.length+' 页，整套来源须对应各页');
+     if(data.skins.length>3)notes.push('图集由 '+data.skins.length+' 套皮肤共用，当前预览 '+skin.name);
+     status.textContent=notes.filter(Boolean).join('。');
     },
     error:(_,message)=>{if(active(generation))status.textContent='动画预览失败：'+message}
    });
@@ -1607,11 +1622,12 @@ async function openLeaderDetail(target,entries,notice=""){
 }
 
 function setupLeaderVoice(panel,player,data,action,drafts,identifier,session,changed,replacement=null){
- const pattern=new RegExp(`(?:^|/)dx_btl_${identifier}_[a-z0-9_]+_jpn$`,'i');
+ const isMappedCandidate=name=>isJapaneseLeaderEvent(name,identifier)&&(!replacement||replacement.matched.includes(name));
+ const isPendingBonus=name=>new RegExp('^1_JP/dx_bonus_'+identifier+'_[a-z0-9_]+$','i').test(name);
  const lookup=new Map(data.animations.map(animation=>[animation.name,
   animation.timelines.flatMap(timeline=>timeline instanceof spine.EventTimeline?timeline.events:[])
-   .filter(event=>pattern.test(event.data.name)&&(!replacement||replacement.matched.includes(event.data.name)))]));
- const events=data.events.map(event=>event.name).filter(name=>pattern.test(name)&&(!replacement||replacement.matched.includes(name)));
+   .filter(event=>isMappedCandidate(event.data.name)||isPendingBonus(event.data.name))]));
+ const events=data.events.map(event=>event.name).filter(isMappedCandidate);
  session.events=events.length?events:session.events||[];
  panel.innerHTML=`<p role="status" data-voice-feedback>正在核对语音事件…</p>
  <fieldset><div class="bar"><label hidden>范围 <select data-voice-scope><option value="action">当前动作</option><option value="all">全部语音</option></select></label>
