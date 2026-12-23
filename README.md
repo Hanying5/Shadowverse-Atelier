@@ -1,12 +1,12 @@
 # 影之工坊 · Shadowverse Atelier v1.1.1
 
-《影之诗：超凡世界》Windows 和 Android 本地资源编辑工具。Windows 支持国服与国际服。两服的路径、配置、模组和备份分别保存。
+《影之诗：超凡世界》Windows 本地资源编辑工具。支持国服与国际服。两服的路径、配置、模组和备份分别保存。
 
 [下载正式版](https://github.com/shenbanshenban9-cmyk/Shadowverse-Atelier/releases) · [反馈问题](https://github.com/shenbanshenban9-cmyk/Shadowverse-Atelier/issues)
 
 ## 使用程序
 
-[查看 v1.1.1 更新说明](docs/release/v1.1.1.md)。安卓用户请下载 APK 覆盖安装。
+[查看 v1.1.1 更新说明](docs/release/v1.1.1.md)。[Android 版已迁至独立仓库](https://github.com/shenbanshenban9-cmyk/Shadowverse-Atelier-Android)。旧版 APK 仍保留在原发布页。
 
 普通用户从 Releases 下载 `Shadowverse-Atelier-Installer.bat`，或下载 Windows 分发 ZIP 解压运行。更新前关闭工坊，保留原来的“影之工坊数据”和备份目录。
 
@@ -63,12 +63,12 @@ py -3.13 -m venv .venv
 | `tools/` | 源码校验和复制到现有 Git 仓库的辅助脚本 |
 | `licenses/` | Python 依赖的许可证副本与版本记录 |
 
-安卓源码、构建脚本和依赖位于 `android_app/`。详见 [Android 构建与回归](docs/Android.md)。
+安卓源码、构建脚本、依赖和取景测试见 [Shadowverse-Atelier-Android](https://github.com/shenbanshenban9-cmyk/Shadowverse-Atelier-Android)，详见 [Android 构建与回归](https://github.com/shenbanshenban9-cmyk/Shadowverse-Atelier-Android/blob/main/docs/Android.md)。
 
 ## 上传源码与发布
 
 按 [Git 上传与发布流程](docs/Git上传与发布流程.md) 操作。优先克隆现有仓库，再覆盖本项目文件，保留仓库历史。不需要强制推送。
 
-安装器直接检索最新正式 Release 的 Windows 附件，**不依赖 `installer-release.json`**。Release 应附 Android APK、Windows ZIP 和独立安装器；源码 ZIP 是单独的可选附件。
+安装器直接检索最新正式 Release 的 Windows 附件，**不依赖 `installer-release.json`**。Windows Release 应附 Windows ZIP 和独立安装器；源码 ZIP 是单独的可选附件。
 
 第三方授权见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本次整理没有为原创代码新增开源许可证。
