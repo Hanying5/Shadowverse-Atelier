@@ -14,7 +14,11 @@ if args.snapshot:
     snapshot=json.loads((root/'SOURCE-MANIFEST.json').read_text('utf8'))
     for row in snapshot['files']:
         file=root/row['path']
-        if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest()!=row['sha256']:raise SystemExit('Snapshot differs: '+row['path'])
+        data=file.read_bytes()
+        if hashlib.sha256(data).hexdigest()!=row['sha256']:
+            # Git can check out LF text as CRLF. Android inputs must stay byte-exact.
+            if row['path'].startswith('android_app/') or b'\0' in data or hashlib.sha256(data.replace(b'\r\n',b'\n')).hexdigest()!=row['sha256']:
+                raise SystemExit('Snapshot differs: '+row['path'])
 if args.imports:
     for module in ['UnityPy','PIL','numpy','cv2','lz4.block','etcpak','astc_encoder','webview','Cryptodome.Cipher.AES','pip._vendor.msgpack']:
         importlib.import_module(module)

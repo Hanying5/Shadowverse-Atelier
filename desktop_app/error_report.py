@@ -19,7 +19,7 @@ import threading
 import uuid
 import zipfile
 
-VERSION = '1.1'
+VERSION = '1.1.1'
 SESSION = uuid.uuid4().hex[:12]
 OPERATION = ContextVar('craft_operation', default='')
 _LOCK = threading.RLock()
@@ -240,7 +240,7 @@ def preview(w):
 
 
 def filename():
-    return '影之工坊-v1.1-' + datetime.now().strftime('%Y%m%d-%H%M%S') + '-' + SESSION + '.zip'
+    return '影之工坊-v1.1.1-' + datetime.now().strftime('%Y%m%d-%H%M%S') + '-' + SESSION + '.zip'
 
 
 def export(w, target, description='', minimum='DEBUG', browser=None):

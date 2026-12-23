@@ -17,7 +17,7 @@ target=root.parent/'release-v1.1-fix'/'影之工坊安装器.bat'
 target.write_bytes((header+core+'\n#==ATELIER_UI==\n'+ui).replace('\r\n','\n').replace('\n','\r\n').encode('utf8'))
 (target.parent/'Shadowverse-Atelier-Installer.bat').write_bytes(target.read_bytes())
 packages=list(target.parent.glob('Shadowverse-Atelier*Windows*.zip'))
-canonical=target.parent/'Shadowverse-Atelier-v1.1-Windows.zip'
+canonical=target.parent/'Shadowverse-Atelier-v1.1.1-Windows.zip'
 if canonical.is_file():
     package=canonical
 elif len(packages)==1:

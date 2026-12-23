@@ -1,19 +1,34 @@
 {
   "schema": 1,
   "project": "Shadowverse-Atelier",
-  "version": "v1.1",
-  "scope": "PC + installer; Android excluded",
-  "release_exe_sha256": "8ff7a0c0e8ce3987d05e9c0a42de9b3f25dcf4b5afcae8bcd2d26b891c3fb8c2",
+  "version": "v1.1.1",
+  "scope": "PC + installer",
+  "release_exe_sha256": "456a3f7985f457bda140bce9bff95e625e276b796e01f88cd31fd16bc9b1071f",
   "files": [
     {
       "path": ".gitattributes",
-      "size": 214,
-      "sha256": "fef48b632452db0eab0a3d115f924d03643a9223f9c2be819b62c53a7fbf4872"
+      "size": 284,
+      "sha256": "fb795203467dba9fe88530e267c9ff57cfeb16ffabe03abcc5682b75d9cadc24"
     },
     {
       "path": ".gitignore",
-      "size": 595,
-      "sha256": "544511069e4f5f32bab15168a949a8720f7a977a93304d44f22efe784f909e58"
+      "size": 560,
+      "sha256": "08dcc6fa3fdf4228ad4f982f4ac1f1ee6f3a3d364efe5f5ef2167d1b75145095"
+    },
+    {
+      "path": "README.md",
+      "size": 4058,
+      "sha256": "77d788972216cf5c764817a2976f4e162321fa83bd23317e3c22f2a9e2441960"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size": 1173,
+      "sha256": "66380a966126867a4991d1ad309b64d46d55c60f1057a2a0bccf12a34d9b8076"
+    },
+    {
+      "path": "desktop_app/Craft.spec",
+      "size": 1620,
+      "sha256": "f33668db8145ed4c36e914f2149ab04adedb39691f5fe4dd31459baa54b5f395"
     },
     {
       "path": "desktop_app/audio/avcodec-vgmstream-63.dll",
@@ -67,13 +82,13 @@
     },
     {
       "path": "desktop_app/audio/wav2wem-LICENSE",
-      "size": 18322,
-      "sha256": "498d32907f132c2cd7d3ae269f304aed87156293f63e724b83d9f62ed787d55a"
+      "size": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
     },
     {
       "path": "desktop_app/audio/wav2wem-NOTICES.md",
-      "size": 3633,
-      "sha256": "05b85bb5bd104725f531c89b79df0b441129f3423e748ff54924424beb4c691c"
+      "size": 3551,
+      "sha256": "f5c71c08123d94df19c17f6dd909e0d4d81afa7848403e01d118b5edc58ca70b"
     },
     {
       "path": "desktop_app/audio/wav2wem.exe",
@@ -87,28 +102,28 @@
     },
     {
       "path": "desktop_app/background.js",
-      "size": 7879,
-      "sha256": "e86198e99f9c9ff11e2d0f436f5b4b29658bc535712b59b3d11a66f519a2dbdb"
+      "size": 7819,
+      "sha256": "5c5aa7272a30ae9ecb740ee2ff97ec590b0f97dd5b2100d901560db1b92b06dc"
     },
     {
       "path": "desktop_app/backup_migration.py",
-      "size": 3528,
-      "sha256": "32893b410aa4b64ce447ffce12a2518720eef88e4aab0d010d00630014a7be85"
+      "size": 3452,
+      "sha256": "cd3e4519991bf4960da97f66eaf9cc2c6b3cb6c0778625101b8eb892ee2a1956"
     },
     {
       "path": "desktop_app/banks.py",
-      "size": 8139,
-      "sha256": "ea9ce8b7acd4dbb8103f1f8a19728719a583af9c26901bf2e5ff55be73bf3965"
+      "size": 7924,
+      "sha256": "1a4f869880517ecceccb5eac54419f7c2117dac38cc2dd47339f02e78557d923"
     },
     {
       "path": "desktop_app/battle_field.py",
-      "size": 2871,
-      "sha256": "1aab94ada07c5e16eb895e2710686f6f1e30b5ca3cf2502bebe83e9c5db968ea"
+      "size": 3340,
+      "sha256": "8502f56b620e5a77894ddcb1053c850c6801f0bf4a74732e5890e28c769ba266"
     },
     {
       "path": "desktop_app/battle_stages.py",
-      "size": 2991,
-      "sha256": "58229205f6d1077ddc6869c595e3e5198b214490cc8bf478829741f896f80da8"
+      "size": 2932,
+      "sha256": "e34bea85198f270e62a2dd6eb78e95998b94710187a19f6ee79d7caee2fb32a0"
     },
     {
       "path": "desktop_app/candidate.bin",
@@ -117,8 +132,8 @@
     },
     {
       "path": "desktop_app/card_hover.js",
-      "size": 3905,
-      "sha256": "e2a2f845062f915601581ba2828f2e5287eee57bfb4410de8f02a5c3236ff2ea"
+      "size": 3848,
+      "sha256": "1f128bd48c312dcd6334f255d96559e5bf41a3a39322c5f036f24f4d051c12c7"
     },
     {
       "path": "desktop_app/card_layers.py",
@@ -137,13 +152,8 @@
     },
     {
       "path": "desktop_app/config_pack.py",
-      "size": 27359,
-      "sha256": "b7bd5d06bf07192087372f21e4acab2bc043a46edb4e499169dffa3e5efe3291"
-    },
-    {
-      "path": "desktop_app/Craft.spec",
-      "size": 1643,
-      "sha256": "6102aa42706d407ded725eb2e00317633cb9abd840804cb772995bb9f22069de"
+      "size": 26866,
+      "sha256": "a3f7ee067a11ca67f3ad763df6feedc2bfadc4a9de8d996f0f05a6c0756590cf"
     },
     {
       "path": "desktop_app/cross_server.py",
@@ -152,48 +162,63 @@
     },
     {
       "path": "desktop_app/desktop.py",
-      "size": 24275,
-      "sha256": "2aa05d7c4050e48d892c6b1ae1ca80360b69ce3e69723228377eb580b505488f"
+      "size": 23883,
+      "sha256": "48d6d1e266f773e1b8e47ba83144b7670736d11add079c211d6d3e4ac42c5ad8"
     },
     {
       "path": "desktop_app/error_report.py",
-      "size": 14437,
-      "sha256": "6cdca4ad991f54917671b766eef32bdaddb44efa799bd54742eb2ac07e56c87e"
+      "size": 14136,
+      "sha256": "93335a7c8316459b9e240ad1a90d1f0df0d6a55451450eeac21fe0ea5880ce81"
     },
     {
       "path": "desktop_app/field.js",
-      "size": 4778,
-      "sha256": "1d4babe44968f90cf5a680fa3d4e02759cd687c86db42d7d09b15429f9349388"
+      "size": 4691,
+      "sha256": "7acfa52bb849d334e58c33ca73c4cba66b760491080d57275e13bf9b152bc318"
     },
     {
       "path": "desktop_app/foil.js",
-      "size": 14085,
-      "sha256": "b80a8bd17182810205989c079add559fadb797b0bb8f03ee1c6dd21820557e81"
+      "size": 13831,
+      "sha256": "ee15cd48d349bd8c62e97ab119a6615d0c86b8033bc3d4faad4169c4691b1d05"
     },
     {
       "path": "desktop_app/foil.py",
-      "size": 15145,
-      "sha256": "8e79d4b2c8120fddb4af0c718a1df633697b4d832eb7a8bbee078bf8504a9718"
+      "size": 14828,
+      "sha256": "56205920f7ce4cb3c1ba97eb7ed64acda5bf33acfaaf10caf4034ed9504c2494"
     },
     {
       "path": "desktop_app/foil_native.py",
-      "size": 14272,
-      "sha256": "3533ae3507d797e92c52025c2665792dedfa1318e66ab483a068c3ad9925adbd"
+      "size": 13960,
+      "sha256": "df92f27ac37d329fe7d982a274f94cf0046cad55fd34f76294984e2e8e3e418d"
     },
     {
       "path": "desktop_app/game_data.py",
-      "size": 15786,
-      "sha256": "b328212acf0f3309a8795c13865e78e024bc2a41e0ab246f286436636d3a58e8"
+      "size": 15462,
+      "sha256": "897b552c7b621f37403cfaee03638870a3398ec49415eb91fd98f9634716e9e6"
     },
     {
       "path": "desktop_app/header_render.py",
-      "size": 2214,
-      "sha256": "ca1af9e261231850757e4b7496bf22c050c39dea9575e2a592d60b52bc022803"
+      "size": 2170,
+      "sha256": "9efaaeca488eed9cf4ba469edacd71811bdb78319c058d74f47ea7a81b79ee8a"
     },
     {
       "path": "desktop_app/hero1223/LICENSE",
       "size": 1468,
       "sha256": "435774fb793b0f67892899fc934f98009e64fd90ad3ab964117274e279a0f50e"
+    },
+    {
+      "path": "desktop_app/hero1223/class_1223.skel",
+      "size": 1728984,
+      "sha256": "bff893ac8d90f6f1d3aaf01d0dd49d1e4e1245fb091cd91ecf58a6ef55d966e9"
+    },
+    {
+      "path": "desktop_app/hero1223/hero.atlas",
+      "size": 26145,
+      "sha256": "1e96c3abe56561fea822c507373254801ca1ab8ce83738f4676cfc18676e86f3"
+    },
+    {
+      "path": "desktop_app/hero1223/hero.png",
+      "size": 4462563,
+      "sha256": "efd05e23733c0aa17aeb1e434f7afc2a9159acdb8d62ff8bf28cb07a68e0eeb0"
     },
     {
       "path": "desktop_app/hero1223/spine-player.min.css",
@@ -206,24 +231,34 @@
       "sha256": "c331c0c12abbc75fa4e40c6e7d7856925721f3ab2a75be385637bb07878dc4d9"
     },
     {
+      "path": "desktop_app/hero1223/tile0.webp",
+      "size": 251734,
+      "sha256": "9fcb15e9e7d852b1cc134e875f11c260cd8cdc9d4ad39e9fecfbbd91be798e85"
+    },
+    {
+      "path": "desktop_app/hero1223/tile1.webp",
+      "size": 94398,
+      "sha256": "1289523958e37e94240750aa35378d255791269bdc9743aab336165fb904d3ef"
+    },
+    {
       "path": "desktop_app/home_audio.py",
-      "size": 4661,
-      "sha256": "b7ffb8de84c7d6105f1148e3e0a3497235b4cf03a67166a9c6ced8a7195940c0"
+      "size": 4659,
+      "sha256": "ca37caa1c5ae783eb391e197a1cf9e47798f05e165b16d86a480477370ba041e"
     },
     {
       "path": "desktop_app/home_background.js",
-      "size": 9605,
-      "sha256": "648599c9caa75c2f0c7607da4fb751a2274fff559e8348beef97c0eaec2023a8"
+      "size": 9475,
+      "sha256": "fc6526ce5da86213472af3fbad80d5d572f26327778b7557c137dc6cb215484a"
     },
     {
       "path": "desktop_app/home_background.py",
-      "size": 18925,
-      "sha256": "e5ca7d233c85db5e36bcb8f4f944b07dfaa0e7e7fecfaad6516921d18ee23e11"
+      "size": 18535,
+      "sha256": "c6360c16986de624102ab3870a24e65ab4084aadc053d1cb86aaf540ca264e22"
     },
     {
       "path": "desktop_app/home_bundle.py",
-      "size": 4694,
-      "sha256": "4ac91685bc4f63a51d789e193b62a9f2170f7f085b28d3791c9e4b587108f2b7"
+      "size": 4693,
+      "sha256": "9f0b5504cb1d00c0692e6e90ddf7a4401b95f8de418ec1eb3f8a367938e2acc0"
     },
     {
       "path": "desktop_app/home_entry.webp",
@@ -232,8 +267,8 @@
     },
     {
       "path": "desktop_app/home_text.py",
-      "size": 2348,
-      "sha256": "f2882f86ebe1812b5d0e4e3629331b3c398b21e18036a5eb30c87cd5eb7394b5"
+      "size": 2297,
+      "sha256": "f45f768ae5a42ccc74ed2e891ec6094f3ee68ffbee1430673a2ff5ed7b2971ef"
     },
     {
       "path": "desktop_app/icon.ico",
@@ -242,8 +277,8 @@
     },
     {
       "path": "desktop_app/index.html",
-      "size": 76732,
-      "sha256": "535f7cdec590cf3eed9d43523ba03c3180d59cdc9d51dc95c45c69e52fad6684"
+      "size": 75954,
+      "sha256": "c39ba1c20364bfe1c7ef3443b588c0afc8b4af31fb4e4514749d4bf78a95b3ce"
     },
     {
       "path": "desktop_app/legacy_recovery.py",
@@ -251,14 +286,19 @@
       "sha256": "3dac95f2f13d2bc92fdf4ba1487fca95a9665c850b97f3b97213109922469d66"
     },
     {
+      "path": "desktop_app/lib/unitypy-1.25.4.dist-info/licenses/LICENSE",
+      "size": 1067,
+      "sha256": "c0d40160134c68c648a76e253b744e4a6825dbb4a1df597b79aac33dd5e4828f"
+    },
+    {
       "path": "desktop_app/local_art.py",
-      "size": 2660,
-      "sha256": "533e75e3b45cdc95d6dfc0c5473190989867112ea89bec25809dd7e5cc943c45"
+      "size": 2599,
+      "sha256": "b01264cb6049be1e20bf854fea8d42486e1939a8e00195cdcdcd42e18df642d3"
     },
     {
       "path": "desktop_app/master_edits.py",
-      "size": 10126,
-      "sha256": "6820889d58957b6e14ae30c7c2e9357bdb518dc2762728085dc76fdd7a90f869"
+      "size": 10692,
+      "sha256": "75c3b31e4b9e0fb505e409f1b2ffdee3e09fa95f18a9346338e66e6ac2dd91c9"
     },
     {
       "path": "desktop_app/project_prefs_stream.py",
@@ -267,13 +307,13 @@
     },
     {
       "path": "desktop_app/reduced_stage.py",
-      "size": 10974,
-      "sha256": "fc0245b90b4c4d6351d98d24ed238f43bc71bafce1f7f11982b54576e1a74fac"
+      "size": 10797,
+      "sha256": "4fa08c60cac2cd47b08c6b5d8a560cf1e7633fa7c5f86b70308b834a7dc2fb94"
     },
     {
       "path": "desktop_app/server_profiles.js",
-      "size": 6137,
-      "sha256": "3380b71a7368d8eea77988b1af5dd2ed378f01c6c2b88a0865c5d531e6ab5681"
+      "size": 6054,
+      "sha256": "f0d5ae661b9f7535cffb7235ae33a62ae2f4f9fe913bd550fbaa766568af44a6"
     },
     {
       "path": "desktop_app/server_profiles.py",
@@ -292,23 +332,23 @@
     },
     {
       "path": "desktop_app/workshop.py",
-      "size": 50822,
-      "sha256": "7cb94d831c69e269af5345fd66c93275175bcac8fbaa64bb427367e975ec913d"
+      "size": 49900,
+      "sha256": "3c364cc88b40e0dea9257eb4f7fb87f937e3c5e99b308c591c5cb2a5396b61a4"
     },
     {
       "path": "desktop_app/编码器许可证/LICENSE",
-      "size": 18322,
-      "sha256": "498d32907f132c2cd7d3ae269f304aed87156293f63e724b83d9f62ed787d55a"
+      "size": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
     },
     {
       "path": "desktop_app/编码器许可证/README.md",
-      "size": 2971,
-      "sha256": "dca00476086dbb95cdef6eea93139c68812d78495a9ecc3c3d13af625e2b64c2"
+      "size": 2898,
+      "sha256": "81dfe355019b2b6be473569c7b6809492619294ef0302f870fc57b7e07369a02"
     },
     {
       "path": "desktop_app/编码器许可证/THIRD_PARTY_NOTICES.md",
-      "size": 3633,
-      "sha256": "05b85bb5bd104725f531c89b79df0b441129f3423e748ff54924424beb4c691c"
+      "size": 3551,
+      "sha256": "f5c71c08123d94df19c17f6dd909e0d4d81afa7848403e01d118b5edc58ca70b"
     },
     {
       "path": "desktop_app/编码器许可证/wav2wem-source.zip",
@@ -317,48 +357,58 @@
     },
     {
       "path": "desktop_app/编码器许可证/来源.txt",
-      "size": 165,
-      "sha256": "9bc7afb1b2dd9d6a9e0e11220ef616093ef8704cc1e8941c62d3816efdbce8c5"
+      "size": 162,
+      "sha256": "564abfa4e4aced6ec0b1b60033ccf42b2c36308f0ad33e0d1d3f499201a9fa04"
     },
     {
       "path": "docs/Git上传与发布流程.md",
-      "size": 6225,
-      "sha256": "4d64ebeedee2dbb76a4d0d477d47a2bdce6b429563ce55e5c9ffe1facfdb2728"
+      "size": 6125,
+      "sha256": "43e89fc18e8d1d855fcbbf8b2f7144febb7aecb4866a0d58bd2846c3d68c571f"
     },
     {
       "path": "docs/release/issue核查与修复说明.md",
-      "size": 7253,
-      "sha256": "82e8b16098f7535afe447da24bb6c9e7f77ebb28f8ca91d7ace3de3c277854af"
+      "size": 7174,
+      "sha256": "c8e0725952b521e20c5b17dd314afc3954cc5c106839a8544ba505c6bb80581b"
+    },
+    {
+      "path": "docs/release/v1.1.1.md",
+      "size": 1518,
+      "sha256": "94b354a0368865e3bc0472ad8ed318d19a03b93647e900dfc5bce3e53b112329"
     },
     {
       "path": "docs/release/使用说明.md",
-      "size": 18368,
-      "sha256": "a7ba095f1939930f598a6d4088ecda8d69db046b68fb38ea609eab9bb2dd274d"
+      "size": 18192,
+      "sha256": "f2151560eb76f93944dc31d07ed9e6fcc866e11865481dceb1458d2d6af48167"
     },
     {
       "path": "docs/release/安装器使用与发布说明.md",
-      "size": 5146,
-      "sha256": "301e37645178b7d87cf703654ef6380fecd321a237f3184d7d3cf129c21ba7d5"
+      "size": 5084,
+      "sha256": "353e29f945246f464a0e0cd20d4abed0fa73aa2f60865a4242a097e144ad09cf"
     },
     {
       "path": "docs/交付验证记录.json",
-      "size": 808,
-      "sha256": "ca734a3847e4d0e995f215bc533d4a29356d317d7b9423e681c5c840c9430ed9"
+      "size": 794,
+      "sha256": "7bfaa98edfd02e1b36a86945e668be83d43a04ba3f718049cd157be6c28987f0"
     },
     {
       "path": "docs/源码整理说明.md",
-      "size": 1609,
-      "sha256": "ad4531207fab09a85909326500c45ed964091ebb485919774fd0403c80d041f5"
+      "size": 1594,
+      "sha256": "7923c94a7835d55b401bb6311d8542f6b743c6f18fa038375ce2050d613ae651"
     },
     {
       "path": "docs/源码核对记录.json",
-      "size": 1108,
-      "sha256": "c0c3f5011f945c32f9ab4df64d34058ac8c4794c51999c43c513dd9d40a470c4"
+      "size": 1059,
+      "sha256": "358f9702a57e2146f76be29c2a7cf8931c80a2ab850fae7f95b16a48e0befd23"
+    },
+    {
+      "path": "installer/README.md",
+      "size": 5084,
+      "sha256": "353e29f945246f464a0e0cd20d4abed0fa73aa2f60865a4242a097e144ad09cf"
     },
     {
       "path": "installer/build_installer.py",
-      "size": 1811,
-      "sha256": "609226a80fe712b34443f3442716e24d0b7455c0cc37f64748b01228eb607665"
+      "size": 1813,
+      "sha256": "03d598562470d1e367aa87a65e862d93b2dc55c85f795949032f6a9fdf0a28ab"
     },
     {
       "path": "installer/install-core.ps1",
@@ -371,9 +421,9 @@
       "sha256": "d254f71a002b59d6ef4191b669989340783fe9a6362069c0b59b3c0c995ca015"
     },
     {
-      "path": "installer/README.md",
-      "size": 5146,
-      "sha256": "301e37645178b7d87cf703654ef6380fecd321a237f3184d7d3cf129c21ba7d5"
+      "path": "licenses/python-packages.json",
+      "size": 7905,
+      "sha256": "a7a3e6c3f94c3e94cd399f5dd437ee7d97f3d66c3d2be00e99d87557bfa807a9"
     },
     {
       "path": "licenses/python/archspec-0.2.7.dist-info/LICENSE-APACHE",
@@ -392,8 +442,8 @@
     },
     {
       "path": "licenses/python/astc_encoder_py-0.1.12.dist-info/LICENSE",
-      "size": 1090,
-      "sha256": "bfa48088ca21f18ee10e766ae0a78a29bc56939ef6ba766d75ad21d59f563587"
+      "size": 1069,
+      "sha256": "871b01a06ead50c425fe03687e67e04b1743e59466438b1301de7e1afb11731e"
     },
     {
       "path": "licenses/python/attrs-26.1.0.dist-info/licenses/LICENSE",
@@ -402,18 +452,18 @@
     },
     {
       "path": "licenses/python/brotli-1.2.1.dist-info/licenses/LICENSE",
-      "size": 1103,
-      "sha256": "60ae0f13e76cc2eaaa108677eefa4ce16b647f6bbe8cf0a1ac9429d82eca7248"
+      "size": 1084,
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
     },
     {
       "path": "licenses/python/etcpak-0.9.15.dist-info/LICENSE",
-      "size": 1083,
-      "sha256": "e2d902370653ebee815a3bc10a084d8dac87bae43bba12b57f06465f675f328e"
+      "size": 1062,
+      "sha256": "ed343b31be95ce6bb42d55c80d00b7c7fa98d99c0379e4857f0e38d28341a16f"
     },
     {
       "path": "licenses/python/fmod_toolkit-0.1.3.dist-info/LICENSE",
-      "size": 1083,
-      "sha256": "3ad6b748666b08a02deb75c79a8b5298bf4e8e04341fea9d4058ace574351a23"
+      "size": 1062,
+      "sha256": "16c432f5e0ac00f263bccd2a5ae79156a1f462a86a99260c0fa94b2f35ce7468"
     },
     {
       "path": "licenses/python/fsspec-2026.9.0.dist-info/licenses/LICENSE",
@@ -422,113 +472,113 @@
     },
     {
       "path": "licenses/python/lz4-4.4.5.dist-info/licenses/LICENSE",
-      "size": 1523,
-      "sha256": "a7d65d1dd4dcc86dca5d17d46aa4a1c77669c9b72f55f298e9e2212f2905c0cf"
+      "size": 1495,
+      "sha256": "e2ac43d6eb80eb4e52141817c812437e0b981b1d7b2dc7cc86c7ef5524044c6f"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/LICENSE.txt",
-      "size": 45831,
-      "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341"
+      "size": 45801,
+      "sha256": "dc97d59562c75c04557f1e9a68f3eae326699eb119d569cd4ed6a4eafe5f9abb"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
-      "size": 1039,
-      "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150"
+      "size": 1018,
+      "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
-      "size": 704,
-      "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0"
+      "size": 690,
+      "sha256": "3f2c1ffa76383a55ae0aac01c9737cd70050dff63e1f026694fbe9d662573c98"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
-      "size": 21155,
-      "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763"
+      "size": 20785,
+      "sha256": "e340270d4f64384569a91d546acb5b094d69ce47f0c015db77abb74dc6f815af"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
-      "size": 1441,
-      "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919"
+      "size": 1414,
+      "sha256": "f7b14309e5f54e5022b26448eefd419988ada2aec01d3c1162d84a0ea8f21f2c"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
-      "size": 1542,
-      "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb"
+      "size": 1514,
+      "sha256": "211e7d737d6179a08f791ebb0a99897ce7cd2457410c542876d125576edfe910"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
-      "size": 1573,
-      "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41"
+      "size": 1543,
+      "sha256": "c17011467b4fe6e20fbfbeda4df09e58c2bca5480a063e55735a4000a379aad9"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
-      "size": 1523,
-      "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af"
+      "size": 1498,
+      "sha256": "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
-      "size": 2314,
-      "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b"
+      "size": 2266,
+      "sha256": "a14cc25e10d40a3aa705b7de2fb764a6535d8ee9b2db4e1724900585457dfd55"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
-      "size": 1616,
-      "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7"
+      "size": 1593,
+      "sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
-      "size": 3582,
-      "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a"
+      "size": 3511,
+      "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
-      "size": 2805,
-      "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e"
+      "size": 2745,
+      "sha256": "469778be8f33d54e1bcaab28c281cc472916d2d273f835e55bc487d30503face"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
-      "size": 2986,
-      "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa"
+      "size": 2926,
+      "sha256": "0e111337b25494a773106695f0e799f642b8567aaacca4f116a74a8177179156"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
-      "size": 1176,
-      "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f"
+      "size": 1154,
+      "sha256": "e7d4f4fb20358f314210a892ae17351e04993813646f697ec387385ca2a36918"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
-      "size": 1540,
-      "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013"
+      "size": 1509,
+      "sha256": "6f5828a57223d4cc7f8ea505a2623e7b978b242752c1515e355f46ba2cec1800"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
-      "size": 1253,
-      "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59"
+      "size": 1226,
+      "sha256": "9d4098846018319cd68e228ee6220361787f73bccbf00237a85e4fc9621b998f"
     },
     {
       "path": "licenses/python/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
-      "size": 340,
-      "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763"
+      "size": 332,
+      "sha256": "268b0ca06759d31ea3ca68dd35f20e877916e927b1c2a835e4592a3c4354b1f9"
     },
     {
       "path": "licenses/python/opencv_python_headless-5.1.0.95.dist-info/LICENSE-3RD-PARTY.txt",
-      "size": 184750,
-      "sha256": "161002b0db58605237b44519c36b693520c43a531bb3a35c2ef0eea1842694ba"
+      "size": 181105,
+      "sha256": "62e642873f509a614458665c9e75522545bc6120ff45bda27617958725e22ff3"
     },
     {
       "path": "licenses/python/opencv_python_headless-5.1.0.95.dist-info/LICENSE.txt",
-      "size": 1090,
-      "sha256": "edef0fac1eb08d29d34563f724742e078da2513e196133a12c6ad9ff01e26107"
+      "size": 1070,
+      "sha256": "09d719058e782ac7bc71ba21c944e1136cde2bb957c0e888121f0218d6b5f02c"
     },
     {
       "path": "licenses/python/pillow-13.0.0.dist-info/licenses/LICENSE",
-      "size": 78481,
-      "sha256": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236"
+      "size": 76888,
+      "sha256": "6644596ba12c005c174b7a03d86c2ffe5f3fa7ecdf37d9aa8f71f3516e57c7a2"
     },
     {
       "path": "licenses/python/pycryptodomex-3.24.2.dist-info/LICENSE.rst",
-      "size": 2987,
-      "sha256": "60b8958a9ef9b7ec512087b725555372175ed2b02b969f8725b8534fde48acdd"
+      "size": 2926,
+      "sha256": "4e04660d77c1c64e89d79537919fb8240fa21484a7e3db29f358b2c7f84ea073"
     },
     {
       "path": "licenses/python/pyfmodex-0.7.2.dist-info/LICENSE",
@@ -537,8 +587,8 @@
     },
     {
       "path": "licenses/python/texture2ddecoder-1.0.6.dist-info/LICENSE",
-      "size": 1083,
-      "sha256": "ac21b40ffa2fa7b89e822a5439cfa372a6b018f246b42ba08e93eb730cffafd2"
+      "size": 1062,
+      "sha256": "f933e94e0f23cc8ee4da01a7c5f832221f509c190819c5e2985b6cda7dbb9066"
     },
     {
       "path": "licenses/python/tpk_ar-0.2.4.dist-info/licenses/LICENSE",
@@ -547,58 +597,48 @@
     },
     {
       "path": "licenses/python/unitypy-1.25.4.dist-info/licenses/LICENSE",
-      "size": 1088,
-      "sha256": "b350c142384a5cc7b1b71142311583286e3ec8a98eabce7516d9a1730133f3b6"
-    },
-    {
-      "path": "licenses/python-packages.json",
-      "size": 7987,
-      "sha256": "b8fd1a22863efb92bfe2999880ded48d0e76fb3c6e56a35bedea760f4f87ed4b"
-    },
-    {
-      "path": "maintenance/build-release.py",
-      "size": 2060,
-      "sha256": "10fcda6dc40a5d3a9820843d3ea6c045fc19b62ed75f179f20b544d7dbb8123d"
+      "size": 1067,
+      "sha256": "c0d40160134c68c648a76e253b744e4a6825dbb4a1df597b79aac33dd5e4828f"
     },
     {
       "path": "maintenance/README.md",
-      "size": 728,
-      "sha256": "b14764ad9cbfcba54dc66af00a9287f2268a7da134e77b332bd645cbf55f8474"
+      "size": 719,
+      "sha256": "03b9b8161986d28d001085c896c632ff4dfd70402d5f8650e5a0f9722a5ae82b"
+    },
+    {
+      "path": "maintenance/build-release.py",
+      "size": 2032,
+      "sha256": "feca15a044e1bc39c31294bd2ec3890e36a2a743bf2d5db14bbb4c1460848bdf"
+    },
+    {
+      "path": "maintenance/test_shared_fields.py",
+      "size": 1964,
+      "sha256": "248481f8170ade4c1f4fa794daf70a416f45b885d0daa7d4f5b73b3af75eb156"
     },
     {
       "path": "maintenance/verify-release.py",
-      "size": 641,
-      "sha256": "f656c3219b5bac4d18fce206de91f0472d1a8e6833f2a88006b78aab7e4709b6"
-    },
-    {
-      "path": "README.md",
-      "size": 3740,
-      "sha256": "8bf7bdf6777b03852a634a1c24f57399f951a4131d388d395f379eb7035445a1"
+      "size": 643,
+      "sha256": "5caf58a9a585bfe7c579d8077249adf34b944357f67ee5648b8d93d9d32b1167"
     },
     {
       "path": "requirements-dev.txt",
-      "size": 223,
-      "sha256": "5664bd6fde9ac7b02653dc1b2afeb44e2050efc31c92bbdc03b876f1c46fd5d7"
+      "size": 214,
+      "sha256": "fb37dc3bf43705b9a5ab5ada7a7837f72b95914f1bac46b1298fa6968a724100"
     },
     {
       "path": "requirements.lock",
-      "size": 531,
-      "sha256": "aba275e63caa2ec4e98127378b58816c7a347fecb873a6a0d18ed08ddf56e652"
-    },
-    {
-      "path": "THIRD_PARTY_NOTICES.md",
-      "size": 1184,
-      "sha256": "ca24a416b658aef44531643658b1032b5436d373e1c7aa3924af210845ec1b5d"
+      "size": 505,
+      "sha256": "af42079fe3773370be527b5656b4af42a03a8b5fd56b045bacca37cb31d265e0"
     },
     {
       "path": "tools/check-source.py",
-      "size": 1611,
-      "sha256": "56a4f5cd92e3338df51d079fe86c79b668ffee4bed252fba9aac56f32e6186ee"
+      "size": 1835,
+      "sha256": "6656e47c713533fe09087635813cb3ad27f8c22d47e8d53f726b1d6451f1dae4"
     },
     {
       "path": "tools/sync-to-repo.ps1",
-      "size": 1660,
-      "sha256": "36a951423a276f5984e60b2a5ad9145b549ead3ae0da5725fc6464c91b137379"
+      "size": 1639,
+      "sha256": "228ed42497cace0423613ca28c6af2ab81082328b69789e778b8aa49b242c1f7"
     },
     {
       "path": "初次使用指南.md",
@@ -607,8 +647,8 @@
     },
     {
       "path": "影之工坊v1.1更新日志.md",
-      "size": 8516,
-      "sha256": "a2e24c67b3fd81405df40b3d32e11176a752a636a9ead79adae73a69d84a858d"
+      "size": 8680,
+      "sha256": "fd8a3abe44345f059483b5a0e95788097026da0275f11dda1176f4603aaff765"
     }
   ]
 }

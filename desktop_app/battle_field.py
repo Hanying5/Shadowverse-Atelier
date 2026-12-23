@@ -17,6 +17,12 @@ def fields(b,cid=None,edit=None,resource_id=None):
   cards=msgpack.unpackb(raw('CardMaster'))
   card=next(r for r in cards if r[0]==cid);rid=card[2]
   linked={r[2] for r in cards if r[6]==card[6] and r[1]==card[1]}
+  if edit is not None:
+   # CardMaster groups the two states, but tokens can have another card ID.
+   # A shared UV group alone also matches unrelated emblems with different art.
+   resources=msgpack.unpackb(raw('CardResourceMaster'))
+   textures={(r[1],r[2]) for r in resources if r[0] in linked and r[1] and r[2]}
+   linked.update(r[0] for r in resources if (r[1],r[2]) in textures)
  else:
   rid=resource_id
   resources=msgpack.unpackb(raw('CardResourceMaster'))
@@ -44,7 +50,9 @@ def fields(b,cid=None,edit=None,resource_id=None):
  vals=edit['after']
  if len(vals)!=12 or not all(isinstance(v,(float,int)) and math.isfinite(v) and abs(v)<=10 for v in vals):raise ValueError('无效的取景坐标')
  states=edit.get('states',range(3))
- for offsets,_ in targets.values():
+ for offsets,current in targets.values():
+  if 'compatible' in edit and current not in edit['compatible']:
+   raise ValueError('关联卡牌取景已变更，请确认后恢复')
   for state in states:
    if state not in (0,1,2):raise ValueError('无效的战场状态')
    for i in range(state*4,state*4+4):struct.pack_into('>f',data,offsets[i],vals[i])
